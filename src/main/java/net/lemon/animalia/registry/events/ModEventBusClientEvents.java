@@ -2,6 +2,7 @@ package net.lemon.animalia.registry.events;
 
 import net.lemon.animalia.Animalia;
 import net.lemon.animalia.client.screens.*;
+import net.lemon.animalia.compat.curios.CuriosAnimaliaCompat;
 import net.lemon.animalia.registry.ModItems;
 import net.lemon.animalia.registry.ModKeyBindings;
 import net.minecraft.client.Minecraft;
@@ -51,6 +52,9 @@ public class ModEventBusClientEvents {
                     HolonetScreenOpener.open();
                     return;
                 }
+            }
+            if (Animalia.CURIOS && CuriosAnimaliaCompat.isWearingHolonet(player)) {
+                HolonetScreenOpener.open();
             }
         }
     }

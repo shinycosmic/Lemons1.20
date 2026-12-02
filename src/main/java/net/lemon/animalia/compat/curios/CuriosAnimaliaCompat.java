@@ -2,6 +2,7 @@ package net.lemon.animalia.compat.curios;
 
 import net.lemon.animalia.compat.curios.holonet.HolonetRenderer;
 import net.lemon.animalia.registry.ModItems;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.RenderArmEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -34,5 +35,11 @@ public class CuriosAnimaliaCompat {
                                 event.getMultiBufferSource(), event.getPackedLight());
                     }
                 });
+    }
+
+    public static boolean isWearingHolonet(Player player) {
+        return CuriosApi.getCuriosInventory(player).resolve()
+                .flatMap(inv -> inv.findFirstCurio(ModItems.HOLONET.get()))
+                .isPresent();
     }
 }
