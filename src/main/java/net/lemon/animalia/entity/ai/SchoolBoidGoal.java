@@ -269,13 +269,6 @@ public class SchoolBoidGoal extends Goal {
     private void updateMembership(List<Mob> visible) {
         this.fish.validateSchoolLeader();
 
-        if (this.fish.hasSchool() && !this.fish.isSchoolLeader()
-                && this.fish.getRandom().nextFloat() < this.fish.getSchoolDefectionChance()) {
-            this.fish.leaveSchool();
-            this.fish.setSchoolJoinCooldown(600 + this.fish.getRandom().nextInt(600));
-            return;
-        }
-
         boolean effectivelyLone = !this.fish.hasSchool()
                 || (this.fish.isSchoolLeader() && this.fish.getSchoolSize() <= 1);
         if (!effectivelyLone || !this.fish.canJoinSchool()) {

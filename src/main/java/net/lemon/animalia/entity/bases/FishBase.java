@@ -395,10 +395,6 @@ public abstract class FishBase extends AnimaliaBreedableWater implements Bucketa
         this.schoolJoinCooldownEnd = this.level().getGameTime() + ticks;
     }
 
-    public float getSchoolDefectionChance() {
-        return 0.0002f;
-    }
-
     @Override
     public void remove(RemovalReason reason) {
         this.leaveSchool();

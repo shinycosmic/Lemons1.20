@@ -4,23 +4,26 @@ import net.lemon.animalia.Animalia;
 import net.minecraft.world.entity.MobCategory;
 
 public class ModMobCategories {
-    public static final int FISH_CAP = 28;
+    public static final int FISH_CAP = 16;
+    public static final int SCHOOL_FISH_CAP = 32;
     public static final int FRESHWATER_FISH_CAP = 12;
-    public static final int JELLY_CAP = 6;
-    public static final int SHARK_CAP = 4;
-    public static final int BOTTOM_DWELLER_FISH_CAP = 12;
-    public static final int AQUATIC_CRITTER = 6;
+    public static final int JELLY_CAP = 4;
+    public static final int SHARK_CAP = 6;
+    public static final int BOTTOM_DWELLER_FISH_CAP = 8;
+    public static final int AQUATIC_CRITTER = 8;
     public static final int INVERTEBRATE_CAP = 8;
-    public static final int CEPHALOPOD_CAP = 6;
-    public static final int WATER_INVERTEBRATE_CAP = 8;
-    public static final int LAND_CAP = 24;
-    public static final int SEMIAQUATIC_CAP = 10;
+    public static final int CEPHALOPOD_CAP = 4;
+    public static final int WATER_INVERTEBRATE_CAP = 6;
+    public static final int LAND_CAP = 20;
+    public static final int SEMIAQUATIC_CAP = 8;
     public static final int FLIER_CAP = 8;
     public static final int WATER_STRUCTURE_CAP = 6;
     public static final int LAND_STRUCTURE_CAP = 6;
 
     public static final MobCategory ANIMALIA_FISH = MobCategory.create(
             "ANIMALIA_FISH", Animalia.MODID + ":fish", FISH_CAP, true, false, 84);
+    public static final MobCategory ANIMALIA_SCHOOL_FISH = MobCategory.create(
+            "ANIMALIA_FISH", Animalia.MODID + ":school_fish", SCHOOL_FISH_CAP, true, false, 84);
     public static final MobCategory ANIMALIA_FRESHWATER_FISH = MobCategory.create(
             "ANIMALIA_FRESHWATER_FISH", Animalia.MODID + ":freshwater_fish", FRESHWATER_FISH_CAP, true, false, 84);
     public static final MobCategory ANIMALIA_JELLY = MobCategory.create(
