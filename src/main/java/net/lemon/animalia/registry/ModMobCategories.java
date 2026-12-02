@@ -23,7 +23,7 @@ public class ModMobCategories {
     public static final MobCategory ANIMALIA_FISH = MobCategory.create(
             "ANIMALIA_FISH", Animalia.MODID + ":fish", FISH_CAP, true, false, 84);
     public static final MobCategory ANIMALIA_SCHOOL_FISH = MobCategory.create(
-            "ANIMALIA_FISH", Animalia.MODID + ":school_fish", SCHOOL_FISH_CAP, true, false, 84);
+            "ANIMALIA_SCHOOL_FISH", Animalia.MODID + ":school_fish", SCHOOL_FISH_CAP, true, false, 84);
     public static final MobCategory ANIMALIA_FRESHWATER_FISH = MobCategory.create(
             "ANIMALIA_FRESHWATER_FISH", Animalia.MODID + ":freshwater_fish", FRESHWATER_FISH_CAP, true, false, 84);
     public static final MobCategory ANIMALIA_JELLY = MobCategory.create(
