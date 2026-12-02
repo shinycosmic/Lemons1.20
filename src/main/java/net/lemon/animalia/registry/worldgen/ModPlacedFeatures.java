@@ -30,7 +30,7 @@ public class ModPlacedFeatures {
 
     //define worldgen here for blocks
     public static void bootstrap(BootstapContext<PlacedFeature> context) {
-        register(context, ALGAE_MAT, ModConfiguredFeatures.ALGAE_MAT, waterCluster(3, 3, 5));
+        register(context, ALGAE_MAT, ModConfiguredFeatures.ALGAE_MAT, waterCluster(3, 3, 5, inWater()));
         register(context, KAEMPFERIA_PULCHRA, ModConfiguredFeatures.KAEMPFERIA_PULCHRA, patch(8, Heightmap.Types.MOTION_BLOCKING));
         register(context, SAGITTARIA, ModConfiguredFeatures.SAGITTARIA, patch(16, Heightmap.Types.OCEAN_FLOOR_WG));
         register(context, MARINE_MUSSELS, ModConfiguredFeatures.MARINE_MUSSELS, waterCluster(6, 3, 5, inWater()));

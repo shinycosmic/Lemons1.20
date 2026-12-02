@@ -22,7 +22,7 @@ public class AlgaeMatBlock extends MultifaceBlock implements SimpleWaterloggedBl
 
     public AlgaeMatBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, true));
+        this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false));
     }
 
     @Override
