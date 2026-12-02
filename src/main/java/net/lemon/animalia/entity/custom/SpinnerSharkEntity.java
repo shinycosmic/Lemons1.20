@@ -179,7 +179,8 @@ public class SpinnerSharkEntity extends FishBase implements Scannable, GeoEntity
             return PlayState.CONTINUE;
         }
         if (this.getSpinPhase() == SPIN_PHASE_SPIN) {
-            animationState.getController().transitionLength(5);
+            AnimationProcessor.QueuedAnimation current = animationState.getController().getCurrentAnimation();
+            animationState.getController().transitionLength(current != null && (current.animation().name().equals("toSpin") || current.animation().name().equals("spin")) ? 0 : 5);
             animationState.getController().setAnimation(RawAnimation.begin().then("toSpin", Animation.LoopType.PLAY_ONCE).thenLoop("spin"));
             return PlayState.CONTINUE;
         }
@@ -388,12 +389,17 @@ public class SpinnerSharkEntity extends FishBase implements Scannable, GeoEntity
         }
 
         private void startBreach() {
-            this.shark.setDeltaMovement(Vec3.ZERO);
             this.breachTicks = 30;
             this.shark.setSpinPhase(SPIN_PHASE_BREACH);
         }
 
         private void tickBreach() {
+            BlockPos ahead = BlockPos.containing(this.shark.position().add(this.spinDir.x, 0.0D, this.spinDir.z));
+            if (!this.shark.horizontalCollision && this.shark.level().getFluidState(ahead).is(FluidTags.WATER)) {
+                Vec3 motion = this.shark.getDeltaMovement();
+                this.shark.setDeltaMovement(this.spinDir.x * 0.5D, motion.y, this.spinDir.z * 0.5D);
+                this.shark.hasImpulse = true;
+            }
             if (!this.shark.isUnderWater()) {
                 this.shark.setDeltaMovement(this.shark.getDeltaMovement().add(0, -0.01D, 0));
             }
