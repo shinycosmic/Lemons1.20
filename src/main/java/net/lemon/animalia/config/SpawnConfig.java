@@ -26,9 +26,9 @@ public class SpawnConfig {
 
     public static int weight(String name, int fallback) {
         ForgeConfigSpec.ConfigValue<Integer> value = WEIGHTS.get(name);
-        if (value == null) {
+        if (value == null || !SPEC.isLoaded() || fallback != value.getDefault()) {
             return fallback;
         }
-        return SPEC.isLoaded() ? value.get() : value.getDefault();
+        return value.get();
     }
 }
