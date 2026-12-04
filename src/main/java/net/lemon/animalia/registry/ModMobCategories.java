@@ -4,11 +4,12 @@ import net.lemon.animalia.Animalia;
 import net.minecraft.world.entity.MobCategory;
 
 public class ModMobCategories {
-    public static final int FISH_CAP = 16;
-    public static final int SCHOOL_FISH_CAP = 32;
-    public static final int FRESHWATER_FISH_CAP = 12;
+    //revert the top 3 to 16, 32 and 12 after more mobs are added per biome, shark cap to 6
+    public static final int FISH_CAP = 10;
+    public static final int SCHOOL_FISH_CAP = 20;
+    public static final int FRESHWATER_FISH_CAP = 8;
     public static final int JELLY_CAP = 4;
-    public static final int SHARK_CAP = 6;
+    public static final int SHARK_CAP = 2;
     public static final int BOTTOM_DWELLER_FISH_CAP = 8;
     public static final int AQUATIC_CRITTER = 8;
     public static final int INVERTEBRATE_CAP = 8;
