@@ -116,11 +116,11 @@ public class ModSpawns {
                 BiomeSelector.in(Biomes.WARM_OCEAN));
         add(ModEntities.BOVICHTUS_VARIEGATUS, 4, 1, 2,
                 BiomeSelector.in(Biomes.SNOWY_BEACH));
-        add(ModEntities.HETEROCONGER_HASSI, 6, 4, 7,
+        add(ModEntities.HETEROCONGER_HASSI, 2, 4, 7,
                 BiomeSelector.in(Biomes.LUKEWARM_OCEAN));
-        add(ModEntities.HETEROCONGER_POLYZONA, 6, 4, 7,
+        add(ModEntities.HETEROCONGER_POLYZONA, 2, 4, 7,
                 BiomeSelector.in(Biomes.WARM_OCEAN));
-        add(ModEntities.HETEROCONGER_LUTEOLUS, 6, 4, 7,
+        add(ModEntities.HETEROCONGER_LUTEOLUS, 3, 4, 7,
                 BiomeSelector.in(Biomes.WARM_OCEAN));
         add(ModEntities.GORGASIA_PRECLARA, 3, 1, 5,
                 BiomeSelector.in(Biomes.LUKEWARM_OCEAN));
@@ -134,7 +134,7 @@ public class ModSpawns {
                 BiomeSelector.in(Biomes.WARM_OCEAN));
         add(ModEntities.ACANTHURUS_SOHAL, 3, 1, 1,
                 BiomeSelector.in(Biomes.WARM_OCEAN));
-        add(ModEntities.ACANTHURUS_COERULEUS, 5, 2, 4,
+        add(ModEntities.ACANTHURUS_COERULEUS, 6, 2, 4,
                 BiomeSelector.in(Biomes.WARM_OCEAN));
         add(ModEntities.ACANTHURUS_LINEATUS, 3, 1, 2,
                 BiomeSelector.in(Biomes.WARM_OCEAN));
