@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Path;
 
 import java.util.EnumSet;
+import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
 
 public class FindNearestBlockGoal extends Goal {
@@ -23,6 +24,7 @@ public class FindNearestBlockGoal extends Goal {
     protected final PathfinderMob mob;
     private final IActivityTime activityTime;
     private final Predicate<BlockPos> target;
+    private final BooleanSupplier startCondition;
     private final TargetLocation location;
     private final double speedMult;
     private final int searchRange;
@@ -58,7 +60,16 @@ public class FindNearestBlockGoal extends Goal {
     }
 
     public FindNearestBlockGoal(PathfinderMob mob, double speedMult, int searchRange, Predicate<BlockPos> target, TargetLocation location, int chance, boolean timegate) {
+        this(mob, speedMult, searchRange, target, () -> true, location, chance, timegate);
+    }
+
+    public FindNearestBlockGoal(PathfinderMob mob, double speedMult, int searchRange, Predicate<BlockPos> target, BooleanSupplier startCondition, TargetLocation location, int chance) {
+        this(mob, speedMult, searchRange, target, startCondition, location, chance, false);
+    }
+
+    public FindNearestBlockGoal(PathfinderMob mob, double speedMult, int searchRange, Predicate<BlockPos> target, BooleanSupplier startCondition, TargetLocation location, int chance, boolean timegate) {
         this.mob = mob;
+        this.startCondition = startCondition;
         this.speedMult = speedMult;
         this.searchRange = searchRange;
         this.target = target;
@@ -77,7 +88,7 @@ public class FindNearestBlockGoal extends Goal {
             return false;
         }
         this.nextSearchTime = this.mob.tickCount + 20 + this.mob.getRandom().nextInt(20);
-        if (!this.passCheck()) {
+        if (!this.startCondition.getAsBoolean() || !this.passCheck()) {
             return false;
         }
         this.targetPos = this.findNearestBlock();

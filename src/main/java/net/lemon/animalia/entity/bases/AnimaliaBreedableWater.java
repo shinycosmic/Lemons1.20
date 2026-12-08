@@ -1,5 +1,6 @@
 package net.lemon.animalia.entity.bases;
 
+import net.lemon.animalia.entity.ai.FindNearestBlockGoal;
 import net.lemon.animalia.entity.ai.FishBreedGoal;
 import net.lemon.animalia.entity.aimove.AnimaliaSmoothSwimmingMoveControl;
 import net.lemon.animalia.entity.bases.helpers.*;
@@ -336,8 +337,10 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
     public int getGrazeLength() { return 20; }
 
     public boolean onHideableBlock(AnimaliaBreedableWater mob) {
-        BlockPos pos = mob.blockPosition().below();
-        BlockState blockState = mob.level().getBlockState(pos);
+        return this.isHideableBlock(mob.level().getBlockState(mob.blockPosition().below()));
+    }
+
+    public boolean isHideableBlock(BlockState blockState) {
         return blockState.is(BlockTags.DIRT) || blockState.is(BlockTags.SAND) || blockState.is(Tags.Blocks.GRAVEL) || blockState.is(BlockTags.CONVERTABLE_TO_MUD);
     }
 

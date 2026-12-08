@@ -1,5 +1,6 @@
 package net.lemon.animalia.entity.custom;
 
+import net.lemon.animalia.entity.ai.FindNearestBlockGoal;
 import net.lemon.animalia.entity.ai.FishHideGoal;
 import net.lemon.animalia.entity.bases.FishBase;
 import net.lemon.animalia.entity.bases.helpers.ActivityTime;
@@ -10,6 +11,7 @@ import net.lemon.animalia.registry.spawning.SpawnBand;
 import net.lemon.animalia.util.AnimaliaFunctionUtil;
 import net.lemon.animalia.util.HolonetEntities;
 import net.lemon.animalia.util.Scannable;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -70,6 +72,7 @@ public class HeterocongerEntity extends FishBase implements GeoEntity, Scannable
     protected void registerGoals() {
         super.registerGoals();
         this.goalSelector.addGoal(5, new FishHideGoal(this));
+        this.goalSelector.addGoal(6, new FindNearestBlockGoal(this, 1.0D, 8, this::getTargetBlock, this::findNearestBlockStartCon, FindNearestBlockGoal.TargetLocation.ON, 1));
     }
 
     @Override
@@ -172,6 +175,15 @@ public class HeterocongerEntity extends FishBase implements GeoEntity, Scannable
         HolonetEntities.register(ModEntities.HETEROCONGER_POLYZONA, Scannable.AppName.FISH, "Anguilliformes");
         HolonetEntities.register(ModEntities.HETEROCONGER_LUTEOLUS, Scannable.AppName.FISH, "Anguilliformes");
 
+    }
+
+    @Override
+    public boolean findNearestBlockStartCon() {
+        return this.canHide() && !this.isHiding() && this.isInWater() && !(this.onGround() && this.onHideableBlock(this));
+    }
+
+    protected boolean getTargetBlock(BlockPos pos) {
+        return this.isHideableBlock(this.level().getBlockState(pos));
     }
 
     @Override
@@ -366,6 +378,11 @@ public class HeterocongerEntity extends FishBase implements GeoEntity, Scannable
         }
     }
 
+    @Override
+    public boolean canRandomSwim() {
+        return super.canRandomSwim() && !this.canHide();
+    }
+
     private HeterocongerEntity findBreedPartner() {
         List<HeterocongerEntity> neighbors = this.level().getEntitiesOfClass(HeterocongerEntity.class,
                 this.getBoundingBox().inflate(5.0D),
@@ -382,24 +399,28 @@ public class HeterocongerEntity extends FishBase implements GeoEntity, Scannable
     @Override
     protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
         int suffix = this.getStateSwitch() == 0 ? 1 : 2;
-        switch (this.getHidePhase()) {
-            case PHASE_BURROWING:
+        return switch (this.getHidePhase()) {
+            case PHASE_BURROWING -> {
                 controller.setAnimation(RawAnimation.begin().then("burrowing", Animation.LoopType.HOLD_ON_LAST_FRAME));
-                return true;
-            case PHASE_BURROWED:
+                yield true;
+            }
+            case PHASE_BURROWED -> {
                 controller.setAnimation(RawAnimation.begin().then("burrowed" + suffix, Animation.LoopType.LOOP));
-                return true;
-            case PHASE_RETREAT:
+                yield true;
+            }
+            case PHASE_RETREAT -> {
                 controller.setAnimation(RawAnimation.begin().then("toHide" + suffix, Animation.LoopType.HOLD_ON_LAST_FRAME));
-                return true;
-            case PHASE_HIDDEN:
+                yield true;
+            }
+            case PHASE_HIDDEN -> {
                 controller.setAnimation(RawAnimation.begin().then("hiding", Animation.LoopType.LOOP));
-                return true;
+                yield true;
 //            case PHASE_RETURN:
 //                controller.setAnimation(RawAnimation.begin().then("unHide", Animation.LoopType.HOLD_ON_LAST_FRAME));
 //                return true;
-        }
-        return false;
+            }
+            default -> false;
+        };
     }
 
     private <T extends GeoAnimatable> PlayState idlesPredicate(AnimationState<T> state) {
