@@ -177,7 +177,6 @@ public class HeterocongerEntity extends FishBase implements GeoEntity, Scannable
 
     }
 
-    @Override
     public boolean findNearestBlockStartCon() {
         return this.canHide() && !this.isHiding() && this.isInWater() && !(this.onGround() && this.onHideableBlock(this));
     }
