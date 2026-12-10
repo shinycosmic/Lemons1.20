@@ -134,7 +134,7 @@ public abstract class AnimaliaCustomModel<T extends Entity & GeoAnimatable> exte
         }
 
         void step(float turn, float gainPerBone, float stiffness, float cap) {
-            float target = Mth.clamp(-turn * gainPerBone, -cap, cap);
+            float target = Mth.clamp(turn * gainPerBone, -cap, cap);
             for (int i = 0; i < this.bend.length; i++) {
                 this.prevBend[i] = this.bend[i];
                 this.bend[i] += (target - this.bend[i]) * stiffness;
