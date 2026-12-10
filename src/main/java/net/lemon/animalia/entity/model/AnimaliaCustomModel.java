@@ -34,7 +34,7 @@ public abstract class AnimaliaCustomModel<T extends Entity & GeoAnimatable> exte
     protected float getTailCap() {return 35.0F;}
 
     protected boolean shouldTailBend(T animatable) {
-        return animatable.isInWater() && (animatable instanceof AnimaliaBreedableWater);
+        return animatable instanceof AnimaliaBreedableWater;
     }
 
     @Override
@@ -99,7 +99,7 @@ public abstract class AnimaliaCustomModel<T extends Entity & GeoAnimatable> exte
             manager.setData(TAIL_BEND, bend);
         }
         if (living.tickCount != bend.lastTick) {
-            float turn = Mth.wrapDegrees(living.yBodyRot - bend.lastYaw);
+            float turn = living.isInWater() ? Mth.wrapDegrees(living.yBodyRot - bend.lastYaw) : 0.0F;
             bend.step(turn, this.getTailGain() / chain.size(), this.getTailStiffness(), this.getTailCap());
             bend.lastYaw = living.yBodyRot;
             bend.lastTick = living.tickCount;
