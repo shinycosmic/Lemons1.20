@@ -1,8 +1,10 @@
 package net.lemon.animalia.entity.model;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import net.lemon.animalia.entity.bases.AnimaliaBreedableWater;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.Animation;
@@ -15,10 +17,25 @@ import software.bernie.geckolib.core.object.DataTicket;
 import software.bernie.geckolib.core.state.BoneSnapshot;
 import software.bernie.geckolib.model.GeoModel;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public abstract class AnimaliaCustomModel<T extends Entity & GeoAnimatable> extends GeoModel<T> {
+    //handles animation exit lerping between idles on different controllers
     private static final DataTicket<ExitBlends> EXIT_BLENDS = new DataTicket<>("animalia_exit_blends", ExitBlends.class);
+    //handles dynamic tail turns that follow mobs
+    private static final DataTicket<TailBend> TAIL_BEND = new DataTicket<>("animalia_tail_bend", TailBend.class);
+
+    protected float getTailGain() {return 8.8F;}
+
+    protected float getTailStiffness() {return 0.35F;}
+
+    protected float getTailCap() {return 35.0F;}
+
+    protected boolean shouldTailBend(T animatable) {
+        return animatable.isInWater() && (animatable instanceof AnimaliaBreedableWater);
+    }
 
     @Override
     public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> animationState) {
@@ -50,6 +67,78 @@ public abstract class AnimaliaCustomModel<T extends Entity & GeoAnimatable> exte
                 } else {
                     capture.blend(this.getAnimationProcessor(), (float) t);
                 }
+            }
+        }
+        if(this.shouldTailBend(animatable)) {
+            this.applyDynamicTailBend(animatable, manager, animationState.getPartialTick());
+        }
+    }
+
+    private List<CoreGeoBone> getTailBones() {
+        List<CoreGeoBone> bones = new ArrayList<>();
+        String name = "tail";
+        CoreGeoBone bone = this.getAnimationProcessor().getBone(name);
+        for (int i = 2; bone != null; i++) {
+            bones.add(bone);
+            bone = this.getAnimationProcessor().getBone(name + i);
+        }
+        return bones;
+    }
+
+    private void applyDynamicTailBend(T animatable, AnimatableManager<T> manager, float partialTick) {
+        if (!(animatable instanceof LivingEntity living)) {
+            return;
+        }
+        List<CoreGeoBone> chain = this.getTailBones();
+        if (chain.isEmpty()) {
+            return;
+        }
+        TailBend bend = manager.getData(TAIL_BEND);
+        if (bend == null || bend.bend.length != chain.size()) {
+            bend = new TailBend(chain.size(), living.yBodyRot);
+            manager.setData(TAIL_BEND, bend);
+        }
+        if (living.tickCount != bend.lastTick) {
+            float turn = Mth.wrapDegrees(living.yBodyRot - bend.lastYaw);
+            bend.step(turn, this.getTailGain() / chain.size(), this.getTailStiffness(), this.getTailCap());
+            bend.lastYaw = living.yBodyRot;
+            bend.lastTick = living.tickCount;
+        }
+        for (int i = 0; i < chain.size(); i++) {
+            CoreGeoBone bone = chain.get(i);
+            float base = bone.getRotY();
+            if (base == bend.written[i]) {
+                base -= bend.applied[i];
+            }
+            float offset = Mth.lerp(partialTick, bend.prevBend[i], bend.bend[i]) * Mth.DEG_TO_RAD;
+            bone.setRotY(base + offset);
+            bend.written[i] = base + offset;
+            bend.applied[i] = offset;
+        }
+    }
+
+    private static class TailBend {
+        final float[] bend;
+        final float[] prevBend;
+        final float[] written;
+        final float[] applied;
+        int lastTick = Integer.MIN_VALUE;
+        float lastYaw;
+
+        TailBend(int size, float yaw) {
+            this.bend = new float[size];
+            this.prevBend = new float[size];
+            this.written = new float[size];
+            this.applied = new float[size];
+            this.lastYaw = yaw;
+        }
+
+        void step(float turn, float gainPerBone, float stiffness, float cap) {
+            float target = Mth.clamp(-turn * gainPerBone, -cap, cap);
+            for (int i = 0; i < this.bend.length; i++) {
+                this.prevBend[i] = this.bend[i];
+                this.bend[i] += (target - this.bend[i]) * stiffness;
+                target = this.bend[i];
             }
         }
     }
