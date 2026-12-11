@@ -112,6 +112,7 @@ public abstract class AnimaliaCustomModel<T extends Entity & GeoAnimatable> exte
             }
             float offset = Mth.lerp(partialTick, bend.prevBend[i], bend.bend[i]) * Mth.DEG_TO_RAD;
             bone.setRotY(base + offset);
+            bone.resetStateChanges();
             bend.written[i] = base + offset;
             bend.applied[i] = offset;
         }
