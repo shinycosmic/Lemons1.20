@@ -158,7 +158,8 @@ public class SchoolBoidGoal extends Goal {
         AABB box = this.fish.getBoundingBox();
         for (Direction dir : Direction.values()) {
             Vec3 step = Vec3.atLowerCornerOf(dir.getNormal()).scale(0.5D);
-            if (!this.fish.level().noCollision(this.fish, box.move(step))) {
+            AABB moved = box.move(step);
+            if (!this.fish.level().noCollision(this.fish, moved) || !this.fish.level().getFluidState(BlockPos.containing(moved.getCenter().x, moved.maxY, moved.getCenter().z)).is(FluidTags.WATER)) {
                 push = push.subtract(step);
             }
         }
