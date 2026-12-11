@@ -9,7 +9,6 @@ import net.lemon.animalia.registry.ModItems;
 import net.lemon.animalia.registry.spawning.ISpawnTime;
 import net.lemon.animalia.registry.spawning.SpawnBand;
 import net.lemon.animalia.util.Scannable;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -29,7 +28,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
-import net.minecraft.world.entity.ai.goal.TryFindWaterGoal;
 import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -64,12 +62,13 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
     private static final EntityDataAccessor<Integer> HIDE_PHASE = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BODY_IDLE = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TWITCH_IDLE = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> BEACH_REST = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.BOOLEAN);
 
     protected static final RawAnimation SWIM = RawAnimation.begin().thenLoop("swim");
     protected static final RawAnimation SWIM_FAST = RawAnimation.begin().thenLoop("swimFast");
     protected static final RawAnimation STILL = RawAnimation.begin().thenLoop("still");
     protected static final RawAnimation BEACHED = RawAnimation.begin().thenLoop("beached");
-
+    protected static final RawAnimation BEACHED_REST = RawAnimation.begin().thenLoop("beachedRest");
     private int eatTicks = 0;
     private int grazeTicks = 0;
     private int wantsToGrazeUntil;
@@ -136,7 +135,6 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(0, new TryFindWaterGoal(this));
         this.goalSelector.addGoal(1, new FishBreedGoal(this, 1.0D));
         this.goalSelector.addGoal(2, new PanicGoal(this, 1.5D));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.0D, this.foodIngredients(), false));
@@ -161,6 +159,7 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
         this.entityData.define(HIDE_PHASE, 0);
         this.entityData.define(BODY_IDLE, -1);
         this.entityData.define(TWITCH_IDLE, -1);
+        this.entityData.define(BEACH_REST, false);
     }
 
     @Override
@@ -236,6 +235,10 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
     public boolean shouldJumpOnFlop() {
         return true;
     }
+
+    public boolean isBeachResting() {return this.entityData.get(BEACH_REST);}
+
+    public void setBeachResting(boolean resting) {this.entityData.set(BEACH_REST, resting);}
 
     @Override
     public boolean isBaby() {
@@ -875,6 +878,10 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
 
         if (this.isBaby()) {
             controller.setAnimation(SWIM);
+            return PlayState.CONTINUE;
+        }
+        if (this.isBeachResting() && !this.isInWater()) {
+            controller.setAnimation(BEACHED_REST);
             return PlayState.CONTINUE;
         }
         if (this.hasBeached() && !this.isInWater()) {

@@ -52,6 +52,8 @@ public abstract class FishBase extends AnimaliaBreedableWater implements Bucketa
     private int signalData;
     private int signalDelay;
     private int signalCooldown;
+    private int flopHops;
+    private int flopRest;
 
 
     public FishBase(EntityType<? extends FishBase> entityType, Level level) {
@@ -401,13 +403,32 @@ public abstract class FishBase extends AnimaliaBreedableWater implements Bucketa
         super.remove(reason);
     }
 
+    private void tickFlop() {
+        if (this.flopRest > 0) {
+            this.setBeachResting(--this.flopRest > 0);
+            return;
+        }
+        if (this.flopHops <= 0) {
+            this.flopHops = 1 + this.random.nextInt(2);
+        }
+        Vec3 dir = BlockPos.findClosestMatch(this.blockPosition(), 4, 4, pos -> this.level().getFluidState(pos).is(FluidTags.WATER))
+                .map(pos -> Vec3.atCenterOf(pos).subtract(this.position()))
+                .orElseGet(() -> Vec3.directionFromRotation(0.0F, this.random.nextFloat() * 360.0F));
+        dir = new Vec3(dir.x, 0.0D, dir.z).normalize();
+        double push = (0.25D + this.random.nextDouble() * 0.25D) / 7.18D;
+        this.setDeltaMovement(this.getDeltaMovement().add(dir.x * push, 0.4D, dir.z * push));
+        this.setOnGround(false);
+        this.hasImpulse = true;
+        this.playSound(this.getFlopSound(), this.getSoundVolume(), this.getVoicePitch());
+        if (--this.flopHops <= 0) {
+            this.flopRest = 20 + this.random.nextInt(41);
+        }
+    }
+
     @Override
     public void aiStep() {
-        if (this.shouldJumpOnFlop() && !this.isInWater() && this.onGround() && this.verticalCollision) {
-            this.setDeltaMovement(this.getDeltaMovement().add((double)((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F), (double)0.4F, (double)((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F)));
-            this.setOnGround(false);
-            this.hasImpulse = true;
-            this.playSound(this.getFlopSound(), this.getSoundVolume(), this.getVoicePitch());
+        if (!this.level().isClientSide && this.shouldJumpOnFlop() && !this.isInWater() && this.onGround() && this.verticalCollision) {
+            this.tickFlop();
         }
 
         if (!this.level().isClientSide && this.isSchoolingFish()) {
