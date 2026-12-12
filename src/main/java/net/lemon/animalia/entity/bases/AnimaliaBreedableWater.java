@@ -68,7 +68,7 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
     protected static final RawAnimation SWIM_FAST = RawAnimation.begin().thenLoop("swimFast");
     protected static final RawAnimation STILL = RawAnimation.begin().thenLoop("still");
     protected static final RawAnimation BEACHED = RawAnimation.begin().thenLoop("beached");
-    protected static final RawAnimation BEACHED_REST = RawAnimation.begin().thenLoop("beachedRest");
+    protected static final RawAnimation BEACHED_REST = RawAnimation.begin().thenLoop("exhausted");
     private int eatTicks = 0;
     private int grazeTicks = 0;
     private int wantsToGrazeUntil;

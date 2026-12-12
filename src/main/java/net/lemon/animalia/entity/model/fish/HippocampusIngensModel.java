@@ -49,4 +49,9 @@ public class HippocampusIngensModel extends AnimaliaCustomModel<SeahorseEntity> 
         whole.setRotZ(-yaw/2);
 
     }
+
+    @Override
+    protected boolean shouldTailBend(SeahorseEntity animatable) {
+        return false;
+    }
 }

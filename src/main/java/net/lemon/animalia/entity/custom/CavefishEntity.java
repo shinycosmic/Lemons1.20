@@ -236,7 +236,7 @@ public class CavefishEntity extends FishBase implements GeoEntity, Scannable {
 
     @Override
     protected boolean hasBeached() {
-        return false;
+        return true;
     }
 
     @Override
