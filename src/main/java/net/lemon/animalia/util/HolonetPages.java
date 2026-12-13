@@ -4,12 +4,9 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.lemon.animalia.Animalia;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.Entity;
@@ -28,7 +25,7 @@ public class HolonetPages extends SimpleJsonResourceReloadListener {
     private static Map<ResourceLocation, Entry> pages = Map.of();
     private static final Map<ResourceLocation, ItemStack> breedItems = new HashMap<>();
 
-    public record Entry(ResourceLocation id, String order, String family, String name, @Nullable TagKey<Item> breedingTag, String trivia, boolean lockedOnStart) {}
+    public record Entry(ResourceLocation id, String order, String family, String name, @Nullable Item breedingItem, String trivia, boolean lockedOnStart, int gridScale, int detailScale) {}
 
     public HolonetPages() {super(GSON, "holonet");}
 
@@ -62,15 +59,23 @@ public class HolonetPages extends SimpleJsonResourceReloadListener {
         if (!DefaultAttributes.hasSupplier(ForgeRegistries.ENTITY_TYPES.getValue(id))) {
             throw new IllegalArgumentException("this does not extend LivingEntity, is this page intended?");
         }
-        String tag = GsonHelper.getAsString(json, "breeding_item", "");
-        TagKey<Item> breedingTag = tag.isEmpty() ? null
-                : TagKey.create(Registries.ITEM, new ResourceLocation(tag.startsWith("#") ? tag.substring(1) : tag));
+        String item = GsonHelper.getAsString(json, "breeding_item", "");
+        Item breedingItem = null;
+        if (!item.isEmpty()) {
+            ResourceLocation itemId = new ResourceLocation(item);
+            if (!ForgeRegistries.ITEMS.containsKey(itemId)) {
+                throw new IllegalArgumentException("unknown item " + itemId);
+            }
+            breedingItem = ForgeRegistries.ITEMS.getValue(itemId);
+        }
         return new Entry(id, order,
                 GsonHelper.getAsString(json, "family", ""),
                 GsonHelper.getAsString(json, "name", ""),
-                breedingTag,
+                breedingItem,
                 GsonHelper.getAsString(json, "trivia", ""),
-                GsonHelper.getAsBoolean(json, "lockedOnStart", true));
+                GsonHelper.getAsBoolean(json, "lockedOnStart", true),
+                GsonHelper.getAsInt(json, "gridScale", 0),
+                GsonHelper.getAsInt(json, "detailScale", 0));
     }
 
     public static boolean has(EntityType<?> type) {
@@ -93,11 +98,8 @@ public class HolonetPages extends SimpleJsonResourceReloadListener {
 
     public static ItemStack breedingItem(Entry entry, Entity entity) {
         return breedItems.computeIfAbsent(entry.id(), id -> {
-            if (entry.breedingTag() != null) {
-                return BuiltInRegistries.ITEM.getTag(entry.breedingTag())
-                        .flatMap(set -> set.stream().findFirst())
-                        .map(holder -> new ItemStack(holder.value()))
-                        .orElse(ItemStack.EMPTY);
+            if (entry.breedingItem() != null) {
+                return new ItemStack(entry.breedingItem());
             }
             if (entity instanceof Animal animal) {
                 for (Item item : ForgeRegistries.ITEMS) {

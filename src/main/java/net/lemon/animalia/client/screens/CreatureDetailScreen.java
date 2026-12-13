@@ -30,8 +30,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.joml.Quaternionf;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animation.AnimationController;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -146,7 +144,8 @@ public class CreatureDetailScreen extends Screen {
 
             int entityX = bgX + MODEL_AREA_WIDTH / 2 + 40;
             int entityY = bgY + BG_HEIGHT / 2 + 40;
-            int scale = displayEntity instanceof Scannable scannable ? scannable.getScaleforDetailGUI() : (int) (50f / Math.max(displayEntity.getBbHeight(), displayEntity.getBbWidth()));
+            int scale = displayEntity instanceof Scannable scannable ? scannable.getScaleforDetailGUI() : datapackPage != null && datapackPage.detailScale() > 0 ? datapackPage.detailScale()
+                    : (int) (50f / Math.max(displayEntity.getBbHeight(), displayEntity.getBbWidth()));
 
             float rotY = (float) Mth.lerp((float) mouseX / this.width, 0, Math.PI *2f);
             float rotZ = (float) Mth.lerp((float) mouseY / this.height, Math.PI, Math.PI) + baseRotation;
@@ -356,5 +355,13 @@ public class CreatureDetailScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (displayEntity != null) {
+            displayEntity.tickCount++;
+        }
     }
 }

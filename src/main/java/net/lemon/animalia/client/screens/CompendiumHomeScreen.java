@@ -7,6 +7,7 @@ import net.lemon.animalia.client.player.network.ClientDiscoveryCache;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.lemon.animalia.util.HolonetEntities;
 import net.lemon.animalia.entity.bases.helpers.IsGenetic;
+import net.lemon.animalia.util.HolonetPages;
 import net.lemon.animalia.util.Scannable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -21,8 +22,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.joml.Quaternionf;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animation.AnimationController;
 
 import java.util.Random;
 
@@ -113,9 +112,13 @@ public class CompendiumHomeScreen extends Screen {
         int entityY = bgY + BG_HEIGHT / 2 + 5;
         int scale = 40;
         int entityX = bgX + BG_WIDTH / 2;
+
+        HolonetPages.Entry page = HolonetPages.get(ForgeRegistries.ENTITY_TYPES.getKey(displayType));
         if (displayEntity instanceof Scannable scannable) {
             scale = Math.min(scannable.getScaleforGUI() * 3, 60);
             entityX -= scannable.getXOffsetForGUI();
+        } else if (page != null && page.gridScale() > 0) {
+            scale = Math.min(page.gridScale() * 3, 60);
         }
 
         boolean discovered = ClientDiscoveryCache.isDiscovered(ForgeRegistries.ENTITY_TYPES.getKey(displayType));
@@ -193,5 +196,13 @@ public class CompendiumHomeScreen extends Screen {
 
         displayEntity.addTag(AnimaliaCustomModel.GUI_DUMMY_TAG);
         displayEntity.discard();
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (displayEntity != null) {
+            displayEntity.tickCount++;
+        }
     }
 }

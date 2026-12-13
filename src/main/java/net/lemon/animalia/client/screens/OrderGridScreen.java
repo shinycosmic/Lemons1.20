@@ -7,6 +7,7 @@ import net.lemon.animalia.entity.bases.helpers.IDimorphism;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.lemon.animalia.util.HolonetEntities;
 import net.lemon.animalia.entity.bases.helpers.IsGenetic;
+import net.lemon.animalia.util.HolonetPages;
 import net.lemon.animalia.util.Scannable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -216,7 +217,9 @@ public class OrderGridScreen extends Screen {
         Quaternionf rotation = new Quaternionf().rotateZ((float) Math.PI).rotateY((float) Math.toRadians(130));
         int yOffset = 0;
         int xOffset = 0;
-        int scale = Math.min(50, (int) (30f / Math.max(dummy.getBbHeight(), dummy.getBbWidth())));
+        HolonetPages.Entry page = HolonetPages.get(ForgeRegistries.ENTITY_TYPES.getKey(entityType));
+        int scale = page != null && page.gridScale() > 0 ? page.gridScale() : Math.min(50, (int) (30f / Math.max(dummy.getBbHeight(), dummy.getBbWidth())));
+
         if (dummy instanceof Scannable scannable) {
             rotation = scannable.getRotforGUI();
             yOffset = scannable.getYOffsetForGUI();
@@ -355,5 +358,11 @@ public class OrderGridScreen extends Screen {
             dummy.discard();
             cachedDummies.put(entityType, dummy);
         }
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        cachedDummies.values().forEach(dummy -> dummy.tickCount++);
     }
 }
