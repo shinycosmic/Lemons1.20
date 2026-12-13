@@ -1,5 +1,6 @@
 package net.lemon.animalia.client.player.network;
 
+import net.lemon.animalia.util.HolonetPages;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -28,7 +29,7 @@ public class ClientDiscoveryCache {
 
     public static boolean isDiscovered(ResourceLocation entityType) {
         String prefix = entityType.toString();
-        return discovered.stream().anyMatch(key -> key.startsWith(prefix));
+        return HolonetPages.isUnlockedOnStart(entityType) || discovered.stream().anyMatch(key -> key.startsWith(prefix));
     }
 
     public static Set<Integer> getDiscoveredGenders(ResourceLocation entityType) {

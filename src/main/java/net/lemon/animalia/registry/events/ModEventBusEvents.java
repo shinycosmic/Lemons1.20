@@ -91,11 +91,11 @@ public class ModEventBusEvents {
         @SubscribeEvent
         public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
             if (event.getSide().isClient()) return;
-            if (event.getTarget() instanceof Scannable scannable) {
+            if (event.getTarget() instanceof Scannable || HolonetPages.has(event.getTarget().getType())) {
                 Player player = event.getEntity();
                 player.getCapability(HolonetCapabilityProvider.HOLONET_CAPABILITY).ifPresent(cap -> {
                     ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(event.getTarget().getType());
-                    int gender = scannedGender(event.getTarget(), scannable);
+                    int gender = scannedGender(event.getTarget());
                     if (cap.discover(id, gender)) {
                         ModNetwork.sendToPlayer((ServerPlayer) player, new DiscoverSpeciesPacket(id, gender));
                     }
@@ -110,7 +110,7 @@ public class ModEventBusEvents {
                 Player player = event.getEntity();
                 player.getCapability(HolonetCapabilityProvider.HOLONET_CAPABILITY).ifPresent(cap -> {
                     ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(event.getTarget().getType());
-                    int gender = scannedGender(event.getTarget(), scannable);
+                    int gender = scannedGender(event.getTarget());
                     if (cap.discover(id, gender)) {
                         ModNetwork.sendToPlayer((ServerPlayer) player, new DiscoverSpeciesPacket(id, gender));
                     }
@@ -118,8 +118,8 @@ public class ModEventBusEvents {
             }
         }
 
-        private static int scannedGender(Entity target, Scannable scannable) {
-            if (!scannable.hasDimorphism() || !(target instanceof IDimorphism gendered)) {
+        private static int scannedGender(Entity target) {
+            if (!(target instanceof Scannable scannable) || !scannable.hasDimorphism() || !(target instanceof IDimorphism gendered)) {
                 return IDimorphism.UNGENDERED;
             }
             return gendered.getGender();

@@ -97,7 +97,7 @@ public class OrderListScreen extends Screen {
             }
 
             int textY = rowY + (ROW_HEIGHT - this.font.lineHeight) / 2;
-            graphics.drawString(this.font, orders.get(i), rowX + 8, textY, 0xFFFFFF, true);
+            graphics.drawString(this.font, Component.translatableWithFallback(orders.get(i), orders.get(i)), rowX + 8, textY, 0xFFFFFF, true);
 
             int discovered = getDiscoveredCountForOrder(orders.get(i));
             int total = HolonetEntities.getForOrder(app, orders.get(i)).size();

@@ -213,12 +213,18 @@ public class OrderGridScreen extends Screen {
                     .getAnimationControllers().values().forEach(AnimationController::forceAnimationReset);
         }
 
-        Scannable scannable = (Scannable) dummy;
-        Quaternionf rotation = scannable.getRotforGUI();
-        int yOffset = scannable.getYOffsetForGUI();
-        int scale = Math.min(scannable.getScaleforGUI(), 128);
+        Quaternionf rotation = new Quaternionf().rotateZ((float) Math.PI).rotateY((float) Math.toRadians(130));
+        int yOffset = 0;
+        int xOffset = 0;
+        int scale = Math.min(50, (int) (30f / Math.max(dummy.getBbHeight(), dummy.getBbWidth())));
+        if (dummy instanceof Scannable scannable) {
+            rotation = scannable.getRotforGUI();
+            yOffset = scannable.getYOffsetForGUI();
+            xOffset = scannable.getXOffsetForGUI();
+            scale = Math.min(scannable.getScaleforGUI(), 128);
+        }
 
-        int renderX = cellX + CELL_SIZE * 3 / 7 + scannable.getXOffsetForGUI();
+        int renderX = cellX + CELL_SIZE * 3 / 7 + xOffset;
         int renderY = cellY + CELL_SIZE - 4 + yOffset;
 
         Lighting.setupForEntityInInventory();

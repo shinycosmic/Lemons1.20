@@ -10,9 +10,17 @@ public class HolonetEntities {
     private static final Map<Scannable.AppName, LinkedHashMap<String, List<EntityType<?>>>> registry = new HashMap<>();
 
     public static void register(RegistryObject<? extends EntityType<?>> type, Scannable.AppName app, String order) {
+        register(type.get(), app, order);
+    }
+
+    public static void register(EntityType<?> type, Scannable.AppName app, String order) {
         registry.computeIfAbsent(app, k -> new LinkedHashMap<>())
                 .computeIfAbsent(order, k -> new ArrayList<>())
-                .add(type.get());
+                .add(type);
+    }
+
+    public static void clear(Scannable.AppName app) {
+        registry.remove(app);
     }
 
     public static Map<String, List<EntityType<?>>> getForApp(Scannable.AppName app) {

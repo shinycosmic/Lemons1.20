@@ -10,6 +10,7 @@ import net.lemon.animalia.entity.bases.helpers.IDimorphism;
 import net.lemon.animalia.entity.bases.helpers.IFoodEater;
 import net.lemon.animalia.entity.bases.helpers.IsGenetic;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
+import net.lemon.animalia.util.HolonetPages;
 import net.lemon.animalia.util.Scannable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -32,6 +33,7 @@ import org.joml.Quaternionf;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animation.AnimationController;
 
+import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Set;
 
@@ -73,6 +75,8 @@ public class CreatureDetailScreen extends Screen {
     private int currentGender = 0;
     private boolean hasDimorphism = false;
     private Set<Integer> discoveredGenders;
+    @Nullable
+    private HolonetPages.Entry datapackPage;
 
     public CreatureDetailScreen(Scannable.AppName app, EntityType<?> entityType, Screen parent) {
         super(Component.translatable("gui.wildlifeexplorers.holonet.detail"));
@@ -110,6 +114,8 @@ public class CreatureDetailScreen extends Screen {
         displayEntity = (LivingEntity) entityType.create(mc.level);
         if (displayEntity == null) return;
 
+        datapackPage = HolonetPages.get(ForgeRegistries.ENTITY_TYPES.getKey(entityType));
+
         if (displayEntity instanceof Mob mob) {
             mob.setNoAi(true);
         }
@@ -140,7 +146,7 @@ public class CreatureDetailScreen extends Screen {
 
             int entityX = bgX + MODEL_AREA_WIDTH / 2 + 40;
             int entityY = bgY + BG_HEIGHT / 2 + 40;
-            int scale = ((Scannable) displayEntity).getScaleforDetailGUI();
+            int scale = displayEntity instanceof Scannable scannable ? scannable.getScaleforDetailGUI() : (int) (50f / Math.max(displayEntity.getBbHeight(), displayEntity.getBbWidth()));
 
             float rotY = (float) Mth.lerp((float) mouseX / this.width, 0, Math.PI *2f);
             float rotZ = (float) Mth.lerp((float) mouseY / this.height, Math.PI, Math.PI) + baseRotation;
@@ -193,16 +199,26 @@ public class CreatureDetailScreen extends Screen {
             ItemStack foodItem = displayEntity instanceof AnimaliaBreedableWater abw ? new ItemStack(abw.getBreedingItem())
                     : displayEntity instanceof AnimaliaLandBase land ? new ItemStack(land.getBreedingItem())
                     : ItemStack.EMPTY;
-            if (!foodItem.isEmpty()) {
-                graphics.blit(VANILLA_ICONS, infoX, infoY + 2, 16, 0, 9, 9);
-                graphics.blit(VANILLA_ICONS, infoX, infoY + 2, 52, 0, 9, 9);
-                graphics.renderItem(foodItem, infoX + 13, infoY - 2);
-                graphics.drawString(this.font, foodItem.getHoverName(), infoX + 31, infoY + 2, 0xFFFFFF, true);
-                infoY += LINE_SPACING + 10;
-            }
+            infoY = this.drawFood(graphics, foodItem, infoX, infoY);
 
             List<FormattedCharSequence> wrappedLines = this.font.split(scannable.getTrivia(), INFO_WIDTH);
             for (FormattedCharSequence line : wrappedLines) {
+                graphics.drawString(this.font, line, infoX, infoY, 0xFFFFFF, true);
+                infoY += LINE_SPACING;
+            }
+        } else if (displayEntity != null && datapackPage != null) {
+            for (String text : new String[]{datapackPage.order(), datapackPage.family()}) {
+                if (!text.isEmpty()) {
+                    graphics.drawString(this.font, Component.literal("> ").append(Component.translatableWithFallback(text, text)), infoX, infoY, 0xFFFFFF, true);
+                    infoY += LINE_SPACING;
+                }
+            }
+            if (!datapackPage.name().isEmpty()) {
+                graphics.drawString(this.font, Component.literal("> ").append(Component.translatableWithFallback(datapackPage.name(), datapackPage.name()).withStyle(ChatFormatting.ITALIC)), infoX, infoY, 0xFFFFFF, true);
+                infoY += LINE_SPACING;
+            }
+            infoY = this.drawFood(graphics, HolonetPages.breedingItem(datapackPage, displayEntity), infoX, infoY + 8);
+            for (FormattedCharSequence line : this.font.split(Component.translatableWithFallback(datapackPage.trivia(), datapackPage.trivia()), INFO_WIDTH)) {
                 graphics.drawString(this.font, line, infoX, infoY, 0xFFFFFF, true);
                 infoY += LINE_SPACING;
             }
@@ -221,6 +237,17 @@ public class CreatureDetailScreen extends Screen {
         }
 
         super.render(graphics, mouseX, mouseY, partialTick);
+    }
+
+    private int drawFood(GuiGraphics graphics, ItemStack foodItem, int infoX, int infoY) {
+        if (foodItem.isEmpty()) {
+            return infoY;
+        }
+        graphics.blit(VANILLA_ICONS, infoX, infoY + 2, 16, 0, 9, 9);
+        graphics.blit(VANILLA_ICONS, infoX, infoY + 2, 52, 0, 9, 9);
+        graphics.renderItem(foodItem, infoX + 13, infoY - 2);
+        graphics.drawString(this.font, foodItem.getHoverName(), infoX + 31, infoY + 2, 0xFFFFFF, true);
+        return infoY + LINE_SPACING + 10;
     }
 
     @Override
