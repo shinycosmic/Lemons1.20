@@ -39,4 +39,9 @@ public class IndostomusParadoxusModel extends AnimaliaCustomModel<IndostomusEnti
         whole.setRotZ(-yaw/2);
 
     }
+
+    @Override
+    protected boolean shouldTailBend(IndostomusEntity animatable) {
+        return false;
+    }
 }

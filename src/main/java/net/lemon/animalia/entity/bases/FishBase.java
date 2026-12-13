@@ -409,14 +409,14 @@ public abstract class FishBase extends AnimaliaBreedableWater implements Bucketa
             return;
         }
         if (this.flopHops <= 0) {
-            this.flopHops = 1 + this.random.nextInt(2);
+            this.flopHops = 2 + this.random.nextInt(3);
         }
         Vec3 dir = BlockPos.findClosestMatch(this.blockPosition(), 4, 4, pos -> this.level().getFluidState(pos).is(FluidTags.WATER))
                 .map(pos -> Vec3.atCenterOf(pos).subtract(this.position()))
                 .orElseGet(() -> Vec3.directionFromRotation(0.0F, this.random.nextFloat() * 360.0F));
         dir = new Vec3(dir.x, 0.0D, dir.z).normalize();
         double push = (0.25D + this.random.nextDouble() * 0.25D) / 7.18D;
-        this.setDeltaMovement(this.getDeltaMovement().add(dir.x * push, 0.4D, dir.z * push));
+        this.setDeltaMovement(this.getDeltaMovement().add(dir.x * push, 0.3D, dir.z * push));
         this.setOnGround(false);
         this.hasImpulse = true;
         this.playSound(this.getFlopSound(), this.getSoundVolume(), this.getVoicePitch());

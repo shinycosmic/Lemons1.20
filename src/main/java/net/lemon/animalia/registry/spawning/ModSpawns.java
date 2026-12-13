@@ -150,7 +150,7 @@ public class ModSpawns {
                 BiomeSelector.in(Biomes.WARM_OCEAN));
         add(ModEntities.CENTROPYGE_BOYLEI, 1, 1, 2,
                 BiomeSelector.in(Biomes.WARM_OCEAN));
-        add(ModEntities.CARCHARHINUS_BREVIPINNA, 2, 1, 3,
+        add(ModEntities.CARCHARHINUS_BREVIPINNA, 2, 1, 1,
                 BiomeSelector.in(Biomes.WARM_OCEAN, Biomes.DEEP_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.OCEAN));
         add(ModEntities.DUSSUMIERIA_ACUTA, 3, 8, 16,
                 BiomeSelector.in(Biomes.DEEP_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.OCEAN));

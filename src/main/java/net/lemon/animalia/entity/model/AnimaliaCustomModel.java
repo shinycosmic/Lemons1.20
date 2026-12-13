@@ -2,6 +2,7 @@ package net.lemon.animalia.entity.model;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.lemon.animalia.entity.bases.AnimaliaBreedableWater;
+import net.lemon.animalia.entity.custom.RegSchoolingEntity;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,7 +35,7 @@ public abstract class AnimaliaCustomModel<T extends Entity & GeoAnimatable> exte
     protected float getTailCap() {return 35.0F;}
 
     protected boolean shouldTailBend(T animatable) {
-        return animatable instanceof AnimaliaBreedableWater;
+        return animatable instanceof AnimaliaBreedableWater && !(animatable instanceof RegSchoolingEntity);
     }
 
     @Override

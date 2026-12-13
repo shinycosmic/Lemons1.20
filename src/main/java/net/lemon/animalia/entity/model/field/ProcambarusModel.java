@@ -19,4 +19,9 @@ public class ProcambarusModel extends AnimaliaCustomModel<CrayfishEntity> {
     public ResourceLocation getAnimationResource(CrayfishEntity animatable) {
         return new ResourceLocation(Animalia.MODID, "animations/procambarus.animation.json");
     }
+
+    @Override
+    protected boolean shouldTailBend(CrayfishEntity animatable) {
+        return false;
+    }
 }
