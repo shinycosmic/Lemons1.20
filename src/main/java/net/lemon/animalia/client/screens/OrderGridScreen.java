@@ -19,6 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -218,7 +219,7 @@ public class OrderGridScreen extends Screen {
         int yOffset = 0;
         int xOffset = 0;
         HolonetPages.Entry page = HolonetPages.get(ForgeRegistries.ENTITY_TYPES.getKey(entityType));
-        int scale = page != null && page.gridScale() > 0 ? page.gridScale() : Math.min(50, (int) (30f / Math.max(dummy.getBbHeight(), dummy.getBbWidth())));
+        int scale = Math.round(Math.min(50f, 30f / Math.max(dummy.getBbHeight(), dummy.getBbWidth())) * (page != null ? page.gridScale() : 1.0F));
 
         if (dummy instanceof Scannable scannable) {
             rotation = scannable.getRotforGUI();
@@ -342,6 +343,8 @@ public class OrderGridScreen extends Screen {
 
             if (dummy instanceof FishBase fish) {
                 fish.setForcedInWater(true);
+            } else if (dummy instanceof WaterAnimal) {
+                dummy.wasTouchingWater = true;
             }
 
             dummy.setOnGround(true);

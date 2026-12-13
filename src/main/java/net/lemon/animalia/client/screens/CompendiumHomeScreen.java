@@ -18,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -117,8 +118,8 @@ public class CompendiumHomeScreen extends Screen {
         if (displayEntity instanceof Scannable scannable) {
             scale = Math.min(scannable.getScaleforGUI() * 3, 60);
             entityX -= scannable.getXOffsetForGUI();
-        } else if (page != null && page.gridScale() > 0) {
-            scale = Math.min(page.gridScale() * 3, 60);
+        } else if (page != null) {
+            scale = Math.round(scale * page.gridScale());
         }
 
         boolean discovered = ClientDiscoveryCache.isDiscovered(ForgeRegistries.ENTITY_TYPES.getKey(displayType));
@@ -187,6 +188,8 @@ public class CompendiumHomeScreen extends Screen {
 
         if (displayEntity instanceof FishBase fish) {
             fish.setForcedInWater(true);
+        } else if (displayEntity instanceof WaterAnimal) {
+            displayEntity.wasTouchingWater = true;
         }
         displayEntity.setOnGround(true);
 

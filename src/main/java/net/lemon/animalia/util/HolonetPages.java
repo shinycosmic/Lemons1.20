@@ -25,7 +25,7 @@ public class HolonetPages extends SimpleJsonResourceReloadListener {
     private static Map<ResourceLocation, Entry> pages = Map.of();
     private static final Map<ResourceLocation, ItemStack> breedItems = new HashMap<>();
 
-    public record Entry(ResourceLocation id, String order, String family, String name, @Nullable Item breedingItem, String trivia, boolean lockedOnStart, int gridScale, int detailScale) {}
+    public record Entry(ResourceLocation id, String order, String family, String name, @Nullable Item breedingItem, String trivia, boolean lockedOnStart, float gridScale, float detailScale) {}
 
     public HolonetPages() {super(GSON, "holonet");}
 
@@ -74,8 +74,8 @@ public class HolonetPages extends SimpleJsonResourceReloadListener {
                 breedingItem,
                 GsonHelper.getAsString(json, "trivia", ""),
                 GsonHelper.getAsBoolean(json, "lockedOnStart", true),
-                GsonHelper.getAsInt(json, "gridScale", 0),
-                GsonHelper.getAsInt(json, "detailScale", 0));
+                GsonHelper.getAsFloat(json, "gridScale", 1.0F),
+                GsonHelper.getAsFloat(json, "detailScale", 1.0F));
     }
 
     public static boolean has(EntityType<?> type) {

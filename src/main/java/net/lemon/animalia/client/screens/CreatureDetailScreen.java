@@ -25,6 +25,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -119,6 +120,8 @@ public class CreatureDetailScreen extends Screen {
         }
         if (displayEntity instanceof FishBase fish) {
             fish.setForcedInWater(true);
+        } else if (displayEntity instanceof WaterAnimal) {
+            displayEntity.wasTouchingWater = true;
         }
         displayEntity.setOnGround(true);
 
@@ -144,8 +147,7 @@ public class CreatureDetailScreen extends Screen {
 
             int entityX = bgX + MODEL_AREA_WIDTH / 2 + 40;
             int entityY = bgY + BG_HEIGHT / 2 + 40;
-            int scale = displayEntity instanceof Scannable scannable ? scannable.getScaleforDetailGUI() : datapackPage != null && datapackPage.detailScale() > 0 ? datapackPage.detailScale()
-                    : (int) (50f / Math.max(displayEntity.getBbHeight(), displayEntity.getBbWidth()));
+            int scale = displayEntity instanceof Scannable scannable ? scannable.getScaleforDetailGUI() : Math.round(50f / Math.max(displayEntity.getBbHeight(), displayEntity.getBbWidth()) * (datapackPage != null ? datapackPage.detailScale() : 1.0F));
 
             float rotY = (float) Mth.lerp((float) mouseX / this.width, 0, Math.PI *2f);
             float rotZ = (float) Mth.lerp((float) mouseY / this.height, Math.PI, Math.PI) + baseRotation;
