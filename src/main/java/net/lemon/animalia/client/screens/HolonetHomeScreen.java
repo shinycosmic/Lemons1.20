@@ -23,6 +23,7 @@ public class HolonetHomeScreen extends Screen {
 
     private static final int ICON_SIZE = 32;
     private static final int ICON_SPACING = 64;
+    private static final int ROW_SPACING = 56;
 
     public HolonetHomeScreen() {
         super(Component.translatable("gui.wildlifeexplorers.holonet"));
@@ -43,10 +44,9 @@ public class HolonetHomeScreen extends Screen {
         graphics.blit(BORDER, bgX, bgY, 0, 0, BG_WIDTH, BG_HEIGHT, BG_WIDTH, (int) (BG_HEIGHT*1.6));
 
         boolean showExternal = HolonetEntities.getTotalCount(Scannable.AppName.EXTERNAL) > 0;
-        int icons = showExternal ? 4 : 3;
-        int totalWidth = (ICON_SIZE * icons) + (ICON_SPACING * (icons - 1));
+        int totalWidth = (ICON_SIZE * 3) + (ICON_SPACING * 2);
         int startX = bgX + (BG_WIDTH - totalWidth) / 2;
-        int iconY = bgY + (BG_HEIGHT - ICON_SIZE) / 2;
+        int iconY = bgY + (BG_HEIGHT - (showExternal ? ICON_SIZE + ROW_SPACING : ICON_SIZE)) / 2;
 
         graphics.blit(FISH_ICON, startX, iconY, 0, 0, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
         graphics.drawCenteredString(this.font,
@@ -65,12 +65,13 @@ public class HolonetHomeScreen extends Screen {
                 Component.translatable("gui.wildlifeexplorers.holonet.tutorials"),
                 tutorialsX + ICON_SIZE / 2, iconY + ICON_SIZE + 4, 0xFFFFFF);
 
-        int externalX = tutorialsX + ICON_SIZE + ICON_SPACING;
+        int fieldY = iconY + ROW_SPACING;
+
         if (showExternal) {
-            graphics.blit(EXTERNAL_ICON, externalX, iconY, 0, 0, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
-            graphics.drawCenteredString(this.font, Component.translatable("gui.wildlifeexplorers.holonet.external"), externalX + ICON_SIZE / 2, iconY + ICON_SIZE + 4, 0xFFFFFF);
-            if (isOver(mouseX, mouseY, externalX, iconY)) {
-                graphics.fill(externalX - 2, iconY - 2, externalX + ICON_SIZE + 2, iconY + ICON_SIZE + 2, 0x44FFFFFF);
+            graphics.blit(EXTERNAL_ICON, fieldX, fieldY, 0, 0, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
+            graphics.drawCenteredString(this.font, Component.translatable("gui.wildlifeexplorers.holonet.external"), fieldX + ICON_SIZE / 2, fieldY + ICON_SIZE + 4, 0xFFFFFF);
+            if (isOver(mouseX, mouseY, fieldX, fieldY)) {
+                graphics.fill(fieldX - 2, fieldY - 2, fieldX + ICON_SIZE + 2, fieldY + ICON_SIZE + 2, 0x44FFFFFF);
             }
         }
 
@@ -97,17 +98,16 @@ public class HolonetHomeScreen extends Screen {
         int bgX = (this.width - BG_WIDTH) / 2;
         int bgY = (this.height - BG_HEIGHT) / 2;
         boolean showExternal = HolonetEntities.getTotalCount(Scannable.AppName.EXTERNAL) > 0;
-        int icons = showExternal ? 4 : 3;
-        int totalWidth = (ICON_SIZE * icons) + (ICON_SPACING * (icons - 1));
+        int totalWidth = (ICON_SIZE * 3) + (ICON_SPACING * 2);
         int startX = bgX + (BG_WIDTH - totalWidth) / 2;
-        int iconY = bgY + (BG_HEIGHT - ICON_SIZE) / 2;
+        int iconY = bgY + (BG_HEIGHT - (showExternal ? ICON_SIZE + ROW_SPACING : ICON_SIZE)) / 2;
 
         int fieldX = startX + ICON_SIZE + ICON_SPACING;
 
         int tutorialsX = fieldX + ICON_SIZE + ICON_SPACING;
-        int externalX = tutorialsX + ICON_SIZE + ICON_SPACING;
+        int fieldY = iconY + ROW_SPACING;
 
-        if (showExternal && isOver((int) mouseX, (int) mouseY, externalX, iconY)) {
+        if (showExternal && isOver((int) mouseX, (int) mouseY, fieldX, fieldY)) {
             Minecraft.getInstance().setScreen(new CompendiumHomeScreen(Scannable.AppName.EXTERNAL, this));
             return true;
         }
