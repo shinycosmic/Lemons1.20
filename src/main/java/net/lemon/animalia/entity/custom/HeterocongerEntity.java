@@ -69,6 +69,11 @@ public class HeterocongerEntity extends FishBase implements GeoEntity, Scannable
     }
 
     @Override
+    public boolean shouldJumpOnFlop() {
+        return false;
+    }
+
+    @Override
     protected void registerGoals() {
         super.registerGoals();
         this.goalSelector.addGoal(5, new FishHideGoal(this));

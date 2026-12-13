@@ -596,15 +596,15 @@
 			"bones": {
 				"main": {
 					"rotation": {
-						"vector": [0, "-0-math.sin(query.anim_time*720-100)*8", -90]
+						"vector": [0, "-0-math.sin(query.anim_time*1020-100)*12", -90]
 					},
 					"position": {
-						"vector": [4, "2.325+math.sin(query.anim_time*720)", 0]
+						"vector": [7, "3.225+math.sin(query.anim_time*1020)*1.5", 0]
 					}
 				},
 				"frontLeftFin": {
 					"rotation": {
-						"vector": [0, "-0-math.sin(query.anim_time*720-50)*-15", 0]
+						"vector": [0, "-0-math.sin(query.anim_time*1020-50)*-15", 0]
 					}
 				},
 				"backLeftFin": {
@@ -614,17 +614,66 @@
 				},
 				"tail": {
 					"rotation": {
-						"vector": [0, "2-math.sin(query.anim_time*720)*-6.5", 0]
+						"vector": [0, "2-math.sin(query.anim_time*1020)*-14", 0]
 					}
 				},
 				"tail2": {
 					"rotation": {
-						"vector": [0, "3.75-math.sin(query.anim_time*720-100)*-8", 0]
+						"vector": [0, "3.75-math.sin(query.anim_time*1020-100)*-8", 0]
 					}
 				},
 				"backRightFin": {
 					"rotation": {
-						"vector": [0, 0, "2.5+math.sin(query.anim_time*720-50)*15"]
+						"vector": [0, 0, "-29.75+math.sin(query.anim_time*720-50)*15"]
+					}
+				},
+				"frontRightFin": {
+					"rotation": {
+						"vector": [0, "30.75-math.sin(query.anim_time*720-100)*-15", 0]
+					}
+				}
+			}
+		},
+		"exhausted": {
+			"loop": true,
+			"bones": {
+				"main": {
+					"rotation": {
+						"vector": [0, 0, -90]
+					},
+					"position": {
+						"vector": [7, 0.475, 0]
+					},
+					"scale": {
+						"vector": ["1+math.sin(query.anim_time*800)*0.03", 1, 1]
+					}
+				},
+				"frontLeftFin": {
+					"rotation": {
+						"vector": [0.4466, -21.6252, -12.1769]
+					},
+					"position": {
+						"vector": [0.125, 0, 0]
+					}
+				},
+				"backLeftFin": {
+					"rotation": {
+						"vector": [0, 0, 26.75]
+					}
+				},
+				"tail": {
+					"rotation": {
+						"vector": [0, -9, 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, 10, 0]
+					}
+				},
+				"backRightFin": {
+					"rotation": {
+						"vector": [-2.1955, 0.0701, -25.2139]
 					}
 				},
 				"frontRightFin": {

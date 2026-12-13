@@ -117,6 +117,62 @@
 					}
 				}
 			}
+		},
+		"exhausted": {
+			"animation_length": 6.9167,
+			"bones": {
+				"main": {
+					"rotation": {
+						"vector": [0, 0, -90]
+					},
+					"position": {
+						"vector": [2.5, 0.775, 0]
+					},
+					"scale": {
+						"vector": ["1+math.sin(query.anim_time*920-100)*0.05", 1, 1]
+					}
+				},
+				"jaw": {
+					"rotation": {
+						"vector": ["22.5-math.sin(query.anim_time*920-100)*5", 0, 0]
+					}
+				},
+				"tail": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"backLeftFin": {
+					"rotation": {
+						"vector": [0, 0, 55.5]
+					}
+				},
+				"frontLeftFin": {
+					"rotation": {
+						"vector": [0, -17.25, 0]
+					}
+				},
+				"backRightFin": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"frontRightFin": {
+					"rotation": {
+						"vector": [0, "30.75-math.sin(query.anim_time*720-100)*-15", 0]
+					}
+				}
+			}
 		}
 	}
 }

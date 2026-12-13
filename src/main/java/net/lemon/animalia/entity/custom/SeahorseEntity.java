@@ -76,6 +76,11 @@ public class SeahorseEntity extends FishBase implements GeoEntity, Scannable {
                 .build();
     }
 
+    @Override
+    public boolean shouldJumpOnFlop() {
+        return false;
+    }
+
     public float getSwimSpeed() {
         return  1.5f;
     }

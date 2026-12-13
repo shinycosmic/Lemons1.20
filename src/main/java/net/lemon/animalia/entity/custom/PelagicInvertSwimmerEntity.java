@@ -45,6 +45,11 @@ public class PelagicInvertSwimmerEntity extends FishBase implements GeoEntity, S
     }
 
     @Override
+    public boolean shouldJumpOnFlop() {
+        return false;
+    }
+
+    @Override
     public SpawnBand spawnBand() {
         return SpawnBand.CAVE_WATER;
     }

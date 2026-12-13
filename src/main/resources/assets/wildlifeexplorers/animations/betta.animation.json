@@ -86,6 +86,47 @@
 					}
 				}
 			}
+		},
+		"exhausted": {
+			"loop": true,
+			"bones": {
+				"main": {
+					"rotation": {
+						"vector": [0, 0, -90]
+					},
+					"position": {
+						"vector": [4, 0.95, 0]
+					},
+					"scale": {
+						"vector": ["1+math.sin(query.anim_time*800)*0.02", 1, 1]
+					}
+				},
+				"caudal": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"leftPectoral": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"leftPelvic": {
+					"rotation": {
+						"vector": [0, 0, 47.75]
+					}
+				},
+				"rightPectoral": {
+					"rotation": {
+						"vector": [0, "30.75-math.sin(query.anim_time*720-100)*-15", 0]
+					}
+				},
+				"rightPelvic": {
+					"rotation": {
+						"vector": [0, 0, -12.5]
+					}
+				}
+			}
 		}
 	}
 }

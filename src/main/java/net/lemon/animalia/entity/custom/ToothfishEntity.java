@@ -93,6 +93,11 @@ public class ToothfishEntity extends FishBase implements GeoEntity, Scannable {
     }
 
     @Override
+    public boolean shouldJumpOnFlop() {
+        return false;
+    }
+
+    @Override
     public float genVarSizeMultiplier() {
         return AnimaliaFunctionUtil.getScaleForSize(37, this.genVarSize(70, 230, 80));
     }

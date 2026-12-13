@@ -216,30 +216,30 @@
 			"bones": {
 				"main": {
 					"rotation": {
-						"vector": [0, "-0-math.sin(query.anim_time*720-100)*8", -90]
+						"vector": [0, "4.25-math.sin(query.anim_time*1020-100)*12", -90]
 					},
 					"position": {
-						"vector": [0, "-1.425+math.sin(query.anim_time*720)", 0]
+						"vector": [2.45, "-0.6+math.sin(query.anim_time*1020)*1.5", 0.475]
 					}
 				},
 				"tail": {
 					"rotation": {
-						"vector": [0, "2-math.sin(query.anim_time*720)*-6.5", 0]
+						"vector": [0, "2-math.sin(query.anim_time*1020)*-14", 0]
 					}
 				},
 				"tail2": {
 					"rotation": {
-						"vector": [0, "3.75-math.sin(query.anim_time*720-100)*-8", 0]
+						"vector": [0, "11.25-math.sin(query.anim_time*1020-100)*-8", 0]
 					}
 				},
 				"frontLeftFin": {
 					"rotation": {
-						"vector": [0, "-0-math.sin(query.anim_time*720-50)*-15", 0]
+						"vector": [0, "-0-math.sin(query.anim_time*1020-50)*-15", 0]
 					}
 				},
 				"backLeftFin": {
 					"rotation": {
-						"vector": [0, 0, "12.75+math.sin(query.anim_time*720-150)*-15"]
+						"vector": [0.1208, 3.0004, "17.2493+math.sin(query.anim_time*720-150)*-15"]
 					}
 				},
 				"frontRightFin": {
@@ -249,7 +249,61 @@
 				},
 				"backRightFin": {
 					"rotation": {
-						"vector": [0, 0, "-42.5+math.sin(query.anim_time*720-50)*15"]
+						"vector": [0.9678, 2.6354, "-37.5399+math.sin(query.anim_time*720-50)*15"]
+					}
+				}
+			}
+		},
+		"exhausted": {
+			"loop": true,
+			"bones": {
+				"main": {
+					"rotation": {
+						"vector": [0, 0, -90]
+					},
+					"position": {
+						"vector": [1.85, -2.925, 0]
+					},
+					"scale": {
+						"vector": ["1+math.sin(query.anim_time*700)*0.03", 1, 1]
+					}
+				},
+				"jaw": {
+					"rotation": {
+						"vector": ["5.25-math.sin(query.anim_time*700)*2", 0, 0]
+					}
+				},
+				"tail": {
+					"rotation": {
+						"vector": [0, -9, 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, 10, 0]
+					}
+				},
+				"frontLeftFin": {
+					"rotation": {
+						"vector": [0.4466, -21.6252, -12.1769]
+					},
+					"position": {
+						"vector": [0.125, 0, 0]
+					}
+				},
+				"backLeftFin": {
+					"rotation": {
+						"vector": [0, 0, 53.75]
+					}
+				},
+				"frontRightFin": {
+					"rotation": {
+						"vector": [0, "30.75-math.sin(query.anim_time*720-100)*-15", 0]
+					}
+				},
+				"backRightFin": {
+					"rotation": {
+						"vector": [0, 0, -27]
 					}
 				}
 			}

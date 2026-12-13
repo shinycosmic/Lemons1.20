@@ -158,40 +158,89 @@
 			"bones": {
 				"main": {
 					"rotation": {
-						"vector": [0, "-0-math.sin(query.anim_time*720-100)*10", -90]
+						"vector": [0, "-0-math.sin(query.anim_time*1020-100)*12", -90]
 					},
 					"position": {
-						"vector": [0, "-1.075+math.sin(query.anim_time*720)", 0]
+						"vector": [0, "-0.1+math.sin(query.anim_time*1020)*1.5", 0]
 					}
 				},
 				"tail": {
 					"rotation": {
-						"vector": [0, "2-math.sin(query.anim_time*720)*-6.5", 0]
+						"vector": [0, "2-math.sin(query.anim_time*1020)*-14", 0]
 					}
 				},
 				"tail2": {
 					"rotation": {
-						"vector": [0, "3.75-math.sin(query.anim_time*720-100)*-8", 0]
+						"vector": [0, "3.75-math.sin(query.anim_time*1020-100)*-8", 0]
 					}
 				},
 				"backLeftFin": {
 					"rotation": {
-						"vector": [0, 0, "32.75+math.sin(query.anim_time*720-150)*-15"]
+						"vector": [0, 0, "12.75+math.sin(query.anim_time*720-150)*-15"]
 					}
 				},
 				"frontLeftFin": {
 					"rotation": {
-						"vector": [0, "-0-math.sin(query.anim_time*720-50)*-15", 0]
+						"vector": [0, "-0-math.sin(query.anim_time*1020-50)*-15", 0]
 					}
 				},
 				"backRightFin": {
 					"rotation": {
-						"vector": [0, 0, "5+math.sin(query.anim_time*720-50)*15"]
+						"vector": [0, 0, "-5.25+math.sin(query.anim_time*720-50)*15"]
 					}
 				},
 				"frontRightFin": {
 					"rotation": {
-						"vector": [0, "-0-math.sin(query.anim_time*720-50)*-15", 0]
+						"vector": [0, "30.75-math.sin(query.anim_time*720-100)*-15", 0]
+					}
+				}
+			}
+		},
+		"exhausted": {
+			"loop": true,
+			"bones": {
+				"main": {
+					"rotation": {
+						"vector": [0, 0, -90]
+					},
+					"position": {
+						"vector": [0, -2.625, 0]
+					},
+					"scale": {
+						"vector": ["1+math.sin(query.anim_time*800)*0.03", 1, 1]
+					}
+				},
+				"tail": {
+					"rotation": {
+						"vector": [0, -9, 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, 10, 0]
+					}
+				},
+				"backLeftFin": {
+					"rotation": {
+						"vector": [0, 0, 26.75]
+					}
+				},
+				"frontLeftFin": {
+					"rotation": {
+						"vector": [0.4466, -21.6252, -12.1769]
+					},
+					"position": {
+						"vector": [0.125, 0, 0]
+					}
+				},
+				"backRightFin": {
+					"rotation": {
+						"vector": [-0.2949, 5.7427, -11.5259]
+					}
+				},
+				"frontRightFin": {
+					"rotation": {
+						"vector": [0, "30.75-math.sin(query.anim_time*720-100)*-15", 0]
 					}
 				}
 			}

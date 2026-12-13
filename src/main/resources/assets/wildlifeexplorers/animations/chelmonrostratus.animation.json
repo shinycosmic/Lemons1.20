@@ -101,40 +101,81 @@
 			"bones": {
 				"main": {
 					"rotation": {
-						"vector": [0, "-0-math.sin(query.anim_time*720-100)*8", -90]
+						"vector": [0, "-1.25-math.sin(query.anim_time*920-100)*10", "-90+math.sin(query.anim_time*920+80)*10"]
 					},
 					"position": {
-						"vector": [0, "-5.675+math.sin(query.anim_time*720)", 0]
+						"vector": [0, "-4.825+math.sin(query.anim_time*920)*2", 0]
 					}
 				},
 				"tail": {
 					"rotation": {
-						"vector": [0, "2-math.sin(query.anim_time*720)*-6.5", 0]
-					}
-				},
-				"tail2": {
-					"rotation": {
-						"vector": [0, "3.75-math.sin(query.anim_time*720-100)*-8", 0]
-					}
-				},
-				"backLeftFin": {
-					"rotation": {
-						"vector": [0, 0, "12.75+math.sin(query.anim_time*720-150)*-15"]
+						"vector": [0, "14-math.sin(query.anim_time*920-50)*10", 0]
 					}
 				},
 				"frontLeftFin": {
 					"rotation": {
-						"vector": [0, "-0-math.sin(query.anim_time*720-50)*-15", 0]
+						"vector": [0, -18, 0]
+					}
+				},
+				"dorsalFin": {
+					"rotation": {
+						"vector": [0, 0, 7.5]
+					}
+				},
+				"dorsalFin2": {
+					"rotation": {
+						"vector": [0, 0, 6.75]
 					}
 				},
 				"frontRightFin": {
 					"rotation": {
-						"vector": [0, "30.75-math.sin(query.anim_time*720-100)*-15", 0]
+						"vector": [0, 44, 0]
 					}
 				},
 				"backRightFin": {
 					"rotation": {
-						"vector": [0, 0, "2.5+math.sin(query.anim_time*720-50)*15"]
+						"vector": [0, 0, -29.25]
+					}
+				}
+			}
+		},
+		"exhausted": {
+			"loop": true,
+			"bones": {
+				"main": {
+					"rotation": {
+						"vector": [0, 0, -90]
+					},
+					"position": {
+						"vector": [0, -7.375, 0]
+					},
+					"scale": {
+						"vector": ["1+math.sin(query.anim_time*800)*0.02", 1, 1]
+					}
+				},
+				"tail": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"frontLeftFin": {
+					"rotation": {
+						"vector": [0, -31.75, 0]
+					}
+				},
+				"jaw": {
+					"rotation": {
+						"vector": ["21.25-math.sin(query.anim_time*700)*2", 0, 0]
+					}
+				},
+				"frontRightFin": {
+					"rotation": {
+						"vector": [0, 44, 0]
 					}
 				}
 			}

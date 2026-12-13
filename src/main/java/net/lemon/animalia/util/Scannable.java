@@ -24,6 +24,7 @@ public interface Scannable {
     enum AppName {
         FISH,
         FIELD,
+        EXTERNAL
     }
     //Might use this in the future but doesn't do anything right now, maybe for completion based rewards
     AppName getApp();
