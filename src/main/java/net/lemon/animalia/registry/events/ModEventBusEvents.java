@@ -10,6 +10,7 @@ import net.lemon.animalia.client.player.network.DiscoverSpeciesPacket;
 import net.lemon.animalia.client.player.network.ModNetwork;
 import net.lemon.animalia.client.player.network.SyncAllDiscoveriesPacket;
 import net.lemon.animalia.registry.ModEntities;
+import net.lemon.animalia.util.HolonetPages;
 import net.lemon.animalia.util.IdRemapper;
 import net.lemon.animalia.util.Scannable;
 import net.minecraft.resources.ResourceLocation;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
+import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -121,6 +123,11 @@ public class ModEventBusEvents {
                 return IDimorphism.UNGENDERED;
             }
             return gendered.getGender();
+        }
+
+        @SubscribeEvent
+        public static void addReloadListeners(AddReloadListenerEvent event) {
+            event.addListener(new HolonetPages());
         }
 
         @SubscribeEvent

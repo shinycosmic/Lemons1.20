@@ -1,0 +1,79 @@
+package net.lemon.animalia.util;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import net.lemon.animalia.Animalia;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import javax.annotation.Nullable;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class HolonetPages extends SimpleJsonResourceReloadListener {
+    private static final Gson GSON = new Gson();
+    private static Map<ResourceLocation, Entry> pages = Map.of();
+
+    public record Entry(ResourceLocation id, String order, String family, String name, @Nullable TagKey<Item> breedingTag, String trivia, boolean lockedOnStart) {}
+
+    public HolonetPages() {super(GSON, "holonet");}
+
+    @Override
+    protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
+        Map<ResourceLocation, Entry> loaded = new LinkedHashMap<>();
+        files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(file -> {
+            try {
+                Entry entry = parse(GsonHelper.convertToJsonObject(file.getValue(), "holonet page"));
+                loaded.put(entry.id(), entry);
+            } catch (RuntimeException e) {
+                Animalia.LOGGER.warn("Skipping Holonet page {}: {}", file.getKey(), e.getMessage());
+            }
+        });
+        pages = Collections.unmodifiableMap(loaded);
+        Animalia.LOGGER.info("Loaded {} Holonet datapack pages", pages.size());
+    }
+
+    private static Entry parse(JsonObject json) {
+        ResourceLocation id = new ResourceLocation(GsonHelper.getAsString(json, "id"));
+        String order = GsonHelper.getAsString(json, "order");
+        if (id.getNamespace().equals(Animalia.MODID)) {
+            throw new IllegalArgumentException(id + " is from " + Animalia.MODID);
+        }
+        if (!ForgeRegistries.ENTITY_TYPES.containsKey(id)) {
+            throw new IllegalArgumentException("unknown entity " + id);
+        }
+        String tag = GsonHelper.getAsString(json, "breeding_item", "");
+        TagKey<Item> breedingTag = tag.isEmpty() ? null
+                : TagKey.create(Registries.ITEM, new ResourceLocation(tag.startsWith("#") ? tag.substring(1) : tag));
+        return new Entry(id, order,
+                GsonHelper.getAsString(json, "family", ""),
+                GsonHelper.getAsString(json, "name", ""),
+                breedingTag,
+                GsonHelper.getAsString(json, "trivia", ""),
+                GsonHelper.getAsBoolean(json, "lockedOnStart", true));
+    }
+
+    public static boolean has(EntityType<?> type) {
+        return pages.containsKey(ForgeRegistries.ENTITY_TYPES.getKey(type));
+    }
+
+    @Nullable
+    public static Entry get(ResourceLocation id) {
+        return pages.get(id);
+    }
+
+    public static Collection<Entry> all() {
+        return pages.values();
+    }
+}
