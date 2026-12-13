@@ -90,40 +90,43 @@
 		"exhausted": {
 			"loop": true,
 			"bones": {
+				"caudal": {
+					"rotation": {
+						"vector": [0, -14, 0]
+					}
+				},
+				"leftPelvic": {
+					"rotation": {
+						"vector": [0, 0, 51.75]
+					}
+				},
+				"leftPectoral": {
+					"rotation": {
+						"vector": [0.4466, -21.6252, -12.1769]
+					},
+					"position": {
+						"vector": [0.125, 0, 0]
+					}
+				},
+				"rightPelvic": {
+					"rotation": {
+						"vector": [0, "30.75-math.sin(query.anim_time*720-100)*-15", 0]
+					}
+				},
+				"rightPectoral": {
+					"rotation": {
+						"vector": [0, 0, -11.5]
+					}
+				},
 				"main": {
 					"rotation": {
 						"vector": [0, 0, -90]
 					},
 					"position": {
-						"vector": [4, 0.95, 0]
+						"vector": [0, -3, 0]
 					},
 					"scale": {
-						"vector": ["1+math.sin(query.anim_time*800)*0.02", 1, 1]
-					}
-				},
-				"caudal": {
-					"rotation": {
-						"vector": [0, 0, 0]
-					}
-				},
-				"leftPectoral": {
-					"rotation": {
-						"vector": [0, 0, 0]
-					}
-				},
-				"leftPelvic": {
-					"rotation": {
-						"vector": [0, 0, 47.75]
-					}
-				},
-				"rightPectoral": {
-					"rotation": {
-						"vector": [0, "30.75-math.sin(query.anim_time*720-100)*-15", 0]
-					}
-				},
-				"rightPelvic": {
-					"rotation": {
-						"vector": [0, 0, -12.5]
+						"vector": ["1+math.sin(query.anim_time*800)*0.03", 1, 1]
 					}
 				}
 			}
