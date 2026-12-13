@@ -106,7 +106,7 @@ public class ModEventBusEvents {
         @SubscribeEvent
         public static void onAttackEntity(AttackEntityEvent event) {
             if (event.getEntity().level().isClientSide()) return;
-            if (event.getTarget() instanceof Scannable scannable) {
+            if (event.getTarget() instanceof Scannable || HolonetPages.has(event.getTarget().getType())) {
                 Player player = event.getEntity();
                 player.getCapability(HolonetCapabilityProvider.HOLONET_CAPABILITY).ifPresent(cap -> {
                     ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(event.getTarget().getType());
