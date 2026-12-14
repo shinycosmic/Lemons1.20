@@ -7,6 +7,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -33,18 +35,7 @@ public class DiscoverSpeciesPacket {
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
-            ClientDiscoveryCache.addDiscovery(entityType.toString() + "_" + gender);
-            Minecraft mc = Minecraft.getInstance();
-            if (mc.player != null) {
-                mc.player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0F, 1.0F);
-                EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(entityType);
-                if (type != null) {
-                    Component name = type.getDescription();
-                    mc.getToasts().addToast(new DiscoveryToast(name));
-                }
-            }
-        });
+        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.discoverSpecies(entityType, gender)));
         ctx.get().setPacketHandled(true);
     }
 }

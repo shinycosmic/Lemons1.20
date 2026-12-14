@@ -7,6 +7,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
@@ -36,13 +38,7 @@ public class SyncStickingProjectilePacket {
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
-            StickingProjectileType type = StickingProjectileTypes.get(typeId);
-            Minecraft mc = Minecraft.getInstance();
-            if (type != null && mc.level != null && mc.level.getEntity(entityId) instanceof LivingEntity living) {
-                living.getCapability(StickingProjectilesCapabilityProvider.STICKING_PROJECTILES).ifPresent(cap -> cap.setCount(type, count));
-            }
-        });
+        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.syncStickingProjectile(entityId, StickingProjectileTypes.get(typeId), count)));
         ctx.get().setPacketHandled(true);
     }
 }
