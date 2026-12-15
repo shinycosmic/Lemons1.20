@@ -41,6 +41,8 @@ import net.minecraftforge.common.Tags;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.core.animation.AnimationController;
@@ -69,6 +71,8 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
     protected static final RawAnimation STILL = RawAnimation.begin().thenLoop("still");
     protected static final RawAnimation BEACHED = RawAnimation.begin().thenLoop("beached");
     protected static final RawAnimation BEACHED_REST = RawAnimation.begin().thenLoop("exhausted");
+
+    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private int eatTicks = 0;
     private int grazeTicks = 0;
     private int wantsToGrazeUntil;
@@ -105,6 +109,11 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
         }
 
         super.customServerAiStep();
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 
     public String getScientificName() {

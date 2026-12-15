@@ -51,6 +51,7 @@ public class ModItemModelProvider extends ItemModelProvider {
 
         //Misc
         simpleItem(ModItems.FISH_EGG);
+        simpleItem(ModItems.INSECT_EGG);
         simpleItem(ModItems.MOUND_FISH_EGG);
         simpleItem(ModItems.AMPHIBIAN_EGG);
         simpleItem(ModItems.BETTA_FISH_EGG);

@@ -32,8 +32,6 @@ import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class AenigmachannaEntity extends BottomWalkerSwimmerBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
-
     public AenigmachannaEntity(EntityType<? extends FishBase> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
@@ -126,11 +124,6 @@ public class AenigmachannaEntity extends BottomWalkerSwimmerBase implements GeoE
             return true;
         }
         return false;
-    }
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
     }
 
 }

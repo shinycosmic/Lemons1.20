@@ -48,6 +48,8 @@ import net.minecraftforge.common.ForgeMod;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.object.PlayState;
@@ -75,6 +77,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     private static final EntityDataAccessor<Byte> CLIMB_DATA = SynchedEntityData.defineId(AnimaliaLandBase.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> IS_PASSIVE = SynchedEntityData.defineId(AnimaliaLandBase.class, EntityDataSerializers.BOOLEAN);
 
+    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private int grazeTicks = 0;
     private int wantsToGrazeUntil;
     private int eatTicks = 0;
@@ -252,6 +255,11 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     protected SoundEvent getAmbientSound() {
         if(this.isAsleep() || this.isHiding()) {return null;}
         return SoundEvents.RABBIT_AMBIENT;
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 
     protected SoundEvent getHurtSound(DamageSource pDamageSource) {

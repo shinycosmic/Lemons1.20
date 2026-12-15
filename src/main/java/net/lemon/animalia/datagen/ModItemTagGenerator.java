@@ -31,6 +31,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         tag(Tags.Items.EGGS).add(ModItems.MOUND_FISH_EGG.get());
         tag(Tags.Items.EGGS).add(ModItems.BETTA_FISH_EGG.get());
         tag(Tags.Items.EGGS).add(ModItems.AMPHIBIAN_EGG.get());
+        tag(Tags.Items.EGGS).add(ModItems.INSECT_EGG.get());
 
         tag(ModTags.Items.TO_COOKED_FISH).add(ModItems.RAW_FISH.get());
         tag(ModTags.Items.TO_COOKED_FISH).add(ModItems.RAW_ICEFISH.get());
@@ -66,6 +67,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         tag(ModTags.Items.FISH_FOOD).add(ModItems.AMPHIPOD.get());
         tag(ModTags.Items.FISH_FOOD).add(ModItems.RAW_CRUSTACEAN.get());
         tag(ModTags.Items.FISH_FOOD).addTag(Tags.Items.SEEDS);
+        tag(ModTags.Items.FISH_FOOD).add(ModItems.INSECT_EGG.get());
 
         tag(ModTags.Items.BIVALVES).add(ModBlocks.CREAM_MUSSEL.get().asItem());
         tag(ModTags.Items.BIVALVES).add(ModBlocks.YELLOW_MUSSEL.get().asItem());

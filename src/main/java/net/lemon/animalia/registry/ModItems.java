@@ -35,6 +35,7 @@ public class ModItems {
     public static final RegistryObject<Item> AMPHIBIAN_EGG = ITEMS.register("amphibian_egg", () -> new FishEggItem(new Item.Properties()));
 //    public static final RegistryObject<Item> SHARK_EGG = ITEMS.register("shark_egg", () -> new FishEggItem(new Item.Properties()));
     public static final RegistryObject<Item> BETTA_FISH_EGG = ITEMS.register("betta_fish_egg", () -> new BettaFishEggItem(new Item.Properties()));
+    public static final RegistryObject<Item> INSECT_EGG = ITEMS.register("insect_egg", () -> new LandEggItem(new Item.Properties()));
     public static final RegistryObject<Item> HOLONET = ITEMS.register("holonet", () -> new HolonetItem(new Item.Properties().stacksTo(1)));
 
     //Animal Items
