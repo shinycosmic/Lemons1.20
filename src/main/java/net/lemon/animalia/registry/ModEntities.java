@@ -1,12 +1,14 @@
 package net.lemon.animalia.registry;
 
 import net.lemon.animalia.Animalia;
+import net.lemon.animalia.entity.bases.AnimaliaGenericEgg;
 import net.lemon.animalia.entity.custom.*;
 import net.lemon.animalia.entity.custom.ProteusEntity;
 import net.lemon.animalia.entity.projectiles.QuillProjectile;
 import net.lemon.animalia.entity.projectiles.WaterSpitProjectile;
 import net.lemon.animalia.item.AnimaliaBucketItem;
 import net.lemon.animalia.item.AnimaliaSpawnEggItem;
+import net.lemon.animalia.item.GenericEntityEggItem;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -27,6 +29,8 @@ public class ModEntities {
     public static final DeferredRegister<Item> SPAWN_EGGS = DeferredRegister.create(ForgeRegistries.ITEMS, Animalia.MODID);
     public static final DeferredRegister<Item> BUCKETS = DeferredRegister.create(ForgeRegistries.ITEMS, Animalia.MODID);
     public static final Map<String, RegistryObject<Item>> BUCKET_MAP= new HashMap<>();
+    public static final DeferredRegister<Item> EGG_ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Animalia.MODID);
+    public static final Map<String, RegistryObject<Item>> EGG_ITEM_MAP = new HashMap<>();
     public static final Map<RegistryObject<? extends EntityType<? extends LivingEntity>>, Supplier<AttributeSupplier>> ATTRIBUTE_SUPPLIERS = new HashMap<>();
 
     public static final RegistryObject<EntityType<ToothfishEntity>> DISSOSTICHUS_ELEGINOIDES = registerEntityType("dissostichus_eleginoides", ToothfishEntity::new, ModMobCategories.ANIMALIA_BOTTOM_DWELLER_FISH, 0.9f, 0.9f, ToothfishEntity::setAttributes, 0x4D5267, 0xA5A8B0, true);
@@ -132,6 +136,11 @@ public class ModEntities {
     public static final RegistryObject<EntityType<QuillProjectile>> QUILL = ENTITY_TYPES.register("quill",
             () -> EntityType.Builder.<QuillProjectile>of(QuillProjectile::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build("quill"));
 
+    public static final RegistryObject<EntityType<AnimaliaGenericEgg>> EAGLE_EGG = registerEggType("eagle_egg", 0.4f, 0.5f);
+    public static final RegistryObject<EntityType<AnimaliaGenericEgg>> PENGUIN_EGG = registerEggType("penguin_egg", 0.4f, 0.5f);
+    public static final RegistryObject<EntityType<AnimaliaGenericEgg>> LARGE_EGG = registerEggType("large_egg", 0.4f, 0.5f);
+    public static final RegistryObject<EntityType<AnimaliaGenericEgg>> MEDIUM_EGG = registerEggType("medium_egg", 0.3f, 0.4f);
+    public static final RegistryObject<EntityType<AnimaliaGenericEgg>> SMALL_EGG = registerEggType("small_egg", 0.2f, 0.25f);
 
     //Supplier Helper Methods
     public static <T extends Mob> RegistryObject<EntityType<T>> registerEntityType
@@ -152,11 +161,19 @@ public class ModEntities {
         return type;
     }
 
+    public static RegistryObject<EntityType<AnimaliaGenericEgg>> registerEggType(String name, float width, float height) {
+        RegistryObject<EntityType<AnimaliaGenericEgg>> type = ENTITY_TYPES.register(name, () -> EntityType.Builder.<AnimaliaGenericEgg>of(AnimaliaGenericEgg::new, MobCategory.MISC).sized(width, height).build(name));
+        ATTRIBUTE_SUPPLIERS.put(type, AnimaliaGenericEgg::setAttributes);
+        EGG_ITEM_MAP.put(name, EGG_ITEMS.register(name, () -> new GenericEntityEggItem(type, new Item.Properties().stacksTo(1))));
+        return type;
+    }
+
     //These should not need to be touched
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
         SPAWN_EGGS.register(eventBus);
         BUCKETS.register(eventBus);
+        EGG_ITEMS.register(eventBus);
     }
 
     public static RegistryObject<Item> registerBucket(String name, Supplier<? extends EntityType<?>> type) {

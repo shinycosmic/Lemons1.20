@@ -77,6 +77,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         for (RegistryObject<Item> egg : ModEntities.SPAWN_EGGS.getEntries()) {
             withExistingParent(egg.getId().getPath(), mcLoc("item/template_spawn_egg"));
         }
+
+        for (RegistryObject<Item> egg : ModEntities.EGG_ITEMS.getEntries()) {
+            simpleItem(egg);
+        }
     }
 
     private ItemModelBuilder simpleItem(RegistryObject<Item> item) {

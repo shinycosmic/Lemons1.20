@@ -1,11 +1,17 @@
 package net.lemon.animalia.registry;
 
+import net.lemon.animalia.entity.bases.helpers.AnimaliaEntityEggVar;
 import net.lemon.animalia.entity.render.*;
+import net.lemon.animalia.entity.render.bases.AnimaliaGenericEggRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public class AnimaliaRenderInit {
     public static void init() {
         //put render initializers here
+        for (AnimaliaEntityEggVar variant : AnimaliaEntityEggVar.values()) {
+            EntityRenderers.register(variant.getType(), AnimaliaGenericEggRenderer::new);
+        }
+
         EntityRenderers.register(ModEntities.DISSOSTICHUS_ELEGINOIDES.get(), ChileanSeaBassRenderer::new);
         EntityRenderers.register(ModEntities.ELEGINOPS_MACLOVINUS.get(), EleginopsMaclovinusRenderer::new);
         EntityRenderers.register(ModEntities.PSEUDAPHRITIS_URVILLII.get(), PseudaphritisUrvilliiRenderer::new);

@@ -7,6 +7,7 @@ import net.lemon.animalia.entity.aimove.ClimberMoveControl;
 import net.lemon.animalia.entity.bases.helpers.*;
 import net.lemon.animalia.entity.navigation.ClimberPathNavigation;
 import net.lemon.animalia.item.FishEggItem;
+import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.registry.ModItems;
 import net.lemon.animalia.registry.ModTags;
 import net.lemon.animalia.util.Scannable;
@@ -773,9 +774,12 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
                 break;
             case LIVE_BIRTH:
                 this.giveBirth(level);
-                break;
             case BLOCK_EGG:
                 this.dropEggItem(); //TODO implement layEggInNest()
+                break;
+            case ENTITY_EGG:
+                this.layEggEntity(level);
+                break;
         }
     }
 
@@ -785,21 +789,46 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     }
 
     public void giveBirth(ServerLevel level) {
-        if(!level.isClientSide) {
-            EntityType<?> type = this.getType();
-            Entity entity = type.create(level);
-            if (!(entity instanceof AnimaliaLandBase baby)) return;
-
-            baby.setBaby(true);
-            baby.moveTo(this.getX(), this.getY(), this.getZ(), 0.0F, 0.0F);
-            baby.setVarSizeMultiplier(this.genVarSizeMultiplier());
-            baby.setGender(this.random.nextInt(2));
-            baby.setBold(this.random.nextFloat() < baby.boldChance());
-            level.addFreshEntityWithPassengers(baby);
-            if (level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
-                level.addFreshEntity(new ExperienceOrb(level, this.getX(), this.getY(), this.getZ(), this.random.nextInt(7) + 1));
-            }
+        if (spawnBaby(level, this.getType(), this.getX(), this.getY(), this.getZ())) {
+            this.giveXp(level);
         }
+    }
+
+    public static boolean spawnBaby(ServerLevel level, EntityType<?> type, double x, double y, double z) {
+        if (!(type.create(level) instanceof AnimaliaLandBase baby)) return false;
+
+        baby.setBaby(true);
+        baby.moveTo(x, y, z, level.random.nextFloat() * 360.0F, 0.0F);
+        baby.setVarSizeMultiplier(baby.genVarSizeMultiplier());
+        baby.setGender(baby.getRandom().nextInt(2));
+        baby.setBold(baby.getRandom().nextFloat() < baby.boldChance());
+        level.addFreshEntityWithPassengers(baby);
+        return true;
+    }
+
+    public void giveXp(ServerLevel level) {
+        if (level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+            level.addFreshEntity(new ExperienceOrb(level, this.getX(), this.getY(), this.getZ(), this.random.nextInt(7) + 1));
+        }
+    }
+
+    public AnimaliaEntityEggVar getEggVariant() {
+        return AnimaliaEntityEggVar.MEDIUM;
+    }
+
+    public int hatchTicks() {
+        return 24000;
+    }
+
+    public void layEggEntity(ServerLevel level) {
+        AnimaliaGenericEgg egg = this.getEggVariant().getType().create(level);
+        if (egg == null) return;
+
+        egg.setSpecies(this.getType());
+        egg.setHatchTicks(this.hatchTicks());
+        egg.moveTo(this.getX(), this.getY(), this.getZ(), this.random.nextFloat() * 360.0F, 0.0F);
+        level.addFreshEntity(egg);
+        this.giveXp(level);
     }
 
     public boolean isPregnant() {
