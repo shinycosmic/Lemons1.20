@@ -774,6 +774,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
                 break;
             case LIVE_BIRTH:
                 this.giveBirth(level);
+                break;
             case BLOCK_EGG:
                 this.dropEggItem(); //TODO implement layEggInNest()
                 break;

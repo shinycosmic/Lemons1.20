@@ -136,11 +136,7 @@ public class ModEntities {
     public static final RegistryObject<EntityType<QuillProjectile>> QUILL = ENTITY_TYPES.register("quill",
             () -> EntityType.Builder.<QuillProjectile>of(QuillProjectile::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build("quill"));
 
-    public static final RegistryObject<EntityType<AnimaliaGenericEgg>> EAGLE_EGG = registerEggType("eagle_egg", 0.4f, 0.5f);
-    public static final RegistryObject<EntityType<AnimaliaGenericEgg>> PENGUIN_EGG = registerEggType("penguin_egg", 0.4f, 0.5f);
-    public static final RegistryObject<EntityType<AnimaliaGenericEgg>> LARGE_EGG = registerEggType("large_egg", 0.4f, 0.5f);
     public static final RegistryObject<EntityType<AnimaliaGenericEgg>> MEDIUM_EGG = registerEggType("medium_egg", 0.3f, 0.4f);
-    public static final RegistryObject<EntityType<AnimaliaGenericEgg>> SMALL_EGG = registerEggType("small_egg", 0.2f, 0.25f);
 
     //Supplier Helper Methods
     public static <T extends Mob> RegistryObject<EntityType<T>> registerEntityType
