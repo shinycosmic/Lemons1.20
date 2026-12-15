@@ -93,6 +93,7 @@ public class LandEggItem extends Item {
         baby.setEatAge(-12000);
         baby.setVarSizeMultiplier(baby.genVarSizeMultiplier());
         baby.setGender(baby.getRandom().nextInt(2));
+        baby.setBold(baby.getRandom().nextFloat() < baby.boldChance());
         baby.copyPosition(player);
         baby.setPersistenceRequired();
 
@@ -135,6 +136,7 @@ public class LandEggItem extends Item {
         baby.setEatAge(-12000);
         baby.setVarSizeMultiplier(baby.genVarSizeMultiplier());
         baby.setGender(baby.getRandom().nextInt(2));
+        baby.setBold(baby.getRandom().nextFloat() < baby.boldChance());
         baby.setPersistenceRequired();
 
         server.addFreshEntity(baby);
