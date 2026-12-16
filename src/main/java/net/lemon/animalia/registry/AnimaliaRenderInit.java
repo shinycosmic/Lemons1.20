@@ -3,6 +3,8 @@ package net.lemon.animalia.registry;
 import net.lemon.animalia.entity.bases.helpers.AnimaliaEntityEggVar;
 import net.lemon.animalia.entity.render.*;
 import net.lemon.animalia.entity.render.bases.AnimaliaGenericEggRenderer;
+import net.lemon.animalia.entity.render.land.*;
+import net.lemon.animalia.entity.render.water.*;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public class AnimaliaRenderInit {
