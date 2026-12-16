@@ -1,0 +1,169 @@
+package net.lemon.animalia.entity.custom.water;
+
+import net.lemon.animalia.entity.ai.ArcherfishShootGoal;
+import net.lemon.animalia.entity.bases.helpers.ActivityTime;
+import net.lemon.animalia.entity.bases.FishBase;
+import net.lemon.animalia.registry.ModEntities;
+import net.lemon.animalia.registry.ModItems;
+import net.lemon.animalia.registry.ModTags;
+import net.lemon.animalia.registry.spawning.SpawnBand;
+import net.lemon.animalia.util.AnimaliaFunctionUtil;
+import net.lemon.animalia.util.HolonetEntities;
+import net.lemon.animalia.util.Scannable;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.*;
+import software.bernie.geckolib.core.object.PlayState;
+
+public class ToxotesEntity extends FishBase implements GeoEntity, Scannable {
+
+    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
+    private static final EntityDataAccessor<Boolean> IS_SHOOTING = SynchedEntityData.defineId(ToxotesEntity.class, EntityDataSerializers.BOOLEAN);
+
+
+    public ToxotesEntity(EntityType<? extends FishBase> entityType, Level level) {
+        super(entityType, level);
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(IS_SHOOTING, false);
+    }
+
+    public boolean isShooting() {
+        return this.entityData.get(IS_SHOOTING);
+    }
+
+    public void setShooting(boolean shooting) {
+        this.entityData.set(IS_SHOOTING, shooting);
+    }
+
+    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(1, new ArcherfishShootGoal(this, 200, 400));
+        super.registerGoals();
+    }
+
+    public static AttributeSupplier setAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 6D)
+                .add(Attributes.MOVEMENT_SPEED, 0.8f)
+                .build();
+    }
+
+    @Override
+    public SpawnBand spawnBand() {
+        return SpawnBand.SHALLOW;
+    }
+
+    public float getSwimSpeed() {
+        return 0.8f;
+    }
+
+    public int getEatLength() { return 5; }
+
+    @Override
+    public TagKey<Item> getFoodTag() {
+        return ModTags.Items.INVERTEBRATE;
+    }
+
+    @Override
+    public Item getBreedingItem() {
+        return ModItems.FISH_FOOD.get();
+    }
+
+    @Override
+    public ActivityTime activityTime() {
+        return ActivityTime.NONE;
+    }
+
+    @Override
+    public AppName getApp() {
+        return AppName.FISH;
+    }
+
+    @Override
+    public Component getTrivia() {
+        return Component.translatable("trivia.wildlifeexplorers.toxotes_chatareus");
+    }
+
+    @Override
+    public Component getFamily() {
+        return Component.translatable("family.wildlifeexplorers.toxotidae");
+    }
+
+    @Override
+    public Component getOrder() {
+        return Component.translatable("order.wildlifeexplorers.carangiformes");
+    }
+
+    @Override
+    public int getScaleforGUI() {
+        if (this.getType() == ModEntities.TOXOTES_CHATAREUS.get()) {
+            return 30;
+        }
+        return Scannable.super.getScaleforGUI();
+    }
+
+    @Override
+    public int getScaleforDetailGUI() {
+        int currScale = Scannable.super.getScaleforDetailGUI();
+        return (int) (currScale * 0.6f);
+    }
+
+    public static void registerHolonet() {
+        HolonetEntities.register(ModEntities.TOXOTES_CHATAREUS, Scannable.AppName.FISH, "Carangiformes");
+    }
+
+    @Override
+    public float genVarSizeMultiplier() {
+        if (this.getType() == ModEntities.TOXOTES_CHATAREUS.get()) {
+            return AnimaliaFunctionUtil.getScaleForSize(19, 40);
+        }
+        return 1;
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        super.registerControllers(controllers);
+        controllers.add(new AnimationController<>(this, "shoot_controller", 0, this::shootPredicate));
+    }
+
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
+        if (this.isShooting()) {
+            controller.setAnimation(RawAnimation.begin().then("idle", Animation.LoopType.LOOP));
+            return true;
+        }
+        return false;
+    }
+
+    private <T extends GeoAnimatable> PlayState shootPredicate(AnimationState<T> state) {
+        if (this.isShooting() && !this.isBaby()) {
+            state.getController().setAnimation(RawAnimation.begin().then("shoot", Animation.LoopType.PLAY_ONCE));
+            return PlayState.CONTINUE;
+        }
+        return PlayState.STOP;
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
+    }
+
+
+}

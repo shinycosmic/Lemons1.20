@@ -1,9 +1,7 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.RegSchoolingEntity;
-import net.lemon.animalia.entity.custom.TautogaEntity;
-import net.lemon.animalia.entity.model.fish.SardineModel;
+import net.lemon.animalia.entity.custom.water.TautogaEntity;
 import net.lemon.animalia.entity.model.fish.TautogaOnitisModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

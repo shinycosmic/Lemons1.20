@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.model.fish;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.TautogaEntity;
+import net.lemon.animalia.entity.custom.water.TautogaEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.ForgeRegistries;

@@ -340,6 +340,7 @@
   "order.wildlifeexplorers.rodentia": "Rodentia",
   "order.wildlifeexplorers.clupeiformes": "Clupeiformes",
   "order.wildlifeexplorers.labriformes": "Labriformes",
+  "order.wildlifeexplorers.julida": "Julida",
 
   "family.wildlifeexplorers.percophidae": "Percophidae",
   "family.wildlifeexplorers.eleginopidae": "Eleginopidae",
@@ -390,6 +391,7 @@
   "family.wildlifeexplorers.dussumieriidae": "Dussumieriidae",
   "family.wildlifeexplorers.labridae": "Labridae",
   "family.wildlifeexplorers.congiopodidae": "Congiopodidae",
+  "family.wildlifeexplorers.julidae": "Julidae",
 
   "trivia.wildlifeexplorers.dissostichus_eleginoides": "The Chilean Sea Bass, also known as the Patagonian Toothfish is an icefish that lives in the southern cold oceans at depths of 45 to over 3000 meters deep.",
   "trivia.wildlifeexplorers.percophis_brasiliensis": "The Brazilian Flathead is considered to be the most basal member of Notothenioidei. It lives off the coast of Brazil and Argentina.",
@@ -478,6 +480,7 @@
   "trivia.wildlifeexplorers.sardina_pilchardus": "The European pilchard is a small schooling forage fish that can be found in the northeast Atlantic, Mediterranean and the Black Sea. They move towards deeper cooler waters during fall and winter, returning to shallower waters when it is warmer.",
   "trivia.wildlifeexplorers.congiopodus_torvus": "The smooth horsefish is a medium sized bottom dwelling fish that has a projected mouth and a tall dorsal fin that extends to its head. They are endemic to temperate waters of southern Africa. Babies have rough skin while adults are smooth, hence the name.",
   "trivia.wildlifeexplorers.tautoga_onitis": "The Tautog, also known as the blackfish is a species of wrasse that can be found in shallow waters. They have powerful jaws, allowing them to crush hard shelled prey. Their young take shelter in sea grasses and are green for camouflage.",
+  "trivia.wildlifeexplorers.inversotyphlus_ammirandus": "Inversotyphlus ammirandus is a species of blind cave millipede that has been found in deep caverns in Albania. It has adaptations for filter-feeding and may be semi-aquatic.",
 
   "debug.wildlifeexplorers.trivia": "If this value displays, there is a bug [trivia]",
   "debug.wildlifeexplorers.family": "if this text appears, there is a bug [family]",

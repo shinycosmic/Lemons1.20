@@ -1,9 +1,7 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.RegSchoolingEntity;
-import net.lemon.animalia.entity.custom.SpinnerSharkEntity;
-import net.lemon.animalia.entity.model.fish.AcanthurusModel;
+import net.lemon.animalia.entity.custom.water.SpinnerSharkEntity;
 import net.lemon.animalia.entity.model.fish.CarcharhinusBrevipinnaModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

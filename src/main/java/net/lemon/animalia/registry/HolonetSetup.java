@@ -1,6 +1,7 @@
 package net.lemon.animalia.registry;
 
-import net.lemon.animalia.entity.custom.*;
+import net.lemon.animalia.entity.custom.land.*;
+import net.lemon.animalia.entity.custom.water.*;
 
 public class HolonetSetup {
 

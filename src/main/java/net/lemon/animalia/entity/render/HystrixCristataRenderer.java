@@ -1,15 +1,10 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.AilurusFulgensEntity;
-import net.lemon.animalia.entity.custom.HystrixCristataEntity;
-import net.lemon.animalia.entity.model.field.AilurusFulgensModel;
+import net.lemon.animalia.entity.custom.land.HystrixCristataEntity;
 import net.lemon.animalia.entity.model.field.HystrixCristataModel;
-import net.lemon.animalia.entity.render.layer.HeldItemGeoLayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemDisplayContext;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 

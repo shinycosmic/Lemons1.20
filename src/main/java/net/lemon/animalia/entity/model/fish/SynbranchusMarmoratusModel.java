@@ -1,10 +1,9 @@
 package net.lemon.animalia.entity.model.fish;//package net.lemon.animalia.entity.model;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.SynbranchusEntity;
+import net.lemon.animalia.entity.custom.water.SynbranchusEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
 
 public class SynbranchusMarmoratusModel extends AnimaliaCustomModel<SynbranchusEntity> {
     public ResourceLocation getModelResource(SynbranchusEntity object) {

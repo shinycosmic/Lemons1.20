@@ -1,10 +1,9 @@
 package net.lemon.animalia.entity.model.fish;//package net.lemon.animalia.entity.model;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.MastacembelusEntity;
+import net.lemon.animalia.entity.custom.water.MastacembelusEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
 
 public class SinobdellaSinensisModel extends AnimaliaCustomModel<MastacembelusEntity> {
     public ResourceLocation getModelResource(MastacembelusEntity object) {

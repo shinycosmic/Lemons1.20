@@ -1,10 +1,8 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.PelagicInvertSwimmerEntity;
-import net.lemon.animalia.entity.custom.RegSchoolingEntity;
+import net.lemon.animalia.entity.custom.water.PelagicInvertSwimmerEntity;
 import net.lemon.animalia.entity.model.field.PelagicInvertSwimmerModel;
-import net.lemon.animalia.entity.model.fish.AcanthurusModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

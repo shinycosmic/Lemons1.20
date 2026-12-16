@@ -3,13 +3,11 @@ package net.lemon.animalia.entity.render.layer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.BettaEntity;
-import net.lemon.animalia.entity.custom.MastacembelusEntity;
+import net.lemon.animalia.entity.custom.water.MastacembelusEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 

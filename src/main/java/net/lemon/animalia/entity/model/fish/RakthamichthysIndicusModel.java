@@ -1,10 +1,9 @@
 package net.lemon.animalia.entity.model.fish;//package net.lemon.animalia.entity.model;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.RakthamichthysEntity;
+import net.lemon.animalia.entity.custom.water.RakthamichthysEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
 
 public class RakthamichthysIndicusModel extends AnimaliaCustomModel<RakthamichthysEntity> {
     public ResourceLocation getModelResource(RakthamichthysEntity object) {

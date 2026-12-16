@@ -3,7 +3,7 @@ package net.lemon.animalia.entity.render.layer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.BettaEntity;
+import net.lemon.animalia.entity.custom.water.BettaEntity;
 import net.lemon.animalia.entity.custom.traits.BettaTraits;
 import net.lemon.animalia.util.ColorUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -12,8 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
-
-import java.awt.*;
 
 public class BettaSplendensColorLayer extends GeoRenderLayer<BettaEntity> {
 

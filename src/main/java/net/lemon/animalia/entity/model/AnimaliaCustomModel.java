@@ -2,7 +2,7 @@ package net.lemon.animalia.entity.model;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.lemon.animalia.entity.bases.AnimaliaBreedableWater;
-import net.lemon.animalia.entity.custom.RegSchoolingEntity;
+import net.lemon.animalia.entity.custom.water.RegSchoolingEntity;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

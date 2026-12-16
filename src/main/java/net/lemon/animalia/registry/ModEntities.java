@@ -2,8 +2,9 @@ package net.lemon.animalia.registry;
 
 import net.lemon.animalia.Animalia;
 import net.lemon.animalia.entity.bases.AnimaliaGenericEgg;
-import net.lemon.animalia.entity.custom.*;
-import net.lemon.animalia.entity.custom.ProteusEntity;
+import net.lemon.animalia.entity.custom.water.ProteusEntity;
+import net.lemon.animalia.entity.custom.land.*;
+import net.lemon.animalia.entity.custom.water.*;
 import net.lemon.animalia.entity.projectiles.QuillProjectile;
 import net.lemon.animalia.entity.projectiles.WaterSpitProjectile;
 import net.lemon.animalia.item.AnimaliaBucketItem;
@@ -128,6 +129,9 @@ public class ModEntities {
     public static final RegistryObject<EntityType<AilurusFulgensEntity>> AILURUS_FULGENS = registerEntityType("ailurus_fulgens", AilurusFulgensEntity::new, ModMobCategories.ANIMALIA_LAND, 1f, 1f, AilurusFulgensEntity::setAttributes, 0xc25937, 0xe3c7af);
     public static final RegistryObject<EntityType<HystrixCristataEntity>> HYSTRIX_CRISTATA = registerEntityType("hystrix_cristata", HystrixCristataEntity::new, ModMobCategories.ANIMALIA_LAND, 1f, 1f, HystrixCristataEntity::setAttributes, 0x141010, 0xd7e1e3);
 
+
+    //Buggies
+    public static final RegistryObject<EntityType<MillipedeEntity>> INVERSOTYPHLUS_AMMIRANDUS = registerEntityType("inversotyphlus_ammirandus", MillipedeEntity::new, ModMobCategories.ANIMALIA_LAND, 1f, 1f, MillipedeEntity::setAttributes, 0xda8c37, 0x3d2414);
 
 
 

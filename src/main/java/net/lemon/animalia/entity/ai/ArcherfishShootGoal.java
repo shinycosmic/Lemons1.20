@@ -1,6 +1,6 @@
 package net.lemon.animalia.entity.ai;
 
-import net.lemon.animalia.entity.custom.ToxotesEntity;
+import net.lemon.animalia.entity.custom.water.ToxotesEntity;
 import net.lemon.animalia.entity.projectiles.WaterSpitProjectile;
 import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.registry.ModTags;

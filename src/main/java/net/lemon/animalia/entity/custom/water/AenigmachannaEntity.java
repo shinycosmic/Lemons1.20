@@ -1,0 +1,120 @@
+package net.lemon.animalia.entity.custom.water;
+
+import net.lemon.animalia.entity.bases.BottomWalkerSwimmerBase;
+import net.lemon.animalia.entity.bases.FishBase;
+import net.lemon.animalia.entity.bases.helpers.ActivityTime;
+import net.lemon.animalia.registry.ModEntities;
+import net.lemon.animalia.registry.ModItems;
+import net.lemon.animalia.registry.ModTags;
+import net.lemon.animalia.registry.spawning.SpawnBand;
+import net.lemon.animalia.util.AnimaliaFunctionUtil;
+import net.lemon.animalia.util.HolonetEntities;
+import net.lemon.animalia.util.Scannable;
+import net.minecraft.network.chat.Component;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import software.bernie.geckolib.core.animation.*;
+
+public class AenigmachannaEntity extends BottomWalkerSwimmerBase implements GeoEntity, Scannable {
+    public AenigmachannaEntity(EntityType<? extends FishBase> pEntityType, Level pLevel) {
+        super(pEntityType, pLevel);
+    }
+
+    public static AttributeSupplier setAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 4D)
+                .add(Attributes.MOVEMENT_SPEED, 0.45f)
+                .build();
+    }
+
+    public float getSwimSpeed() {
+        return  0.8f;
+    }
+
+    @Override
+    public SpawnBand spawnBand() {return SpawnBand.CAVE_WATER;}
+
+    public int getWalkTime() {return 400 + random.nextInt(200);}
+
+    @Override
+    public TagKey<Item> getFoodTag() {return ModTags.Items.CRUSTACEAN;}
+
+    @Override
+    public Item getBreedingItem() {return ModItems.ARTEMIA.get();}
+
+    @Override
+    public ActivityTime activityTime() {return ActivityTime.NONE;}
+
+    @Override
+    public AppName getApp() {return AppName.FISH;}
+
+    @Override
+    public Component getTrivia() {
+        return Component.translatable("trivia.wildlifeexplorers.aenigmachanna_gollum");
+    }
+
+    @Override
+    public Component getFamily() {
+        return Component.translatable("family.wildlifeexplorers.aenigmachannidae");
+    }
+
+    @Override
+    public Component getOrder() {
+        return Component.translatable("order.wildlifeexplorers.anabantiformes");
+    }
+
+    @Override
+    public int getScaleforGUI() {
+        if (this.getType() == ModEntities.AENIGMACHANNA_GOLLUM.get()) {
+            return 24;
+        }
+        return Scannable.super.getScaleforGUI();
+    }
+
+    @Override
+    public int getScaleforDetailGUI() {
+        int currScale = Scannable.super.getScaleforDetailGUI();
+        if(this.getType() == ModEntities.AENIGMACHANNA_GOLLUM.get()) {
+            currScale *= 0.8f;
+        }
+        return currScale;
+    }
+
+    @Override
+    public float genVarSizeMultiplier() {
+        if (this.getType() == ModEntities.AENIGMACHANNA_GOLLUM.get()) {
+            return AnimaliaFunctionUtil.getScaleForSize(34, 32);
+        }
+        return 1;
+    }
+
+    public static void registerHolonet(){
+        HolonetEntities.register(ModEntities.AENIGMACHANNA_GOLLUM, Scannable.AppName.FISH, "Anabantiformes");
+
+    }
+
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
+        if (!this.isActuallyMoving()) {
+            if (this.isWalking()) {
+                if (this.getGroundIdleSwitch() == 0) {
+                    controller.setAnimation(RawAnimation.begin().then("idle2", Animation.LoopType.LOOP));
+                } else {
+                    controller.setAnimation(RawAnimation.begin().then("idle3", Animation.LoopType.LOOP));
+                }
+            } else {
+                controller.setAnimation(RawAnimation.begin().then("idle0", Animation.LoopType.LOOP));
+            }
+            return true;
+        }
+        return false;
+    }
+
+}

@@ -2,7 +2,7 @@ package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.BettaEntity;
+import net.lemon.animalia.entity.custom.water.BettaEntity;
 import net.lemon.animalia.entity.model.fish.BettaSplendensModel;
 import net.lemon.animalia.entity.render.layer.BettaSplendensColorLayer;
 import net.minecraft.client.renderer.MultiBufferSource;

@@ -1,0 +1,230 @@
+package net.lemon.animalia.entity.custom.water;
+
+import net.lemon.animalia.entity.ai.FishHideGoal;
+import net.lemon.animalia.entity.bases.helpers.ActivityTime;
+import net.lemon.animalia.entity.bases.AnimaliaBreedableWater;
+import net.lemon.animalia.entity.bases.BottomWalkerSwimmerBase;
+import net.lemon.animalia.entity.bases.FishBase;
+import net.lemon.animalia.registry.ModEntities;
+import net.lemon.animalia.registry.ModItems;
+import net.lemon.animalia.util.AnimaliaFunctionUtil;
+import net.lemon.animalia.util.HolonetEntities;
+import net.lemon.animalia.util.Scannable;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.*;
+
+public class SynbranchusEntity extends BottomWalkerSwimmerBase implements GeoEntity, Scannable {
+
+    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
+    private int stillTicks = 0;
+    private static final int FREEZE_DELAY = 10;
+
+    public SynbranchusEntity(EntityType<? extends FishBase> pEntityType, Level pLevel) {
+        super(pEntityType, pLevel);
+    }
+
+    @Override
+    public int getEatLength() { return 10; }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (this.level().isClientSide) {
+            if (this.isActuallyMoving()) {
+                this.stillTicks = 0;
+            } else {
+                this.stillTicks++;
+            }
+        }
+    }
+
+    public static AttributeSupplier setAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 3D)
+                .add(Attributes.MOVEMENT_SPEED, 0.4f)
+                .build();
+    }
+
+    @Override
+    public float getSwimSpeed() {
+        if(this.isWalking()) {
+            return 0.4f;
+        }
+        return 0.6f;
+    }
+
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        this.goalSelector.addGoal(5, new FishHideGoal(this));
+    }
+
+    @Override
+    public int getBurrowingLength() {
+        return 50;
+    }
+
+    @Override
+    public int getSurfacingLength() {
+        return 60;
+    }
+
+    @Override
+    public TagKey<Item> getFoodTag() {
+        return ItemTags.FISHES;
+    }
+
+    @Override
+    public Item getBreedingItem() {
+        if(this.getType() == ModEntities.SYNBRANCHUS_MARMORATUS.get()) {
+            return ModItems.TADPOLE.get();
+        } else if(this.getType() == ModEntities.CHAUDHURIA_CAUDATA.get()) {
+            return ModItems.FISH_FOOD.get();
+        }
+        return ModItems.FISH_FOOD.get();
+    }
+
+    @Override
+    public int getScaleforGUI() {
+        if (this.getType() == ModEntities.SYNBRANCHUS_MARMORATUS.get()) {
+            return 15;
+        } else if (this.getType() == ModEntities.CHAUDHURIA_CAUDATA.get()) {
+            return 24;
+        }
+        return Scannable.super.getScaleforGUI();
+    }
+
+    @Override
+    public int getScaleforDetailGUI() {
+        int currScale = Scannable.super.getScaleforDetailGUI();
+        return (int) (currScale * 0.6f);
+    }
+
+    public static void registerHolonet(){
+        HolonetEntities.register(ModEntities.SYNBRANCHUS_MARMORATUS, Scannable.AppName.FISH, "Synbranchiformes");
+        HolonetEntities.register(ModEntities.CHAUDHURIA_CAUDATA, Scannable.AppName.FISH, "Synbranchiformes");
+    }
+
+    @Override
+    public ActivityTime activityTime() {
+        return ActivityTime.NOCTURNAL;
+    }
+
+    @Override
+    public AppName getApp() {
+        return AppName.FISH;
+    }
+
+    @Override
+    public Component getTrivia() {
+        if (this.getType() == ModEntities.SYNBRANCHUS_MARMORATUS.get()) {
+            return Component.translatable("trivia.wildlifeexplorers.synbranchus_marmoratus");
+        } else if (this.getType() == ModEntities.CHAUDHURIA_CAUDATA.get()) {
+            return Component.translatable("trivia.wildlifeexplorers.chaudhuria_caudata");
+        }
+        return Component.translatable("debug.wildlifeexplorers.trivia");
+    }
+
+    @Override
+    public Component getFamily() {
+        if (this.getType() == ModEntities.SYNBRANCHUS_MARMORATUS.get()) {
+            return Component.translatable("family.wildlifeexplorers.synbranchidae");
+        } else if (this.getType() == ModEntities.CHAUDHURIA_CAUDATA.get()) {
+            return Component.translatable("family.wildlifeexplorers.chaudhuriidae");
+        }
+        return Component.translatable("debug.wildlifeexplorers.family");
+    }
+
+    @Override
+    public Component getOrder() {
+        return Component.translatable("order.wildlifeexplorers.synbranchiformes");
+    }
+
+    @Override
+    public boolean shouldJumpOnFlop() {
+        return false;
+    }
+
+    @Override
+    public boolean canHide() {
+        return true;
+    }
+
+    @Override
+    public int getHideCooldown() {
+        return super.getHideCooldown();
+    }
+
+    @Override
+    public int getHideLength() {
+        return 200 + random.nextInt(2800);
+    }
+
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
+        int phase = this.getHidePhase();
+
+        if(phase == AnimaliaBreedableWater.PHASE_BURROWING) {
+            controller.setAnimation(RawAnimation.begin().then("burrowing", Animation.LoopType.HOLD_ON_LAST_FRAME));
+            return true;
+        }
+        if(phase == AnimaliaBreedableWater.PHASE_BURROWED) {
+            controller.setAnimation(RawAnimation.begin().then("burrowed", Animation.LoopType.LOOP));
+            return true;
+        }
+        if(phase == AnimaliaBreedableWater.PHASE_SURFACING) {
+            controller.setAnimation(RawAnimation.begin().then("surfacing", Animation.LoopType.HOLD_ON_LAST_FRAME));
+            return true;
+        }
+
+        return false;
+    }
+
+    @Override
+    protected double swimAnimSpeed() {
+        return this.stillTicks >= FREEZE_DELAY ? 0.3 : 1.0;
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
+    }
+
+    @Override
+    public float genVarSizeMultiplier() {
+        if (this.getType() == ModEntities.CHAUDHURIA_CAUDATA.get()) {
+            return AnimaliaFunctionUtil.getScaleForSize(48, 25);
+        }
+        return AnimaliaFunctionUtil.getScaleForSize(30, this.genVarSize(50, 150, 80));
+    }
+
+    @Override
+    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag dataTag) {
+        if(dataTag != null) {
+            if(dataTag.contains("BucketVarSize")) this.setVarSizeMultiplier(dataTag.getFloat("BucketVarSize"));
+            if(dataTag.contains("Age")) this.setEatAge(dataTag.getInt("Age"));
+            if(dataTag.contains("BucketGender")) this.setGender(dataTag.getInt("BucketGender"));
+            if(dataTag.contains("BucketBold")) this.setBold(dataTag.getBoolean("BucketBold"));
+            if(dataTag.contains("BucketVarColor")) this.setVarColor(dataTag.getInt("BucketVarColor"));
+        }
+        return super.finalizeSpawn(level, difficulty, reason, spawnData, dataTag);
+    }
+}

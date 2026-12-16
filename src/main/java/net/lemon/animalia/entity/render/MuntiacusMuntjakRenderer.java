@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.MuntiacusEntity;
+import net.lemon.animalia.entity.custom.land.MuntiacusEntity;
 import net.lemon.animalia.entity.model.field.MuntiacusMuntjakModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

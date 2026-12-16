@@ -1,11 +1,9 @@
 package net.lemon.animalia.entity.model.field;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.AilurusFulgensEntity;
-import net.lemon.animalia.entity.custom.HystrixCristataEntity;
+import net.lemon.animalia.entity.custom.land.HystrixCristataEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.registries.ForgeRegistries;
 
 public class HystrixCristataModel extends AnimaliaCustomModel<HystrixCristataEntity> {
     public ResourceLocation getModelResource(HystrixCristataEntity object) {

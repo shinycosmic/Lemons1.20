@@ -1,9 +1,7 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.AenigmachannaEntity;
-import net.lemon.animalia.entity.custom.SeahorseEntity;
-import net.lemon.animalia.entity.model.fish.AenigmachannaModel;
+import net.lemon.animalia.entity.custom.water.SeahorseEntity;
 import net.lemon.animalia.entity.model.fish.HippocampusIngensModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

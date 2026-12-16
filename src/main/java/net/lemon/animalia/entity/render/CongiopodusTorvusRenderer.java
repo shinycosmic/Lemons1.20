@@ -1,8 +1,7 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.BovichtusEntity;
-import net.lemon.animalia.entity.model.fish.BovichtusVariegatusModel;
+import net.lemon.animalia.entity.custom.water.BovichtusEntity;
 import net.lemon.animalia.entity.model.fish.CongiopodusModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

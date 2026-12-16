@@ -1,10 +1,8 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.IndostomusEntity;
-import net.lemon.animalia.entity.custom.RegSchoolingEntity;
+import net.lemon.animalia.entity.custom.water.IndostomusEntity;
 import net.lemon.animalia.entity.model.fish.IndostomusParadoxusModel;
-import net.lemon.animalia.entity.model.fish.ScatophagusArgusModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import software.bernie.geckolib.cache.object.BakedGeoModel;

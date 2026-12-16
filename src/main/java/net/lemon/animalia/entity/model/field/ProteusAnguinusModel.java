@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.model.field;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.ProteusEntity;
+import net.lemon.animalia.entity.custom.water.ProteusEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
 

@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.HyemoschusEntity;
+import net.lemon.animalia.entity.custom.land.HyemoschusEntity;
 import net.lemon.animalia.entity.model.field.HyemoschusAquaticusModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

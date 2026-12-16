@@ -1,13 +1,9 @@
 package net.lemon.animalia.entity.model.field;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.CrayfishEntity;
-import net.lemon.animalia.entity.custom.PangolinEntity;
-import net.lemon.animalia.entity.custom.RoosterfishEntity;
+import net.lemon.animalia.entity.custom.land.PangolinEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.registries.ForgeRegistries;
-import software.bernie.geckolib.model.GeoModel;
 
 public class SmutsiaGiganteaModel extends AnimaliaCustomModel<PangolinEntity> {
     public ResourceLocation getModelResource(PangolinEntity object) {

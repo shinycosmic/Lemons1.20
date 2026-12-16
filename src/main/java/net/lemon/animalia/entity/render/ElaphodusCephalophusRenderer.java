@@ -1,10 +1,8 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.ElaphodusEntity;
-import net.lemon.animalia.entity.custom.MoschusEntity;
+import net.lemon.animalia.entity.custom.land.ElaphodusEntity;
 import net.lemon.animalia.entity.model.field.ElaphodusCephalophusModel;
-import net.lemon.animalia.entity.model.field.MoschusMoschiferusModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import software.bernie.geckolib.cache.object.BakedGeoModel;

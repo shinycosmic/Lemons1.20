@@ -1,8 +1,7 @@
 package net.lemon.animalia.entity.model.fish;//package net.lemon.animalia.entity.model;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.CavefishEntity;
-import net.lemon.animalia.entity.custom.RegSchoolingEntity;
+import net.lemon.animalia.entity.custom.water.RegSchoolingEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.lemon.animalia.registry.ModEntities;
 import net.minecraft.resources.ResourceLocation;
@@ -10,7 +9,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.model.data.EntityModelData;
 
 public class AcanthurusModel extends AnimaliaCustomModel<RegSchoolingEntity> {

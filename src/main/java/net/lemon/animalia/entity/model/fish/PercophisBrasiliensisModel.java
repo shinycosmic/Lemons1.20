@@ -1,10 +1,9 @@
 package net.lemon.animalia.entity.model.fish;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.ToothfishEntity;
+import net.lemon.animalia.entity.custom.water.ToothfishEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
 
 public class PercophisBrasiliensisModel extends AnimaliaCustomModel<ToothfishEntity> {
     public ResourceLocation getModelResource(ToothfishEntity object) {

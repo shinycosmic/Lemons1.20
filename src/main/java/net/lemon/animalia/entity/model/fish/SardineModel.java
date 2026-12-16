@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.model.fish;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.RegSchoolingEntity;
+import net.lemon.animalia.entity.custom.water.RegSchoolingEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.lemon.animalia.registry.ModEntities;
 import net.minecraft.resources.ResourceLocation;

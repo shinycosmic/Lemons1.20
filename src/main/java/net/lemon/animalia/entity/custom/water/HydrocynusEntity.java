@@ -1,0 +1,157 @@
+package net.lemon.animalia.entity.custom.water;
+
+import net.lemon.animalia.entity.bases.FishBase;
+import net.lemon.animalia.entity.bases.helpers.ActivityTime;
+import net.lemon.animalia.registry.ModEntities;
+import net.lemon.animalia.registry.ModItems;
+import net.lemon.animalia.registry.spawning.SpawnBand;
+import net.lemon.animalia.util.AnimaliaFunctionUtil;
+import net.lemon.animalia.util.HolonetEntities;
+import net.lemon.animalia.util.Scannable;
+import net.minecraft.network.chat.Component;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.animal.AbstractFish;
+import net.minecraft.world.entity.animal.Salmon;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.*;
+import software.bernie.geckolib.core.object.PlayState;
+
+public class HydrocynusEntity extends FishBase implements GeoEntity, Scannable {
+
+    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
+
+    public HydrocynusEntity(EntityType<? extends FishBase> pEntityType, Level pLevel) {
+        super(pEntityType, pLevel);
+    }
+
+    protected void registerGoals() {
+        super.registerGoals();
+        this.goalSelector.getAvailableGoals().removeIf(g -> g.getGoal() instanceof AvoidEntityGoal);
+        this.goalSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, AbstractFish.class, 400, false, false, e -> e instanceof Salmon));
+        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 5.0F, true));
+    }
+
+    public int getEatLength() { return 15; }
+
+    public static AttributeSupplier setAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 10D)
+                .add(Attributes.MOVEMENT_SPEED, 0.7f)
+                .add(Attributes.ATTACK_DAMAGE, 4f)
+                .build();
+    }
+
+    @Override
+    public SpawnBand spawnBand() {
+        return SpawnBand.SHALLOW;
+    }
+
+    @Override
+    public TagKey<Item> getFoodTag() {
+        return ItemTags.FISHES;
+    }
+
+    @Override
+    public Item getBreedingItem() {
+        return ModItems.RAW_FISH.get();
+    }
+
+    @Override
+    public ActivityTime activityTime() {
+        return ActivityTime.NONE;
+    }
+
+    @Override
+    public AppName getApp() {
+        return AppName.FISH;
+    }
+
+    @Override
+    public Component getTrivia() {
+        return Component.translatable("trivia.wildlifeexplorers.hydrocynus_goliath");
+    }
+
+    @Override
+    public Component getFamily() {
+        return Component.translatable("family.wildlifeexplorers.alestidae");
+    }
+
+    @Override
+    public Component getOrder() {
+        return Component.translatable("order.wildlifeexplorers.characiformes");
+    }
+
+    @Override
+    public int getScaleforGUI() {
+        if (this.getType() == ModEntities.HYDROCYNUS_GOLIATH.get()) {
+            return 18;
+        }
+        return Scannable.super.getScaleforGUI();
+    }
+
+    @Override
+    public int getScaleforDetailGUI() {
+        int currScale = Scannable.super.getScaleforDetailGUI();
+        return (int) (currScale * 0.8f);
+    }
+
+    public static void registerHolonet() {
+         HolonetEntities.register(ModEntities.HYDROCYNUS_GOLIATH, AppName.FISH, "Characiformes");
+    }
+
+    @Override
+    public float genVarSizeMultiplier() {
+        if (this.getType() == ModEntities.NEMATISTIUS_PECTORALIS.get()) {
+            return AnimaliaFunctionUtil.getScaleForSize(44, this.genVarSize(133, 200, 180));
+        }
+        return 1;
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity pEntity) {
+        boolean res =  super.doHurtTarget(pEntity);
+        if(res) {
+            this.triggerAnim("attack_controller", "attack");
+        }
+        return res;
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        super.registerControllers(controllers);
+        controllers.add(new AnimationController<>(this, "attack_controller", 0, state -> PlayState.STOP).triggerableAnim("attack", RawAnimation.begin().then("attack", Animation.LoopType.PLAY_ONCE)));
+    }
+
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
+        if(isActuallyMoving()) {
+            return false;
+        }
+        controller.setAnimation(RawAnimation.begin().then("idle", Animation.LoopType.LOOP));
+        return true;
+    }
+
+    @Override
+    protected boolean hasSwimFast() {
+        return true;
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
+    }
+
+
+}

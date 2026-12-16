@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.AilurusFulgensEntity;
+import net.lemon.animalia.entity.custom.land.AilurusFulgensEntity;
 import net.lemon.animalia.entity.model.field.AilurusFulgensModel;
 import net.lemon.animalia.entity.render.layer.HeldItemGeoLayer;
 import net.minecraft.client.renderer.MultiBufferSource;

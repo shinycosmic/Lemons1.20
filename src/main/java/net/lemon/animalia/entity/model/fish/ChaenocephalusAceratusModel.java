@@ -1,10 +1,9 @@
 package net.lemon.animalia.entity.model.fish;//package net.lemon.animalia.entity.model;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.ChaenocephalusEntity;
+import net.lemon.animalia.entity.custom.water.ChaenocephalusEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
 
 public class ChaenocephalusAceratusModel extends AnimaliaCustomModel<ChaenocephalusEntity> {
     public ResourceLocation getModelResource(ChaenocephalusEntity object) {

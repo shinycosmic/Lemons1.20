@@ -1,7 +1,7 @@
 package net.lemon.animalia.item;
 
 import net.lemon.animalia.entity.bases.FishBase;
-import net.lemon.animalia.entity.custom.BettaEntity;
+import net.lemon.animalia.entity.custom.water.BettaEntity;
 import net.lemon.animalia.entity.custom.traits.BettaTraits;
 import net.lemon.animalia.util.ColorUtil;
 import net.minecraft.ChatFormatting;

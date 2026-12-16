@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.ToxotesEntity;
+import net.lemon.animalia.entity.custom.water.ToxotesEntity;
 import net.lemon.animalia.entity.model.fish.ToxotesChatareusModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

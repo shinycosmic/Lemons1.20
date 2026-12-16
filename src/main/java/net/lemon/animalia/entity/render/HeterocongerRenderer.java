@@ -1,9 +1,7 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.CavefishEntity;
-import net.lemon.animalia.entity.custom.HeterocongerEntity;
-import net.lemon.animalia.entity.model.fish.CavefishModel;
+import net.lemon.animalia.entity.custom.water.HeterocongerEntity;
 import net.lemon.animalia.entity.model.fish.HeterocongerModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

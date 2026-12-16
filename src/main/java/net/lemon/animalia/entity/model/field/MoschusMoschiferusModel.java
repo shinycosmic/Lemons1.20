@@ -1,9 +1,7 @@
 package net.lemon.animalia.entity.model.field;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.HyemoschusEntity;
-import net.lemon.animalia.entity.custom.MoschusEntity;
-import net.lemon.animalia.entity.custom.MuntiacusEntity;
+import net.lemon.animalia.entity.custom.land.MoschusEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;

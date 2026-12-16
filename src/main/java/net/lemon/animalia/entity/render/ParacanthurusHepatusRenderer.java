@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.GrazeSchoolingEntity;
+import net.lemon.animalia.entity.custom.water.GrazeSchoolingEntity;
 import net.lemon.animalia.entity.model.fish.ParacanthurusHepatusModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

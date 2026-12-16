@@ -1,11 +1,8 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.RegSchoolingEntity;
-import net.lemon.animalia.entity.custom.WalkingCrustaceanEntity;
+import net.lemon.animalia.entity.custom.water.WalkingCrustaceanEntity;
 import net.lemon.animalia.entity.model.field.MunidopsisModel;
-import net.lemon.animalia.entity.model.fish.ForcipigerModel;
-import net.lemon.animalia.entity.render.layer.NightFadeLayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

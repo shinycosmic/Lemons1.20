@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.model.field;
 
 import net.lemon.animalia.Animalia;
-import net.lemon.animalia.entity.custom.CrossarchusEntity;
+import net.lemon.animalia.entity.custom.land.CrossarchusEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.ForgeRegistries;

@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.GalictisEntity;
+import net.lemon.animalia.entity.custom.land.GalictisEntity;
 import net.lemon.animalia.entity.model.field.GalictisModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

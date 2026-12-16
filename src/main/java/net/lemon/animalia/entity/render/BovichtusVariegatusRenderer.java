@@ -1,15 +1,10 @@
 package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.AenigmachannaEntity;
-import net.lemon.animalia.entity.custom.BovichtusEntity;
-import net.lemon.animalia.entity.model.fish.AenigmachannaModel;
+import net.lemon.animalia.entity.custom.water.BovichtusEntity;
 import net.lemon.animalia.entity.model.fish.BovichtusVariegatusModel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
