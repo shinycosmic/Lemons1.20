@@ -89,7 +89,7 @@ public class MillipedeEntity extends LandInsectBase implements GeoEntity, Scanna
 
     @Override
     public float genVarSizeMultiplier() {
-        return AnimaliaFunctionUtil.getScaleForSize(17, 86);
+        return AnimaliaFunctionUtil.getScaleForSize(27, 15);
     }
 
 

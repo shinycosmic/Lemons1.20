@@ -102,6 +102,7 @@ public class ModEntityLootTables extends EntityLootSubProvider {
 
         this.add(ModEntities.PROTEUS_ANGUINUS.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(Items.BONE)).when(LootItemRandomChanceCondition.randomChance(0.05F))));
         this.add(ModEntities.XIBALBANUS_TULUMENSIS.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModItems.RAW_CRUSTACEAN.get())).when(LootItemRandomChanceCondition.randomChance(0.05F))));
+        this.add(ModEntities.INVERSOTYPHLUS_AMMIRANDUS.get(), LootTable.lootTable());
 
         //Land
         this.add(ModEntities.SMUTSIA_GIGANTEA.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModItems.RAW_SMALL_MAMMAL.get()).apply(SmeltItemFunction.smelted().when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, ENTITY_ON_FIRE))))).withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(Items.BONE)).when(LootItemRandomChanceCondition.randomChance(0.05F))));

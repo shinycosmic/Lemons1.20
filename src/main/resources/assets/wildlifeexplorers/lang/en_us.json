@@ -229,6 +229,7 @@
   "entity.wildlifeexplorers.sardinops_melanosticta": "Japanese Pilchard",
   "entity.wildlifeexplorers.congiopodus_torvus": "Smooth Horsefish",
   "entity.wildlifeexplorers.tautoga_onitis": "Tautog",
+  "entity.wildlifeexplorers.inversotyphlus_ammirandus": "Inversotyphlus Millipede",
 
   "entity.wildlifeexplorers.dissostichus_eleginoides.scientific": "Dissostichus eleginoides",
   "entity.wildlifeexplorers.eleginops_maclovinus.scientific": "Eleginops maclovinus",
@@ -317,6 +318,7 @@
   "entity.wildlifeexplorers.sardinops_melanosticta.scientific": "Sardinops melanosticta",
   "entity.wildlifeexplorers.tautoga_onitis.scientific": "Tautoga onitis",
   "entity.wildlifeexplorers.congiopodus_torvus.scientific": "Congiopodus torvus",
+  "entity.wildlifeexplorers.inversotyphlus_ammirandus.scientific": "Inversotyphlus ammirandus",
 
   "order.wildlifeexplorers.perciformes": "Perciformes",
   "order.wildlifeexplorers.anabantiformes": "Anabantiformes",
