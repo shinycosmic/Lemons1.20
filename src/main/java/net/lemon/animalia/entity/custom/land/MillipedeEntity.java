@@ -4,6 +4,7 @@ import net.lemon.animalia.entity.bases.LandInsectBase;
 import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.registry.ModItems;
 import net.lemon.animalia.registry.ModTags;
+import net.lemon.animalia.registry.spawning.SpawnBand;
 import net.lemon.animalia.util.AnimaliaFunctionUtil;
 import net.lemon.animalia.util.HolonetEntities;
 import net.lemon.animalia.util.Scannable;
@@ -16,6 +17,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
 import software.bernie.geckolib.core.animation.*;
@@ -45,8 +47,16 @@ public class MillipedeEntity extends LandInsectBase implements GeoEntity, Scanna
     }
 
     @Override
+    public @Nullable SpawnBand spawnBand() {
+        if(this.getType() == ModEntities.INVERSOTYPHLUS_AMMIRANDUS.get()) {
+            return SpawnBand.GROUND_DEEP_CAVE;
+        }
+        return super.spawnBand();
+    }
+
+    @Override
     public float getWalkSpeed() {
-        return 0.8f;
+        return 0.3f;
     }
 
     @Override
@@ -89,7 +99,7 @@ public class MillipedeEntity extends LandInsectBase implements GeoEntity, Scanna
 
     @Override
     public float genVarSizeMultiplier() {
-        return AnimaliaFunctionUtil.getScaleForSize(27, 15);
+        return AnimaliaFunctionUtil.getScaleForSize(27, 20);
     }
 
 

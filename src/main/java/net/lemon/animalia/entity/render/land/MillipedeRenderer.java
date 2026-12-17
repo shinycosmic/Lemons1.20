@@ -9,7 +9,6 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class MillipedeRenderer extends GeoEntityRenderer<MillipedeEntity> {
-    private float babyMult = 0.52f;
 
     public MillipedeRenderer(EntityRendererProvider.Context context) {
         super(context, new MillipedeModel());
@@ -23,7 +22,7 @@ public class MillipedeRenderer extends GeoEntityRenderer<MillipedeEntity> {
 
     @Override
     public void scaleModelForRender(float widthScale, float heightScale, PoseStack poseStack, MillipedeEntity animatable, BakedGeoModel model, boolean isReRender, float partialTick, int packedLight, int packedOverlay) {
-        float scale = animatable.isBaby() ? babyMult : animatable.getVarSizeMultiplier();
+        float scale = animatable.getVarSizeMultiplier();
         super.scaleModelForRender(scale, scale, poseStack, animatable, model, isReRender, partialTick, packedLight, packedOverlay);
     }
 }

@@ -131,7 +131,7 @@ public class ModEntities {
 
 
     //Buggies
-    public static final RegistryObject<EntityType<MillipedeEntity>> INVERSOTYPHLUS_AMMIRANDUS = registerEntityType("inversotyphlus_ammirandus", MillipedeEntity::new, ModMobCategories.ANIMALIA_LAND, 1f, 1f, MillipedeEntity::setAttributes, 0xda8c37, 0x3d2414);
+    public static final RegistryObject<EntityType<MillipedeEntity>> INVERSOTYPHLUS_AMMIRANDUS = registerEntityType("inversotyphlus_ammirandus", MillipedeEntity::new, ModMobCategories.ANIMALIA_LAND, 1f, 0.3f, MillipedeEntity::setAttributes, 0xda8c37, 0x3d2414);
 
 
 
