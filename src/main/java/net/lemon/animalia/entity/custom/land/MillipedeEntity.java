@@ -55,6 +55,11 @@ public class MillipedeEntity extends LandInsectBase implements GeoEntity, Scanna
     }
 
     @Override
+    public float spawnChance() {
+        return 0.3f;
+    }
+
+    @Override
     public float getWalkSpeed() {
         return 0.3f;
     }
