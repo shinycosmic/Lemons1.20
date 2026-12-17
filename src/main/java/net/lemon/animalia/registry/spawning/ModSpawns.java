@@ -203,7 +203,7 @@ public class ModSpawns {
                 BiomeSelector.in(Biomes.BAMBOO_JUNGLE));
         add(ModEntities.HYSTRIX_CRISTATA, 2, 1, 3,
                 BiomeSelector.in(BiomeTags.IS_SAVANNA));
-        add(ModEntities.INVERSOTYPHLUS_AMMIRANDUS, 2, 1, 3,
+        add(ModEntities.INVERSOTYPHLUS_AMMIRANDUS, 2, 1, 1,
                 BiomeSelector.in(BiomeTags.IS_OVERWORLD));
 
     }
