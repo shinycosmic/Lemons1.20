@@ -94,6 +94,14 @@ public enum SpawnBand {
                     && !openSkyAbove(level, pos);
         }
     },
+    GROUND_DEEP_CAVE {
+        @Override
+        public boolean test(LevelAccessor level, BlockPos pos) {
+            return pos.getY() < 30
+                    && isDryGround(level, pos)
+                    && !openSkyAbove(level, pos);
+        }
+    },
     GROUND_HIGHLAND {
         @Override
         public boolean test(LevelAccessor level, BlockPos pos) {

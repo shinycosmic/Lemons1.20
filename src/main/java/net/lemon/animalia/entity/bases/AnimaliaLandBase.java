@@ -10,6 +10,7 @@ import net.lemon.animalia.item.FishEggItem;
 import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.registry.ModItems;
 import net.lemon.animalia.registry.ModTags;
+import net.lemon.animalia.registry.spawning.SpawnBand;
 import net.lemon.animalia.util.Scannable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,6 +42,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Path;
@@ -851,6 +853,20 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     @Override
     public float getSpeed() {
         return super.getSpeed() * this.getWalkSpeed();
+    }
+
+    @Nullable
+    public SpawnBand spawnBand() {
+        return null;
+    }
+
+    @Override
+    public boolean checkSpawnRules(LevelAccessor level, MobSpawnType reason) {
+        SpawnBand band = this.spawnBand();
+        if (band == null || (reason != MobSpawnType.NATURAL && reason != MobSpawnType.CHUNK_GENERATION)) {
+            return super.checkSpawnRules(level, reason);
+        }
+        return band.test(level, this.blockPosition());
     }
 
     /**
