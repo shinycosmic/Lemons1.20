@@ -860,15 +860,21 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         return null;
     }
 
-    @Override
-    public boolean checkSpawnRules(LevelAccessor level, MobSpawnType reason) {
-        SpawnBand band = this.spawnBand();
-        if (band == null || (reason != MobSpawnType.NATURAL && reason != MobSpawnType.CHUNK_GENERATION)) {
-            return super.checkSpawnRules(level, reason);
-        }
-        return band.test(level, this.blockPosition());
+    public float spawnChance() {
+        return 1.0F;
     }
 
+    @Override
+    public boolean checkSpawnRules(LevelAccessor level, MobSpawnType reason) {
+        if (reason != MobSpawnType.NATURAL && reason != MobSpawnType.CHUNK_GENERATION) {
+            return super.checkSpawnRules(level, reason);
+        }
+        if (this.random.nextFloat() >= this.spawnChance()) {
+            return false;
+        }
+        SpawnBand band = this.spawnBand();
+        return band == null ? super.checkSpawnRules(level, reason) : band.test(level, this.blockPosition());
+    }
     /**
      * TODO Edit this method so it drops LandEggItem. These item eggs are used for insects and such.
      * Birds and lizards lay eggs in mounds/nests

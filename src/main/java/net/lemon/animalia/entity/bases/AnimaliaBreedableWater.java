@@ -835,7 +835,14 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
         if (reason != MobSpawnType.NATURAL && reason != MobSpawnType.CHUNK_GENERATION) {
             return super.checkSpawnRules(level, reason);
         }
+        if (this.random.nextFloat() >= this.spawnChance()) {
+            return false;
+        }
         return this.spawnBand().test(level, this.blockPosition()) && this.checkSpawnTime();
+    }
+
+    public float spawnChance() {
+        return 1.0F;
     }
 
     private boolean checkSpawnTime() {
