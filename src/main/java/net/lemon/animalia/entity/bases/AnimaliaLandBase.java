@@ -444,10 +444,11 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         }
         EntityDimensions scaled = super.getDimensions(pose).scale(scale);
         float minSize = 0.2f;
-        return EntityDimensions.scalable(
-                Math.max(scaled.width, minSize),
-                Math.max(scaled.height, minSize)
-        );
+        float smallest = Math.min(scaled.width, scaled.height);
+        if (smallest < minSize) {
+            scaled = scaled.scale(minSize / smallest);
+        }
+        return EntityDimensions.scalable(scaled.width, scaled.height);
     }
 
     /***
