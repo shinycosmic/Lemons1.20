@@ -67,7 +67,9 @@ public class GenericEntityEggItem extends Item {
         BlockPos place = level.getBlockState(pos).getCollisionShape(level, pos).isEmpty() ? pos : pos.relative(face);
 
         egg.setSpecies(getSpecies(stack));
-        egg.setHatchTicks(stack.getOrCreateTag().getInt(AnimaliaGenericEgg.HATCH_TAG));
+        CompoundTag tag = stack.getOrCreateTag();
+        egg.setHatchTicks(tag.getInt(AnimaliaGenericEgg.HATCH_TAG));
+        egg.setGuardian(tag.hasUUID(AnimaliaGenericEgg.GUARDIAN_TAG) ? tag.getUUID(AnimaliaGenericEgg.GUARDIAN_TAG) : null);
         egg.moveTo(place.getX() + 0.5D, place.getY(), place.getZ() + 0.5D, level.random.nextFloat() * 360.0F, 0.0F);
         ((ServerLevel) level).addFreshEntity(egg);
 

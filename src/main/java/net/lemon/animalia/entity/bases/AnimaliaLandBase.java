@@ -763,14 +763,14 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
 
     @Override
     public void spawnChildFromBreeding(ServerLevel level, Animal mate) {
-        this.birthSelector(this.getEggType(), level);
+        this.birthSelector(this.getEggType(), level, mate);
         this.setAge(6000);
         this.resetLove();
         mate.setAge(6000);
         mate.resetLove();
     }
 
-    public void birthSelector(AnimaliaEggTypes type, ServerLevel level) {
+    public void birthSelector(AnimaliaEggTypes type, ServerLevel level, @Nullable Animal mate) {
         switch (type) {
             case ITEM_EGG:
                 this.dropEggItem();
@@ -782,7 +782,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
                 this.dropEggItem(); //TODO implement layEggInNest()
                 break;
             case ENTITY_EGG:
-                this.layEggEntity(level);
+                this.layEggEntity(level, mate);
                 break;
         }
     }
@@ -824,7 +824,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         return 24000;
     }
 
-    public void layEggEntity(ServerLevel level) {
+    public void layEggEntity(ServerLevel level, @Nullable Animal mate) {
         AnimaliaGenericEgg egg = this.getEggVariant().getType().create(level);
         if (egg == null) return;
 
@@ -833,6 +833,15 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         egg.moveTo(this.getX(), this.getY(), this.getZ(), this.random.nextFloat() * 360.0F, 0.0F);
         level.addFreshEntity(egg);
         this.giveXp(level);
+    }
+
+    public Animal pickEggGuardian(@Nullable Animal mate) {
+        if (mate == null) return this;
+        if (this instanceof Scannable scannable && scannable.hasDimorphism() && mate instanceof AnimaliaLandBase other) {
+            if (this.getGender() == 0 && other.getGender() != 0) return this;
+            if (other.getGender() == 0 && this.getGender() != 0) return other;
+        }
+        return this.random.nextBoolean() ? this : mate;
     }
 
     public boolean isPregnant() {
@@ -989,7 +998,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         @Override
         protected void onArrival() {
             if (this.parent.level() instanceof ServerLevel level) {
-                this.parent.birthSelector(this.parent.getEggType(),  level);
+                this.parent.birthSelector(this.parent.getEggType(),  level, null);
                 this.parent.setPregnant(false);
             }
         }

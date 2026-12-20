@@ -24,15 +24,19 @@ import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInst
 import software.bernie.geckolib.core.animation.AnimatableManager;
 
 import java.util.Collections;
+import java.util.UUID;
 
 public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
     public static final String SPECIES_TAG = "Species";
     public static final String HATCH_TAG = "HatchTicks";
+    public static final String GUARDIAN_TAG = "Guardian";
 
     private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     @Nullable
     private EntityType<?> species;
     private int hatchTicks;
+    @Nullable
+    private UUID guardian;
 
     public AnimaliaGenericEgg(EntityType<? extends LivingEntity> type, Level level) {super(type, level);}
 
@@ -46,6 +50,11 @@ public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
     public void setHatchTicks(int ticks) {this.hatchTicks = ticks;}
 
     public int getHatchTicks() {return this.hatchTicks;}
+
+    public void setGuardian(@Nullable UUID guardian) {this.guardian = guardian;}
+
+    @Nullable
+    public UUID getGuardian() {return this.guardian;}
 
     @Override
     public void tick() {
@@ -78,6 +87,9 @@ public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
             tag.putString(SPECIES_TAG, ForgeRegistries.ENTITY_TYPES.getKey(this.species).toString());
         }
         tag.putInt(HATCH_TAG, this.hatchTicks);
+        if (this.guardian != null) {
+            tag.putUUID(GUARDIAN_TAG, this.guardian);
+        }
         return stack;
     }
 
@@ -88,6 +100,9 @@ public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
             tag.putString(SPECIES_TAG, ForgeRegistries.ENTITY_TYPES.getKey(this.species).toString());
         }
         tag.putInt(HATCH_TAG, this.hatchTicks);
+        if (this.guardian != null) {
+            tag.putUUID(GUARDIAN_TAG, this.guardian);
+        }
     }
 
     @Override
@@ -95,6 +110,7 @@ public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
         super.readAdditionalSaveData(tag);
         this.species = readType(tag.getString(SPECIES_TAG));
         this.hatchTicks = tag.getInt(HATCH_TAG);
+        this.guardian = tag.hasUUID(GUARDIAN_TAG) ? tag.getUUID(GUARDIAN_TAG) : null;
     }
 
     @Nullable
