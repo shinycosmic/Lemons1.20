@@ -118,9 +118,4 @@ public class PelagicInvertSwimmerEntity extends FishBase implements GeoEntity, S
     protected boolean hasBeached() {
         return false;
     }
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {return cache;}
-
-
 }
