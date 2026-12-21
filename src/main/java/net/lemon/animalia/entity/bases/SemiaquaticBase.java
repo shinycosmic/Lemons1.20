@@ -1,6 +1,8 @@
 package net.lemon.animalia.entity.bases;
 
 import net.lemon.animalia.entity.ai.FindNearestBlockGoal;
+import net.lemon.animalia.entity.bases.helpers.IActivityTime;
+import net.lemon.animalia.entity.bases.helpers.ICanSwim;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -10,6 +12,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation;
@@ -29,7 +32,7 @@ import net.minecraftforge.common.ForgeMod;
 
 import java.util.function.Predicate;
 
-public abstract class SemiaquaticBase extends AnimaliaLandBase{
+public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSwim {
 
     private int dryTicks;
 
@@ -51,42 +54,10 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase{
         if (this.canDrownInFluidType(ForgeMod.WATER_TYPE.get())) this.goalSelector.addGoal(0, new BreathAirGoal(this));
     }
 
-    public boolean isBottomWalker() {
-        return false;
+    @Override
+    public int getDryTicks() {
+        return this.dryTicks;
     }
-
-    public float waterPreference() {
-        return 0.5f;
-    }
-
-    public int dryTolerance() {
-        return 0;
-    }
-
-    public int depthTolerance() {
-        return 64;
-    }
-
-    public int surfaceY(BlockPos pos) {
-        BlockPos.MutableBlockPos cursor = pos.mutable();
-        while (cursor.getY() < this.level().getMaxBuildHeight() && this.level().isWaterAt(cursor)) {
-            cursor.move(Direction.UP);
-        }
-        return cursor.getY();
-    }
-
-    public int shallowY(BlockPos pos) {
-        return this.surfaceY(pos) - this.depthTolerance();
-    }
-
-    public boolean tooDeep(BlockPos pos, int shallowY) {
-        return this.level().isWaterAt(new BlockPos(pos.getX(), shallowY - 1, pos.getZ()));
-    }
-
-    public boolean tooDeep(BlockPos pos) {
-        return this.tooDeep(pos, this.shallowY(pos));
-    }
-
     @Override
     public void aiStep() {
         super.aiStep();
@@ -100,28 +71,9 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase{
         }
     }
 
-    public float getSwimSpeed() {
-        return 1.0f;
-    }
-
-    public boolean wantsToSwimUp() {
-        return this.getMoveControl().hasWanted() && this.getMoveControl().getWantedY() > this.getY() + 0.5D;
-    }
-
     @Override
     public void travel(Vec3 pTravelVector) {
-        if (this.isEffectiveAi() && (this.isUnderWater() || (this.isInWater() && !this.onGround()))
-                && !(this.isBottomWalker() && this.onGround() && !this.wantsToSwimUp())) {
-            this.moveRelative(0.01F, this.isMovementLockedByIdle() || this.isGrazing() ? Vec3.ZERO : pTravelVector);
-            this.move(MoverType.SELF, this.getDeltaMovement().scale(this.getSwimSpeed()));
-            this.setDeltaMovement(this.getDeltaMovement().scale(0.9D));
-            if (this.isBottomWalker() && this.getNavigation().isDone()) {
-                this.setDeltaMovement(this.getDeltaMovement().add(0.0D, -0.005D, 0.0D));
-            }
-            if (this.horizontalCollision && !this.getNavigation().isDone()) {
-                this.setDeltaMovement(this.getDeltaMovement().add(0.0D, 0.02D, 0.0D));
-            }
-        } else {
+        if (!this.swimTravel(pTravelVector)) {
             super.travel(pTravelVector);
         }
     }
@@ -137,10 +89,6 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase{
         mate.setAge(6000);
         this.resetLove();
         mate.resetLove();
-    }
-
-    public boolean prefersShallow() {
-        return true;
     }
 
     @Override
@@ -166,14 +114,14 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase{
         return super.getWalkTargetValue(pos, level);
     }
 
-    static class SemiaquaticPathNavigation extends AmphibiousPathNavigation {
-        SemiaquaticPathNavigation(SemiaquaticBase mob, Level level) {
+    static class SemiaquaticPathNavigation<T extends Mob & ICanSwim> extends AmphibiousPathNavigation {
+        SemiaquaticPathNavigation(T mob, Level level) {
             super(mob, level);
         }
 
         @Override
         protected PathFinder createPathFinder(int maxVisitedNodes) {
-            this.nodeEvaluator = new SemiaquaticNodeEvaluator(((SemiaquaticBase) this.mob).prefersShallow());
+            this.nodeEvaluator = new SemiaquaticNodeEvaluator(((ICanSwim) this.mob).prefersShallow());
             this.nodeEvaluator.setCanPassDoors(true);
             return new PathFinder(this.nodeEvaluator, maxVisitedNodes);
         }
@@ -192,7 +140,7 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase{
         @Override
         public void prepare(PathNavigationRegion region, Mob mob) {
             super.prepare(region, mob);
-            if(mob instanceof SemiaquaticBase semiaquatic) {
+            if(mob instanceof ICanSwim semiaquatic) {
                 float pref = semiaquatic.waterPreference();
                 mob.setPathfindingMalus(BlockPathTypes.WATER, pref <= 0.0F ? (mob.isInWater() ? 8.0F : -1.0F) : Math.max(0.0F, (0.5F - pref) * 12.0F));
                 mob.setPathfindingMalus(BlockPathTypes.WALKABLE, Math.max(0.0F, (pref - 0.5F) * 12.0F));
@@ -201,22 +149,18 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase{
     }
 
     static class GoToWaterGoal extends FindNearestBlockGoal {
-        private final SemiaquaticBase semiaquatic;
+        private final ICanSwim swimmer;
 
-        GoToWaterGoal(SemiaquaticBase mob, double speedMult, int searchRange) {
+        GoToWaterGoal(PathfinderMob mob, double speedMult, int searchRange) {
             super(mob, speedMult, searchRange, pos -> mob.level().getFluidState(pos).is(FluidTags.WATER), TargetLocation.IN, 1, false);
-            this.semiaquatic = mob;
+            this.swimmer = (ICanSwim) mob;
         }
 
         @Override
-        protected boolean passCheck() {
-            return this.semiaquatic.dryTicks > this.semiaquatic.dryTolerance();
-        }
+        protected boolean passCheck() {return this.swimmer.getDryTicks() > this.swimmer.dryTolerance();}
 
         @Override
-        public boolean canContinueToUse() {
-            return !this.semiaquatic.isInWater() && super.canContinueToUse();
-        }
+        public boolean canContinueToUse() {return !this.mob.isInWater() && super.canContinueToUse();}
 
         @Override
         public boolean isInterruptable() {
@@ -225,32 +169,30 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase{
     }
 
     static class GoToShallowGoal extends FindNearestBlockGoal {
-        private final SemiaquaticBase semiaquatic;
+        private final ICanSwim swimmer;
         private int shallowY;
 
-        GoToShallowGoal(SemiaquaticBase mob, double speedMult, int searchRange) {
+        GoToShallowGoal(PathfinderMob mob, double speedMult, int searchRange) {
             super(mob, speedMult, searchRange, pos -> mob.level().getFluidState(pos).is(FluidTags.WATER), TargetLocation.IN, 1, false);
-            this.semiaquatic = mob;
+            this.swimmer = (ICanSwim) mob;
         }
 
         @Override
         protected boolean passCheck() {
-            if (!this.semiaquatic.isInWater() || this.semiaquatic.depthTolerance() <= 0 || !this.semiaquatic.getNavigation().isDone()) {
+            if (!this.mob.isInWater() || this.swimmer.depthTolerance() <= 0 || !this.mob.getNavigation().isDone()) {
                 return false;
             }
-            this.shallowY = this.semiaquatic.shallowY(this.semiaquatic.blockPosition());
-            return this.semiaquatic.tooDeep(this.semiaquatic.blockPosition(), this.shallowY);
+            this.shallowY = this.swimmer.shallowY(this.mob.blockPosition());
+            return this.swimmer.tooDeep(this.mob.blockPosition(), this.shallowY);
         }
 
         @Override
-        protected boolean isTarget(BlockPos pos) {
-            return super.isTarget(pos) && !this.semiaquatic.tooDeep(pos, this.shallowY);
-        }
+        protected boolean isTarget(BlockPos pos) {return super.isTarget(pos) && !this.swimmer.tooDeep(pos, this.shallowY);}
 
         @Override
         public boolean canContinueToUse() {
-            return this.semiaquatic.isInWater()
-                    && this.semiaquatic.tooDeep(this.semiaquatic.blockPosition(), this.shallowY)
+            return this.mob.isInWater()
+                    && this.swimmer.tooDeep(this.mob.blockPosition(), this.shallowY)
                     && super.canContinueToUse();
         }
 
@@ -261,30 +203,26 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase{
     }
 
     static class GoToLandGoal extends FindNearestBlockGoal {
-        private final SemiaquaticBase semiaquatic;
+        private final ICanSwim swimmer;
+        private final IActivityTime activityTime;
 
-        GoToLandGoal(SemiaquaticBase mob, double speedMult, int searchRange) {
+        GoToLandGoal(PathfinderMob mob, double speedMult, int searchRange) {
             super(mob, speedMult, searchRange, pos -> true, TargetLocation.IN, 1, false);
-            this.semiaquatic = mob;
+            this.swimmer = (ICanSwim) mob;
+            this.activityTime = (IActivityTime) mob;
         }
 
         @Override
         protected boolean passCheck() {
-            return this.semiaquatic.isInWater()
-                    && this.semiaquatic.getNavigation().isDone()
-                    && (this.semiaquatic.depthTolerance() <= 0
-                    || !this.semiaquatic.isActiveWindow(this.semiaquatic));
+            return this.mob.isInWater() && this.mob.getNavigation().isDone()
+                    && (this.swimmer.depthTolerance() <= 0 || !this.activityTime.isActiveWindow(this.mob));
         }
 
         @Override
-        protected boolean isTarget(BlockPos pos) {
-            return super.isTarget(pos) && isLand(this.semiaquatic.level(), pos);
-        }
+        protected boolean isTarget(BlockPos pos) {return super.isTarget(pos) && isLand(this.mob.level(), pos);}
 
         @Override
-        public boolean canContinueToUse() {
-            return this.semiaquatic.isInWater() && super.canContinueToUse();
-        }
+        public boolean canContinueToUse() {return this.mob.isInWater() && super.canContinueToUse();}
 
         @Override
         public boolean isInterruptable() {
@@ -293,11 +231,11 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase{
     }
 
     static class LandStrollGoal extends RandomStrollGoal {
-        private final SemiaquaticBase semiaquatic;
+        private final ICanSwim swimmer;
 
-        LandStrollGoal(SemiaquaticBase mob, double speedMult) {
+        LandStrollGoal(PathfinderMob mob, double speedMult) {
             super(mob, speedMult);
-            this.semiaquatic = mob;
+            this.swimmer = (ICanSwim) mob;
         }
 
         @Override
@@ -306,7 +244,7 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase{
             RandomSource random = this.mob.getRandom();
             for (int i = 0; i < 10; ++i) {
                 BlockPos pos = this.mob.blockPosition().offset(random.nextInt(21) - 10, random.nextInt(15) - 7, random.nextInt(21) - 10);
-                if (this.semiaquatic.isBottomWalker() ? isFloor(level, pos) && !this.semiaquatic.tooDeep(pos) : isLand(level, pos)) {
+                if (this.swimmer.isBottomWalker() ? isFloor(level, pos) && !this.swimmer.tooDeep(pos) : isLand(level, pos)) {
                     return Vec3.atBottomCenterOf(pos);
                 }
             }
@@ -315,20 +253,20 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase{
     }
 
     static class WaterStrollGoal extends RandomStrollGoal {
-        private final SemiaquaticBase semiaquatic;
+        private final ICanSwim swimmer;
 
-        WaterStrollGoal(SemiaquaticBase mob, double speedMult, int interval) {
+        WaterStrollGoal(PathfinderMob mob, double speedMult, int interval) {
             super(mob, speedMult, interval);
-            this.semiaquatic = mob;
+            this.swimmer = (ICanSwim) mob;
         }
 
         @Override
         protected Vec3 getPosition() {
             RandomSource random = this.mob.getRandom();
-            boolean deep = this.semiaquatic.tooDeep(this.semiaquatic.blockPosition());
+            boolean deep = this.swimmer.tooDeep(this.mob.blockPosition());
             for (int i = 0; i < 10; ++i) {
                 BlockPos pos = this.mob.blockPosition().offset(random.nextInt(21) - 10, random.nextInt(15) - 7, random.nextInt(21) - 10);
-                if (this.mob.level().getFluidState(pos).is(FluidTags.WATER) && (deep || !this.semiaquatic.tooDeep(pos))) {
+                if (this.mob.level().getFluidState(pos).is(FluidTags.WATER) && (deep || !this.swimmer.tooDeep(pos))) {
                     return Vec3.atBottomCenterOf(pos);
                 }
             }
