@@ -35,7 +35,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class PangolinEntity extends AnimaliaLandBase implements GeoEntity, Scannable, ICanGuard {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private static final EntityDataAccessor<Integer> GUARD_PHASE = SynchedEntityData.defineId(PangolinEntity.class, EntityDataSerializers.INT);
 
     private int wantsToGuardUntil;
@@ -175,10 +174,7 @@ public class PangolinEntity extends AnimaliaLandBase implements GeoEntity, Scann
         return PlayState.CONTINUE;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
     @Override
     public int getGuardPhase() {

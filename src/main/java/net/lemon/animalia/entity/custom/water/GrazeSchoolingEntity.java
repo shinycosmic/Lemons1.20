@@ -28,7 +28,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class GrazeSchoolingEntity extends FishBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     public GrazeSchoolingEntity(EntityType<? extends FishBase> entityType, Level level) {
         super(entityType, level);
@@ -243,10 +242,7 @@ public class GrazeSchoolingEntity extends FishBase implements GeoEntity, Scannab
         return PlayState.STOP;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 }

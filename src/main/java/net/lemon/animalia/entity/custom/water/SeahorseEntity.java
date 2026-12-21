@@ -35,7 +35,6 @@ import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class SeahorseEntity extends FishBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private static final EntityDataAccessor<Boolean> IS_BROODING = SynchedEntityData.defineId(SeahorseEntity.class, EntityDataSerializers.BOOLEAN);
 
     private int broodTicks;
@@ -248,10 +247,7 @@ public class SeahorseEntity extends FishBase implements GeoEntity, Scannable {
         return PlayState.STOP;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 }

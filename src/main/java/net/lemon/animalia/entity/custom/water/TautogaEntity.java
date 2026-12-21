@@ -22,7 +22,6 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
 
 public class TautogaEntity extends FishBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     public TautogaEntity(EntityType<? extends FishBase> entityType, Level level) {
         super(entityType, level);
@@ -102,10 +101,7 @@ public class TautogaEntity extends FishBase implements GeoEntity, Scannable {
         return 1;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 }

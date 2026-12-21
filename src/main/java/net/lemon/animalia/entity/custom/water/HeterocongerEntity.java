@@ -44,7 +44,6 @@ import java.util.List;
 import java.util.function.Predicate;
 
 public class HeterocongerEntity extends FishBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private static final EntityDataAccessor<Integer> STATE_SWITCH = SynchedEntityData.defineId(HeterocongerEntity.class, EntityDataSerializers.INT);
     public static final int PHASE_RETREAT = 4;
     public static final int PHASE_HIDDEN = 5;
@@ -442,10 +441,7 @@ public class HeterocongerEntity extends FishBase implements GeoEntity, Scannable
         return false;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag dataTag) {

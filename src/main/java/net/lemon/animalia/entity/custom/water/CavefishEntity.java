@@ -23,8 +23,6 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
 
 public class CavefishEntity extends FishBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
-
     public CavefishEntity(EntityType<? extends FishBase> entityType, Level level) {
         super(entityType, level);
     }
@@ -233,10 +231,7 @@ public class CavefishEntity extends FishBase implements GeoEntity, Scannable {
         return true;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 }

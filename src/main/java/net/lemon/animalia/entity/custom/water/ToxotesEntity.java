@@ -30,7 +30,6 @@ import software.bernie.geckolib.core.object.PlayState;
 
 public class ToxotesEntity extends FishBase implements GeoEntity, Scannable {
 
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private static final EntityDataAccessor<Boolean> IS_SHOOTING = SynchedEntityData.defineId(ToxotesEntity.class, EntityDataSerializers.BOOLEAN);
 
 
@@ -160,10 +159,7 @@ public class ToxotesEntity extends FishBase implements GeoEntity, Scannable {
         return PlayState.STOP;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 }

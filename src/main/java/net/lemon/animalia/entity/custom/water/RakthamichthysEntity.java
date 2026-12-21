@@ -23,7 +23,6 @@ import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInst
 
 public class RakthamichthysEntity extends BottomWalkerSwimmerBase implements GeoEntity, Scannable {
 
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private int stillTicks = 0;
     private static final int FREEZE_DELAY = 10;
 
@@ -130,10 +129,7 @@ public class RakthamichthysEntity extends BottomWalkerSwimmerBase implements Geo
         return false;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
     @Override
     public SpawnBand spawnBand() {

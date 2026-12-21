@@ -33,7 +33,6 @@ import software.bernie.geckolib.core.animation.*;
 
 public class SynbranchusEntity extends BottomWalkerSwimmerBase implements GeoEntity, Scannable {
 
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private int stillTicks = 0;
     private static final int FREEZE_DELAY = 10;
 
@@ -203,10 +202,7 @@ public class SynbranchusEntity extends BottomWalkerSwimmerBase implements GeoEnt
         return this.stillTicks >= FREEZE_DELAY ? 0.3 : 1.0;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
     @Override
     public float genVarSizeMultiplier() {

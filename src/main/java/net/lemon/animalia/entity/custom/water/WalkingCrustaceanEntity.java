@@ -26,7 +26,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class WalkingCrustaceanEntity extends BottomWalkerSwimmerBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     public WalkingCrustaceanEntity(EntityType<? extends FishBase> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -129,10 +128,7 @@ public class WalkingCrustaceanEntity extends BottomWalkerSwimmerBase implements 
 
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
     public static AttributeSupplier setAttributes() {
         return Mob.createMobAttributes()

@@ -26,7 +26,6 @@ import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class IndostomusEntity extends WaterDartBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     public IndostomusEntity(EntityType<? extends FishBase> entityType, Level level) {
         super(entityType, level);
@@ -167,10 +166,7 @@ public class IndostomusEntity extends WaterDartBase implements GeoEntity, Scanna
         return PlayState.STOP;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 }

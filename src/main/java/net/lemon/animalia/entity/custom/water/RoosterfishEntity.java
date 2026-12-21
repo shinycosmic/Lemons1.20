@@ -31,7 +31,6 @@ public class RoosterfishEntity extends FishBase implements GeoEntity, Scannable 
 
     private static final EntityDataAccessor<Boolean> IS_STARTLED = SynchedEntityData.defineId(RoosterfishEntity.class, EntityDataSerializers.BOOLEAN);
 
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private int startleCooldown = 0;
     private WaterStartleGoal startleGoal;
 
@@ -159,10 +158,7 @@ public class RoosterfishEntity extends FishBase implements GeoEntity, Scannable 
         return this.isStartled();
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 

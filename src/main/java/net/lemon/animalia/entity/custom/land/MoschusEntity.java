@@ -44,7 +44,6 @@ import software.bernie.geckolib.core.object.PlayState;
 import java.util.EnumSet;
 
 public class MoschusEntity extends AnimaliaLandBase implements GeoEntity, Scannable, ICanThreat {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private static final EntityDataAccessor<Integer> THREAT_PHASE = SynchedEntityData.defineId(MoschusEntity.class, EntityDataSerializers.INT);
     private LandPanicGoal landPanic;
     private IntrudeTerritoryGoal intrudeGoal;
@@ -217,10 +216,7 @@ public class MoschusEntity extends AnimaliaLandBase implements GeoEntity, Scanna
         return PlayState.STOP;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 

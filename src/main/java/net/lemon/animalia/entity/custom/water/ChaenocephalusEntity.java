@@ -63,7 +63,6 @@ public class ChaenocephalusEntity extends BottomWalkerSwimmerBase implements Geo
     private static final int NEST_MAKING_TICKS = 42;
     private static final int ROTATION_TICKS = 30;
 
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private final Random rand = new Random();
 
     private int nestMakingTicks;
@@ -483,10 +482,7 @@ public class ChaenocephalusEntity extends BottomWalkerSwimmerBase implements Geo
         return false;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
     @Override
     public void addAdditionalSaveData(CompoundTag pCompound) {

@@ -35,7 +35,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class HyemoschusEntity extends SemiaquaticBase implements GeoEntity, Scannable, ICanThreat {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private static final EntityDataAccessor<Integer> THREAT_PHASE = SynchedEntityData.defineId(HyemoschusEntity.class, EntityDataSerializers.INT);
 
     private SemiaquaticPanicGoal waterPanic;
@@ -208,10 +207,7 @@ public class HyemoschusEntity extends SemiaquaticBase implements GeoEntity, Scan
         return PlayState.STOP;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 

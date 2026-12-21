@@ -26,7 +26,6 @@ import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class ProteusEntity extends BottomWalkerSwimmerBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private int restPose;
     private int restTicks;
 
@@ -151,10 +150,7 @@ public class ProteusEntity extends BottomWalkerSwimmerBase implements GeoEntity,
         return PlayState.CONTINUE;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 

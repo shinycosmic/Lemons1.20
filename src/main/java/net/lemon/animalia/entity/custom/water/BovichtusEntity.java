@@ -25,7 +25,6 @@ import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInst
 import software.bernie.geckolib.core.animation.*;
 
 public class BovichtusEntity extends BottomWalkerSwimmerBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     public BovichtusEntity(EntityType<? extends FishBase> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -130,11 +129,5 @@ public class BovichtusEntity extends BottomWalkerSwimmerBase implements GeoEntit
         }
         return false;
     }
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
-
 
 }

@@ -44,7 +44,6 @@ public class SpinnerSharkEntity extends FishBase implements Scannable, GeoEntity
     public static final int SPIN_PHASE_SPIN = 1;
     public static final int SPIN_PHASE_BREACH = 2;
     private static final EntityDataAccessor<Integer> SPIN_PHASE = SynchedEntityData.defineId(SpinnerSharkEntity.class, EntityDataSerializers.INT);
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     public SpinnerSharkEntity(EntityType<? extends FishBase> entityType, Level level) {
         super(entityType, level);
@@ -199,10 +198,7 @@ public class SpinnerSharkEntity extends FishBase implements Scannable, GeoEntity
         return false;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
     public static class SpinnerSharkSpinGoal extends Goal {
         private final SpinnerSharkEntity shark;

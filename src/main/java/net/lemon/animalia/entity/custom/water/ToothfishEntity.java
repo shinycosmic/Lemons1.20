@@ -30,7 +30,6 @@ import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInst
 
 public class ToothfishEntity extends FishBase implements GeoEntity, Scannable {
 
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     public ToothfishEntity(EntityType<? extends FishBase> entityType, Level level) {
         super(entityType, level);
@@ -69,10 +68,7 @@ public class ToothfishEntity extends FishBase implements GeoEntity, Scannable {
         super.registerGoals();
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
     @Override
     public void travel(Vec3 pTravelVector) {

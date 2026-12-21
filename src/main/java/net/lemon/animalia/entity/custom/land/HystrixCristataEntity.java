@@ -45,7 +45,6 @@ import software.bernie.geckolib.core.object.PlayState;
 import java.util.function.Predicate;
 
 public class HystrixCristataEntity extends AnimaliaLandBase implements GeoEntity, Scannable, ICanThreat {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private static final EntityDataAccessor<Integer> THREAT_PHASE = SynchedEntityData.defineId(HystrixCristataEntity.class, EntityDataSerializers.INT);
     private static final Predicate<LivingEntity> THREAT_TARGETS = entity -> (entity instanceof Player player && !player.isCreative() && !player.isSpectator()) || entity instanceof Enemy;
     private static final int ATTACK_ANIM_LENGTH = 15;
@@ -237,10 +236,7 @@ public class HystrixCristataEntity extends AnimaliaLandBase implements GeoEntity
         return PlayState.STOP;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 

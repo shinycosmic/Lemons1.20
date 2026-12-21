@@ -37,7 +37,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class AilurusFulgensEntity extends AnimaliaLandBase implements GeoEntity, Scannable, ICanThreat {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private static final EntityDataAccessor<Integer> THREAT_PHASE = SynchedEntityData.defineId(AilurusFulgensEntity.class, EntityDataSerializers.INT);
 
     public AilurusFulgensEntity(EntityType<? extends Animal> entityType, Level level) {
@@ -259,10 +258,7 @@ public class AilurusFulgensEntity extends AnimaliaLandBase implements GeoEntity,
         return PlayState.STOP;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 

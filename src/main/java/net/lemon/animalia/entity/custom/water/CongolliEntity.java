@@ -38,7 +38,6 @@ import java.util.Random;
 
 public class CongolliEntity extends BottomWalkerSwimmerBase implements GeoEntity, Scannable {
     private static final EntityDataAccessor<Boolean> IDLE_SAND = SynchedEntityData.defineId(CongolliEntity.class, EntityDataSerializers.BOOLEAN);
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private int ambientTicks;
     private int idleSandLength = 30;
     private int sandTimer = idleSandLength;
@@ -194,10 +193,7 @@ public class CongolliEntity extends BottomWalkerSwimmerBase implements GeoEntity
         return false;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag dataTag) {

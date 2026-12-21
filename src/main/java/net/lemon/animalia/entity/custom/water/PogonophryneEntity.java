@@ -38,7 +38,6 @@ import java.util.Random;
 
 public class PogonophryneEntity extends BottomWalkerSwimmerBase implements GeoEntity, Scannable {
     private static final EntityDataAccessor<Boolean> IDLE_REST = SynchedEntityData.defineId(PogonophryneEntity.class, EntityDataSerializers.BOOLEAN);
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private int restTicks;
     private int cooldown;
 
@@ -133,10 +132,7 @@ public class PogonophryneEntity extends BottomWalkerSwimmerBase implements GeoEn
         return 1;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
     @Override
     protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {

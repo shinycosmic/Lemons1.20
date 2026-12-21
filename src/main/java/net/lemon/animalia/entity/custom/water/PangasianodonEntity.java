@@ -25,7 +25,6 @@ import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInst
 import software.bernie.geckolib.core.animation.*;
 
 public class PangasianodonEntity extends FishBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     public PangasianodonEntity(EntityType<? extends FishBase> entityType, Level level) {
         super(entityType, level);
@@ -152,10 +151,7 @@ public class PangasianodonEntity extends FishBase implements GeoEntity, Scannabl
         return false;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 }

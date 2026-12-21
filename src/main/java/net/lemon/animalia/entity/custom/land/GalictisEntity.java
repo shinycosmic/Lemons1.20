@@ -34,7 +34,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class GalictisEntity extends AnimaliaLandBase implements GeoEntity, Scannable, ICanThreat {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     private static final EntityDataAccessor<Integer> THREAT_PHASE = SynchedEntityData.defineId(GalictisEntity.class, EntityDataSerializers.INT);
     private LandPanicGoal landPanic;
     private int barkCooldown;
@@ -244,10 +243,7 @@ public class GalictisEntity extends AnimaliaLandBase implements GeoEntity, Scann
         return PlayState.STOP;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 

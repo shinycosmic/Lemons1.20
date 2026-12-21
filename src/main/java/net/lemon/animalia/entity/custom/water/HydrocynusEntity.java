@@ -30,7 +30,6 @@ import software.bernie.geckolib.core.object.PlayState;
 
 public class HydrocynusEntity extends FishBase implements GeoEntity, Scannable {
 
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     public HydrocynusEntity(EntityType<? extends FishBase> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -148,10 +147,7 @@ public class HydrocynusEntity extends FishBase implements GeoEntity, Scannable {
         return true;
     }
 
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return cache;
-    }
+
 
 
 }
