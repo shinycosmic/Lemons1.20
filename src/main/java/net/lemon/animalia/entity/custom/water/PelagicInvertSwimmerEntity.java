@@ -22,7 +22,6 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
 
 public class PelagicInvertSwimmerEntity extends FishBase implements GeoEntity, Scannable {
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     public PelagicInvertSwimmerEntity(EntityType<? extends FishBase> entityType, Level level) {
         super(entityType, level);
