@@ -114,8 +114,8 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         return super.getWalkTargetValue(pos, level);
     }
 
-    static class SemiaquaticPathNavigation<T extends Mob & ICanSwim> extends AmphibiousPathNavigation {
-        SemiaquaticPathNavigation(T mob, Level level) {
+    static class SemiaquaticPathNavigation extends AmphibiousPathNavigation {
+        SemiaquaticPathNavigation(Mob mob, Level level) {
             super(mob, level);
         }
 
