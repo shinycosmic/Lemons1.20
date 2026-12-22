@@ -12,20 +12,26 @@ public interface ICanFloat {
 
     void setFloating(boolean floating);
 
+    boolean wantsToSurface();
+
+    void setWantsToSurface(boolean wantsToSurface);
+
     default double floatDepth() {return ((Mob) this).getBbHeight() * 0.3D;}
 
     default float floatSpeed() {return 1.0f;}
 
     default int maxStrollDepth() {return 64;}
 
+    default int surfaceChance() {return 400;}
+
     default boolean wantsToSink() {
         Mob mob = (Mob) this;
-        return mob.getMoveControl().hasWanted() && mob.getMoveControl().getWantedY() < mob.getY() - 0.5D;
+        return !mob.getNavigation().isDone() && mob.getMoveControl().hasWanted() && mob.getMoveControl().getWantedY() < mob.getBlockY();
     }
 
     default boolean canFloatHere() {
         Mob mob = (Mob) this;
-        return mob.isInWater() && !mob.isUnderWater() && !this.wantsToSink()
+        return mob.isInWater() && (!mob.isUnderWater() || (this.wantsToSurface() && mob.getNavigation().isDone())) && !this.wantsToSink()
                 && (!mob.onGround() || mob.getFluidHeight(FluidTags.WATER) >= this.floatDepth());
     }
 
@@ -37,6 +43,7 @@ public interface ICanFloat {
             return false;
         }
         if (!this.isFloating()) this.setFloating(true);
+        if (this.wantsToSurface() && !mob.isUnderWater()) this.setWantsToSurface(false);
         boolean locked = (mob instanceof IIdles idles && idles.isMovementLockedByIdle()) || (mob instanceof IGrazer grazer && grazer.isGrazing());
         mob.moveRelative(0.02F, locked ? Vec3.ZERO : travelVector);
         double offset = mob.getFluidHeight(FluidTags.WATER) - this.floatDepth();
