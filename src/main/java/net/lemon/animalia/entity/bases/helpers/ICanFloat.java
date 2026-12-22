@@ -16,6 +16,8 @@ public interface ICanFloat {
 
     void setWantsToSurface(boolean wantsToSurface);
 
+    int getFloatTicks();
+
     default double floatDepth() {return ((Mob) this).getBbHeight() * 0.3D;}
 
     default float floatSpeed() {return 1.0f;}
@@ -24,6 +26,8 @@ public interface ICanFloat {
 
     default int surfaceChance() {return 400;}
 
+    default int minFloatTime() {return 200;}
+
     default boolean wantsToSink() {
         Mob mob = (Mob) this;
         return !mob.getNavigation().isDone() && mob.getMoveControl().hasWanted() && mob.getMoveControl().getWantedY() < mob.getBlockY();
@@ -31,6 +35,7 @@ public interface ICanFloat {
 
     default boolean canFloatHere() {
         Mob mob = (Mob) this;
+        if (mob.horizontalCollision && !mob.getNavigation().isDone()) return false;
         return mob.isInWater() && (!mob.isUnderWater() || (this.wantsToSurface() && mob.getNavigation().isDone())) && !this.wantsToSink()
                 && (!mob.onGround() || mob.getFluidHeight(FluidTags.WATER) >= this.floatDepth());
     }

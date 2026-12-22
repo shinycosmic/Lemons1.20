@@ -2,6 +2,7 @@ package net.lemon.animalia.entity.bases;
 
 import net.lemon.animalia.entity.ai.FindNearestBlockGoal;
 import net.lemon.animalia.entity.bases.helpers.IActivityTime;
+import net.lemon.animalia.entity.bases.helpers.ICanFloat;
 import net.lemon.animalia.entity.bases.helpers.ICanSwim;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -258,6 +259,14 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         WaterStrollGoal(PathfinderMob mob, double speedMult, int interval) {
             super(mob, speedMult, interval);
             this.swimmer = (ICanSwim) mob;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.mob instanceof ICanFloat floater && floater.isFloating() && floater.getFloatTicks() < floater.minFloatTime()) {
+                return false;
+            }
+            return super.canUse();
         }
 
         @Override

@@ -1,6 +1,8 @@
 package net.lemon.animalia.entity.custom.land;
 
 import net.lemon.animalia.entity.bases.BirdBase;
+import net.lemon.animalia.entity.bases.helpers.ICanFloat;
+import net.lemon.animalia.entity.bases.helpers.ICanSwim;
 import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.util.AnimaliaFunctionUtil;
 import net.lemon.animalia.util.HolonetEntities;
@@ -18,7 +20,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoEntity;
 
-public class PenguinEntity extends BirdBase implements GeoEntity, Scannable {
+public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICanSwim, ICanFloat {
+    private int floatTicks;
+
     protected PenguinEntity(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
     }
@@ -76,4 +80,37 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable {
         return AnimaliaFunctionUtil.getScaleForSize(27, 20);
     }
 
+    @Override
+    public boolean isFloating() {
+        return false;
+    }
+
+    @Override
+    public void setFloating(boolean floating) {
+
+    }
+
+    @Override
+    public boolean wantsToSurface() {
+        return false;
+    }
+
+    @Override
+    public void setWantsToSurface(boolean wantsToSurface) {
+
+    }
+
+    @Override
+    public int getFloatTicks() {return this.floatTicks;}
+
+    @Override
+    public int getDryTicks() {
+        return 0;
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!this.level().isClientSide) this.floatTicks = this.isFloating() ? this.floatTicks + 1 : 0;
+    }
 }
