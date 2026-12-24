@@ -1,9 +1,11 @@
 package net.lemon.animalia.entity.bases.helpers;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
 public interface ICanFloat {
@@ -18,7 +20,10 @@ public interface ICanFloat {
 
     int getFloatTicks();
 
-    default double floatDepth() {return ((Mob) this).getBbHeight() * 0.3D;}
+    default double floatDepth() {
+        Mob mob = (Mob) this;
+        return Math.max(0.0D, Math.min(mob.getBbHeight() * 0.3D, mob.getEyeHeight() - 0.15D));
+    }
 
     default float floatSpeed() {return 1.0f;}
 
@@ -30,12 +35,24 @@ public interface ICanFloat {
 
     default boolean wantsToSink() {
         Mob mob = (Mob) this;
-        return !mob.getNavigation().isDone() && mob.getMoveControl().hasWanted() && mob.getMoveControl().getWantedY() < mob.getBlockY();
+        BlockPos target = mob.getNavigation().getTargetPos();
+        return !mob.getNavigation().isDone() && target != null && target.getY() < mob.getBlockY();
+    }
+
+    default boolean wantsToClimbOut() {
+        Mob mob = (Mob) this;
+        Path path = mob.getNavigation().getPath();
+        return path != null && !path.isDone() && path.getNextNodePos().getY() > mob.getBlockY();
+    }
+
+    default boolean wantsToHopOut() {
+        Mob mob = (Mob) this;
+        return mob.horizontalCollision && mob.isInWater() && !mob.isUnderWater() && mob.getDeltaMovement().y <= 0.0D && this.wantsToClimbOut() && mob.getNavigation().getPath().getNextNodePos().getY() - mob.getY() > 0.6D;
     }
 
     default boolean canFloatHere() {
         Mob mob = (Mob) this;
-        if (mob.horizontalCollision && !mob.getNavigation().isDone()) return false;
+        if (mob.horizontalCollision && this.wantsToClimbOut()) return false;
         return mob.isInWater() && (!mob.isUnderWater() || (this.wantsToSurface() && mob.getNavigation().isDone())) && !this.wantsToSink()
                 && (!mob.onGround() || mob.getFluidHeight(FluidTags.WATER) >= this.floatDepth());
     }
@@ -43,12 +60,17 @@ public interface ICanFloat {
     //note to self, got to put this before swimTravel for float+swimmers or swim will override float as their conditions are similar
     default boolean floatTravel(Vec3 travelVector) {
         Mob mob = (Mob) this;
-        if (!mob.isEffectiveAi() || !this.canFloatHere()) {
-            if (this.isFloating()) this.setFloating(false);
+        if (!mob.isEffectiveAi()) {
             return false;
         }
-        if (!this.isFloating()) this.setFloating(true);
-        if (this.wantsToSurface() && !mob.isUnderWater()) this.setWantsToSurface(false);
+        if (!this.canFloatHere()) {
+            if (this.isFloating()) this.setFloating(false);
+            if (this.wantsToHopOut()) mob.setDeltaMovement(mob.getDeltaMovement().x, 0.42D, mob.getDeltaMovement().z);
+            return false;
+        }
+        boolean surfaced = !mob.isUnderWater();
+        if (this.isFloating() != surfaced) this.setFloating(surfaced);
+        if (this.wantsToSurface() && surfaced) this.setWantsToSurface(false);
         boolean locked = (mob instanceof IIdles idles && idles.isMovementLockedByIdle()) || (mob instanceof IGrazer grazer && grazer.isGrazing());
         mob.moveRelative(0.02F, locked ? Vec3.ZERO : travelVector);
         double offset = mob.getFluidHeight(FluidTags.WATER) - this.floatDepth();

@@ -115,8 +115,8 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         return super.getWalkTargetValue(pos, level);
     }
 
-    static class SemiaquaticPathNavigation extends AmphibiousPathNavigation {
-        SemiaquaticPathNavigation(Mob mob, Level level) {
+    public static class SemiaquaticPathNavigation extends AmphibiousPathNavigation {
+        public SemiaquaticPathNavigation(Mob mob, Level level) {
             super(mob, level);
         }
 
@@ -133,8 +133,8 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         }
     }
 
-    static class SemiaquaticNodeEvaluator extends AmphibiousNodeEvaluator {
-        SemiaquaticNodeEvaluator(boolean prefersShallowSwimming) {
+    public static class SemiaquaticNodeEvaluator extends AmphibiousNodeEvaluator {
+        public SemiaquaticNodeEvaluator(boolean prefersShallowSwimming) {
             super(prefersShallowSwimming);
         }
 
@@ -149,10 +149,10 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         }
     }
 
-    static class GoToWaterGoal extends FindNearestBlockGoal {
+    public static class GoToWaterGoal extends FindNearestBlockGoal {
         private final ICanSwim swimmer;
 
-        GoToWaterGoal(PathfinderMob mob, double speedMult, int searchRange) {
+        public GoToWaterGoal(PathfinderMob mob, double speedMult, int searchRange) {
             super(mob, speedMult, searchRange, pos -> mob.level().getFluidState(pos).is(FluidTags.WATER), TargetLocation.IN, 1, false);
             this.swimmer = (ICanSwim) mob;
         }
@@ -169,11 +169,11 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         }
     }
 
-    static class GoToShallowGoal extends FindNearestBlockGoal {
+    public static class GoToShallowGoal extends FindNearestBlockGoal {
         private final ICanSwim swimmer;
         private int shallowY;
 
-        GoToShallowGoal(PathfinderMob mob, double speedMult, int searchRange) {
+        public GoToShallowGoal(PathfinderMob mob, double speedMult, int searchRange) {
             super(mob, speedMult, searchRange, pos -> mob.level().getFluidState(pos).is(FluidTags.WATER), TargetLocation.IN, 1, false);
             this.swimmer = (ICanSwim) mob;
         }
@@ -203,11 +203,11 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         }
     }
 
-    static class GoToLandGoal extends FindNearestBlockGoal {
+    public static class GoToLandGoal extends FindNearestBlockGoal {
         private final ICanSwim swimmer;
         private final IActivityTime activityTime;
 
-        GoToLandGoal(PathfinderMob mob, double speedMult, int searchRange) {
+        public GoToLandGoal(PathfinderMob mob, double speedMult, int searchRange) {
             super(mob, speedMult, searchRange, pos -> true, TargetLocation.IN, 1, false);
             this.swimmer = (ICanSwim) mob;
             this.activityTime = (IActivityTime) mob;
@@ -231,10 +231,10 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         }
     }
 
-    static class LandStrollGoal extends RandomStrollGoal {
+    public static class LandStrollGoal extends RandomStrollGoal {
         private final ICanSwim swimmer;
 
-        LandStrollGoal(PathfinderMob mob, double speedMult) {
+        public LandStrollGoal(PathfinderMob mob, double speedMult) {
             super(mob, speedMult);
             this.swimmer = (ICanSwim) mob;
         }
@@ -253,10 +253,10 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         }
     }
 
-    static class WaterStrollGoal extends RandomStrollGoal {
+    public static class WaterStrollGoal extends RandomStrollGoal {
         private final ICanSwim swimmer;
 
-        WaterStrollGoal(PathfinderMob mob, double speedMult, int interval) {
+        public WaterStrollGoal(PathfinderMob mob, double speedMult, int interval) {
             super(mob, speedMult, interval);
             this.swimmer = (ICanSwim) mob;
         }

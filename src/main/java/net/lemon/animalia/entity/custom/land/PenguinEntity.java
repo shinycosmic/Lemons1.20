@@ -1,6 +1,9 @@
 package net.lemon.animalia.entity.custom.land;
 
+import net.lemon.animalia.entity.ai.SurfaceGoal;
+import net.lemon.animalia.entity.ai.SurfaceStrollGoal;
 import net.lemon.animalia.entity.bases.BirdBase;
+import net.lemon.animalia.entity.bases.SemiaquaticBase;
 import net.lemon.animalia.entity.bases.helpers.ICanFloat;
 import net.lemon.animalia.entity.bases.helpers.ICanSwim;
 import net.lemon.animalia.registry.ModEntities;
@@ -8,35 +11,95 @@ import net.lemon.animalia.util.AnimaliaFunctionUtil;
 import net.lemon.animalia.util.HolonetEntities;
 import net.lemon.animalia.util.Scannable;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
 
 public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICanSwim, ICanFloat {
+    private static final EntityDataAccessor<Boolean> IS_FLOATING = SynchedEntityData.defineId(PenguinEntity.class, EntityDataSerializers.BOOLEAN);
+    private boolean wantsToSurface;
     private int floatTicks;
+    private int dryTicks;
 
-    protected PenguinEntity(EntityType<? extends Animal> entityType, Level level) {
+    public PenguinEntity(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
+        this.setMaxUpStep(1.0F);
+        this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.02F, 0.1F, false);
+        this.lookControl = new SmoothSwimmingLookControl(this, 10);
     }
 
     @Override
-    public float getWalkSpeed() {
-        return 0.3f;
-    }
+    public float getWalkSpeed() {return 0.8f;}
 
     public static AttributeSupplier setAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 8D)
-                .add(Attributes.MOVEMENT_SPEED, 0.1f)
+                .add(Attributes.MOVEMENT_SPEED, 1.0f)
                 .build();
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(IS_FLOATING, false);
+    }
+
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        this.goalSelector.getAvailableGoals().removeIf(g -> g.getGoal() instanceof FloatGoal || g.getGoal() instanceof WaterAvoidingRandomStrollGoal);
+        this.goalSelector.addGoal(0, new SurfaceGoal(this, 1.0D));
+        this.goalSelector.addGoal(3, new SemiaquaticBase.GoToShallowGoal(this, 1.3D, 12));
+        this.goalSelector.addGoal(4, new SemiaquaticBase.GoToWaterGoal(this, 1.3D, 12));
+        this.goalSelector.addGoal(4, new SemiaquaticBase.GoToLandGoal(this, 1.3D, 16));
+        this.goalSelector.addGoal(5, new SemiaquaticBase.LandStrollGoal(this, 1.0D));
+        this.goalSelector.addGoal(5, new SemiaquaticBase.WaterStrollGoal(this, 1.0D, 240));
+        this.goalSelector.addGoal(5, new SurfaceStrollGoal(this, 1.0D));
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        return new SemiaquaticBase.SemiaquaticPathNavigation(this, level);
+    }
+
+    @Override
+    public void travel(Vec3 travelVector) {
+        if (!this.floatTravel(travelVector) && !this.swimTravel(travelVector)) {
+            super.travel(travelVector);
+        }
+    }
+
+    @Override
+    public boolean isPushedByFluid() {
+        return false;
+    }
+
+    @Override
+    public float getStepHeight() {
+        return this.isInWater() && !this.onGround() ? 2.0F : super.getStepHeight();
+    }
+
+    @Override
+    public int getMaxAirSupply() {
+        return 1200;
     }
 
     @Override
@@ -81,36 +144,46 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     }
 
     @Override
+    public float floatSpeed() {return 0.4f;}
+
     public boolean isFloating() {
-        return false;
+        return this.entityData.get(IS_FLOATING);
     }
 
     @Override
     public void setFloating(boolean floating) {
-
+        this.entityData.set(IS_FLOATING, floating);
     }
 
     @Override
     public boolean wantsToSurface() {
-        return false;
+        return this.wantsToSurface;
     }
 
     @Override
     public void setWantsToSurface(boolean wantsToSurface) {
-
+        this.wantsToSurface = wantsToSurface;
     }
 
     @Override
     public int getFloatTicks() {return this.floatTicks;}
 
     @Override
-    public int getDryTicks() {
-        return 0;
+    public int getDryTicks() {return this.dryTicks;}
+
+    @Override
+    public int dryTolerance() {
+        return 2400;
     }
 
     @Override
     public void aiStep() {
+        float pitch = this.getXRot();
         super.aiStep();
-        if (!this.level().isClientSide) this.floatTicks = this.isFloating() ? this.floatTicks + 1 : 0;
+        if (!this.level().isClientSide) {
+            this.floatTicks = this.isFloating() ? this.floatTicks + 1 : 0;
+            this.dryTicks = this.isInWater() ? 0 : this.dryTicks + 1;
+            if (!this.isInWater()) this.setXRot(Mth.approachDegrees(pitch, 0.0F, 5.0F));
+        }
     }
 }

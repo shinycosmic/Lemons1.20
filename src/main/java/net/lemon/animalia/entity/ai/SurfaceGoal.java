@@ -26,8 +26,11 @@ public class SurfaceGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        return this.mob.isUnderWater() && !this.animal.wantsToSurface() && this.animal.surfaceChance() > 0
-                && this.mob.getRandom().nextInt(this.animal.surfaceChance()) == 0;
+        if (!this.mob.isUnderWater() || this.animal.wantsToSurface()) {
+            return false;
+        }
+        return this.mob.getAirSupply() < this.mob.getMaxAirSupply() / 2
+                || (this.animal.surfaceChance() > 0 && this.mob.getRandom().nextInt(this.animal.surfaceChance()) == 0);
     }
 
     @Override
@@ -62,7 +65,7 @@ public class SurfaceGoal extends Goal {
             target = this.findHigher();
         }
         if (target != null) {
-            this.mob.getNavigation().moveTo(target.getX() + 0.5D, target.getY(), target.getZ() + 0.5D, this.speedMult);
+            this.mob.getNavigation().moveTo(this.mob.getNavigation().createPath(this.surfaceFound ? target : target.above(), 0), this.speedMult);
         }
     }
 
