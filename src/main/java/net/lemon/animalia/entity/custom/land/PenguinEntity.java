@@ -4,6 +4,7 @@ import net.lemon.animalia.entity.ai.SurfaceGoal;
 import net.lemon.animalia.entity.ai.SurfaceStrollGoal;
 import net.lemon.animalia.entity.bases.BirdBase;
 import net.lemon.animalia.entity.bases.SemiaquaticBase;
+import net.lemon.animalia.entity.bases.helpers.ActivityTime;
 import net.lemon.animalia.entity.bases.helpers.ICanFloat;
 import net.lemon.animalia.entity.bases.helpers.ICanSwim;
 import net.lemon.animalia.registry.ModEntities;
@@ -19,6 +20,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
@@ -48,15 +50,6 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
         this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.02F, 0.1F, false);
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
     }
-
-    @Override
-    public float getWalkSpeed() {return this.isRunning() ? 1.6f : 0.8f;}
-
-    @Override
-    public float getSwimSpeed() {return this.isRunning() ? 1.5f : 1.0f;}
-
-    @Override
-    public boolean canRun() {return true;}
 
     public static AttributeSupplier setAttributes() {
         return Mob.createMobAttributes()
@@ -197,31 +190,103 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     }
 
     @Override
+    public float getWalkSpeed() {return this.isRunning() ? 1.6f : 0.8f;}
+
+    @Override
+    public float getSwimSpeed() {return this.isRunning() ? 1.5f : 1.0f;}
+
+    @Override
+    public boolean canRun() {return true;}
+
+    @Override
+    public int restChance() {return 3000;}
+
+    @Override
+    public int getToSleepLength() {return 200 + this.random.nextInt(400);}
+
+    @Override
+    public ActivityTime activityTime() {return ActivityTime.DIURNAL;}
+
+    @Override
+    public int getIdleCount() {return 7;}
+
+    @Override
+    public IdleType getIdleType(int displayId) {
+        return switch (displayId) {
+            case 3, 4, 5 -> IdleType.MOVEMENT_NEGATIVE;
+            default -> IdleType.TWITCH;
+        };
+    }
+
+    @Override
+    public int getIdleLength(int displayId) {
+        return switch (displayId) {
+            case 1 -> 13;
+            case 2 -> 40;
+            case 3 -> 20;
+            case 4 -> 51;
+            case 5 -> 45;
+            default -> 35;
+        };
+    }
+
+    @Override
+    public int pickIdleOfType(PathfinderMob mob, IdleType type) {
+        return switch (type) {
+            case TWITCH -> new int[]{1, 2, 6}[this.random.nextInt(3)];
+            case MOVEMENT_NEGATIVE -> this.isInWater() ? -1 : 3 + this.random.nextInt(3);
+            default -> -1;
+        };
+    }
+
+    @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "controller", 5, this::predicate));
+        controllers.add(new AnimationController<>(this, "idles_controller", 5, this::idlesPredicate));
         super.registerControllers(controllers);
     }
 
-    private <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
-        AnimationController<T> controller = animationState.getController();
+    @Override
+    protected boolean hasStill() {return true;}
+
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
+        AnimationProcessor.QueuedAnimation current = controller.getCurrentAnimation();
+        if (current != null && (current.animation().name().equals("toRest") || current.animation().name().equals("toSleep"))) {
+            controller.transitionLength(0);
+        }
+        if (this.getSleepPhase() == SLEEP_PHASE_ENTERING) {
+            controller.setAnimation(RawAnimation.begin().then("toRest", Animation.LoopType.PLAY_ONCE).thenLoop("rest"));
+            return true;
+        }
+        if (this.getSleepPhase() == SLEEP_PHASE_SLEEPING) {
+            controller.setAnimation(RawAnimation.begin().then("toSleep", Animation.LoopType.PLAY_ONCE).thenLoop("sleep"));
+            return true;
+        }
         if (this.isFloating()) {
             controller.setAnimation(RawAnimation.begin().then(this.isActuallyMoving() ? "float" : "floatStill", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
+            return true;
         }
         if (this.isUnderWater() || (this.isInWater() && !this.onGround())) {
             controller.setAnimation(RawAnimation.begin().then(this.isRunning() ? "swimFast" : "swim", Animation.LoopType.LOOP));
+            return true;
+        }
+        int idle = this.getCurrRegIdle();
+        if (idle >= 0) {
+            controller.setAnimation(RawAnimation.begin().then("idle" + idle, Animation.LoopType.PLAY_ONCE));
+            return true;
+        }
+        return false;
+    }
+
+    private <T extends GeoAnimatable> PlayState idlesPredicate(AnimationState<T> animationState) {
+        int twitch = this.getCurrTwitchIdle();
+        if (twitch >= 0) {
+            animationState.getController().setAnimation(RawAnimation.begin().then("idle" + twitch, Animation.LoopType.PLAY_ONCE));
             return PlayState.CONTINUE;
         }
-        if (this.isRunning()) {
-            controller.setAnimation(RawAnimation.begin().then("run", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        if (this.isActuallyMoving()) {
-            controller.setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        controller.setAnimation(RawAnimation.begin().then("idle0", Animation.LoopType.LOOP));
-        return PlayState.CONTINUE;
+        animationState.getController().forceAnimationReset();
+        return PlayState.STOP;
     }
 
     /***

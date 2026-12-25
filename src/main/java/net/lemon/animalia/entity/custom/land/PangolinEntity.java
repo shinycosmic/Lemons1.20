@@ -131,47 +131,45 @@ public class PangolinEntity extends AnimaliaLandBase implements GeoEntity, Scann
         super.registerControllers(controllers);
     }
 
-    private <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
+    @Override
+    protected boolean hasStill() {return true;}
+
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
         if (this.isGrazing() && !this.isBaby()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("graze", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
+            controller.setAnimation(RawAnimation.begin().then("graze", Animation.LoopType.LOOP));
+            return true;
         }
         //Sleep is allowed on babies, and so is idle0, only graze and guard are not
         if (this.isAsleep()) {
             int sleepIdle = this.getCurrentSleepIdle();
             if (sleepIdle >= 0) {
-                animationState.getController().setAnimation(RawAnimation.begin().then("sleepIdle" + sleepIdle, Animation.LoopType.PLAY_ONCE));
-                return PlayState.CONTINUE;
+                controller.setAnimation(RawAnimation.begin().then("sleepIdle" + sleepIdle, Animation.LoopType.PLAY_ONCE));
+                return true;
             }
-            animationState.getController().setAnimation(RawAnimation.begin().then("sleeping", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
+            controller.setAnimation(RawAnimation.begin().then("sleeping", Animation.LoopType.LOOP));
+            return true;
         }
         int bodyIdle = this.getCurrRegIdle();
         if (bodyIdle >= 0) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("idle" + bodyIdle, Animation.LoopType.PLAY_ONCE));
-            return PlayState.CONTINUE;
+            controller.setAnimation(RawAnimation.begin().then("idle" + bodyIdle, Animation.LoopType.PLAY_ONCE));
+            return true;
         }
         if (!isBaby()) {
             int phase = this.getGuardPhase();
             switch (phase) {
                 case GUARD_PHASE_ENTERING:
-                    animationState.getController().setAnimation(RawAnimation.begin().then("toGuard", Animation.LoopType.HOLD_ON_LAST_FRAME));
-                    return PlayState.CONTINUE;
+                    controller.setAnimation(RawAnimation.begin().then("toGuard", Animation.LoopType.HOLD_ON_LAST_FRAME));
+                    return true;
                 case GUARD_PHASE_GUARDING:
-                    animationState.getController().setAnimation(RawAnimation.begin().then("guard", Animation.LoopType.LOOP));
-                    return PlayState.CONTINUE;
+                    controller.setAnimation(RawAnimation.begin().then("guard", Animation.LoopType.LOOP));
+                    return true;
                 case GUARD_PHASE_EXITING:
-                    animationState.getController().setAnimation(RawAnimation.begin().then("unGuard", Animation.LoopType.HOLD_ON_LAST_FRAME));
-                    return PlayState.CONTINUE;
+                    controller.setAnimation(RawAnimation.begin().then("unGuard", Animation.LoopType.HOLD_ON_LAST_FRAME));
+                    return true;
             }
         }
-
-        if (this.isActuallyMoving()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        animationState.getController().setAnimation(RawAnimation.begin().then("idle", Animation.LoopType.LOOP));
-        return PlayState.CONTINUE;
+        return false;
     }
 
 

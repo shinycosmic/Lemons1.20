@@ -157,7 +157,7 @@ public class CrossarchusEntity extends AnimaliaLandBase implements GeoEntity, Sc
         super.registerControllers(controllers);
     }
 
-    private <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
+    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
         animationState.getController().setAnimationSpeed(1.0D);
         animationState.getController().transitionLength(0);
         if (this.getThreatPhase() != THREAT_PHASE_DISPLAY) {

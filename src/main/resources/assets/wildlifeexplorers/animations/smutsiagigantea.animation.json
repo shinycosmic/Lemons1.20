@@ -3687,7 +3687,7 @@
 				}
 			}
 		},
-		"idle": {
+		"still": {
 			"loop": true,
 			"bones": {
 				"main": {
