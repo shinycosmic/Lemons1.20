@@ -35,6 +35,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.COOKED_SHARK);
         simpleItem(ModItems.COOKED_SMALL_MAMMAL);
         simpleItem(ModItems.COOKED_LARGE_MAMMAL);
+        simpleItem(ModItems.COOKED_BIRD);
+        simpleItem(ModItems.RAW_BIRD);
 
         //Animal Items
         simpleItem(ModItems.AMPHIPOD);

@@ -29,8 +29,8 @@ public class ModItems {
     public static final RegistryObject<Item> COOKED_SMALL_MAMMAL = ITEMS.register("cooked_small_mammal", () -> new Item(new Item.Properties().food(ModFoods.COOKED_FISH)));
     public static final RegistryObject<Item> COOKED_LARGE_MAMMAL = ITEMS.register("cooked_large_mammal", () -> new Item(new Item.Properties().food(ModFoods.COOKED_LARGE_MAMMAL)));
     public static final RegistryObject<Item> COOKED_SHARK = ITEMS.register("cooked_shark", () -> new Item(new Item.Properties().food(ModFoods.COOKED_SHARK)));
-//    public static final RegistryObject<Item> RAW_SMALL_BIRD = ITEMS.register("raw_small_bird", () -> new Item(new Item.Properties().food(Foods.CHICKEN)));
-//    public static final RegistryObject<Item> COOKED_SMALL_BIRD = ITEMS.register("cooked_small_bird", () -> new Item(new Item.Properties().food(Foods.COOKED_CHICKEN)));
+    public static final RegistryObject<Item> RAW_BIRD = ITEMS.register("raw_bird", () -> new Item(new Item.Properties().food(Foods.CHICKEN)));
+    public static final RegistryObject<Item> COOKED_BIRD = ITEMS.register("cooked_bird", () -> new Item(new Item.Properties().food(Foods.COOKED_CHICKEN)));
 
     //Misc
     public static final RegistryObject<Item> FISH_EGG = ITEMS.register("fish_egg", () -> new FishEggItem(new Item.Properties()));

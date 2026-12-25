@@ -24,6 +24,8 @@ public class AnimaliaFoodTab {
             ModItems.COOKED_SMALL_MAMMAL,
             ModItems.RAW_LARGE_MAMMAL,
             ModItems.COOKED_LARGE_MAMMAL,
+            ModItems.RAW_BIRD,
+            ModItems.COOKED_BIRD,
 
             //Other|Breeding
             ModItems.AMPHIPOD,

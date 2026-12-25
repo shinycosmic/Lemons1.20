@@ -107,6 +107,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         tag(ModTags.Items.LAND_MEATS).add(Items.MUTTON);
         tag(ModTags.Items.LAND_MEATS).add(Items.RABBIT);
         tag(ModTags.Items.LAND_MEATS).add(ModItems.RAW_VENISON.get());
+        tag(ModTags.Items.LAND_MEATS).add(ModItems.RAW_BIRD.get());
 
         tag(ModTags.Items.MEATS).addTag(ModTags.Items.LAND_MEATS);
         tag(ModTags.Items.MEATS).addTag(ItemTags.FISHES);
@@ -121,6 +122,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         tag(ModTags.Items.FORGE_RAW_MEAT).add(ModItems.RAW_VENISON.get());
         tag(ModTags.Items.FORGE_RAW_MEAT).add(ModItems.RAW_SMALL_MAMMAL.get());
         tag(ModTags.Items.FORGE_RAW_MEAT).add(ModItems.RAW_LARGE_MAMMAL.get());
+        tag(ModTags.Items.FORGE_RAW_MEAT).add(ModItems.RAW_BIRD.get());
 
         tag(ModTags.Items.FORGE_RAW_FISHES).add(ModItems.RAW_FISH.get());
         tag(ModTags.Items.FORGE_RAW_FISHES).add(ModItems.RAW_ICEFISH.get());
