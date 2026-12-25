@@ -961,6 +961,36 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         controllers.add(new AnimationController<>(this, "eat_controller", 0, this::eatPredicate));
     }
 
+    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> state) {
+        AnimationController<T> controller = state.getController();
+        controller.transitionLength(5);
+        controller.setAnimationSpeed(1.0D);
+        if (this.specialAnim(controller)) {
+            return PlayState.CONTINUE;
+        }
+        if (this.isRunning()) {
+            controller.setAnimation(RawAnimation.begin().then("run", Animation.LoopType.LOOP));
+            return PlayState.CONTINUE;
+        }
+        if (this.isActuallyMoving()) {
+            controller.setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
+            return PlayState.CONTINUE;
+        }
+        if (this.hasStill()) {
+            controller.setAnimation(RawAnimation.begin().then("still", Animation.LoopType.LOOP));
+            return PlayState.CONTINUE;
+        }
+        return PlayState.STOP;
+    }
+
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
+        return false;
+    }
+
+    protected boolean hasStill() {
+        return false;
+    }
+
     protected <T extends GeoAnimatable> PlayState eatPredicate(AnimationState<T> state) {
         if (this.isEating() && !this.isBaby()) {
             state.getController().setAnimation(RawAnimation.begin().then("eat", Animation.LoopType.PLAY_ONCE));

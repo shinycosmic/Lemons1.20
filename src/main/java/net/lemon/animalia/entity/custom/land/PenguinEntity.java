@@ -4,6 +4,7 @@ import net.lemon.animalia.entity.ai.SurfaceGoal;
 import net.lemon.animalia.entity.ai.SurfaceStrollGoal;
 import net.lemon.animalia.entity.bases.BirdBase;
 import net.lemon.animalia.entity.bases.SemiaquaticBase;
+import net.lemon.animalia.entity.bases.helpers.ActivityTime;
 import net.lemon.animalia.entity.bases.helpers.ICanFloat;
 import net.lemon.animalia.entity.bases.helpers.ICanSwim;
 import net.lemon.animalia.registry.ModEntities;
@@ -204,6 +205,9 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     public int getToSleepLength() {return 200 + this.random.nextInt(400);}
 
     @Override
+    public ActivityTime activityTime() {return ActivityTime.DIURNAL;}
+
+    @Override
     public int getIdleCount() {return 7;}
 
     @Override
@@ -242,40 +246,37 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
         super.registerControllers(controllers);
     }
 
-    private <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
-        AnimationController<T> controller = animationState.getController();
-        controller.transitionLength(5);
+    @Override
+    protected boolean hasStill() {return true;}
+
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
         AnimationProcessor.QueuedAnimation current = controller.getCurrentAnimation();
-        if (current != null && current.animation().name().equals("toRest")) {
+        if (current != null && (current.animation().name().equals("toRest") || current.animation().name().equals("toSleep"))) {
             controller.transitionLength(0);
         }
         if (this.getSleepPhase() == SLEEP_PHASE_ENTERING) {
             controller.setAnimation(RawAnimation.begin().then("toRest", Animation.LoopType.PLAY_ONCE).thenLoop("rest"));
-            return PlayState.CONTINUE;
+            return true;
+        }
+        if (this.getSleepPhase() == SLEEP_PHASE_SLEEPING) {
+            controller.setAnimation(RawAnimation.begin().then("toSleep", Animation.LoopType.PLAY_ONCE).thenLoop("sleep"));
+            return true;
         }
         if (this.isFloating()) {
             controller.setAnimation(RawAnimation.begin().then(this.isActuallyMoving() ? "float" : "floatStill", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
+            return true;
         }
         if (this.isUnderWater() || (this.isInWater() && !this.onGround())) {
             controller.setAnimation(RawAnimation.begin().then(this.isRunning() ? "swimFast" : "swim", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
+            return true;
         }
         int idle = this.getCurrRegIdle();
         if (idle >= 0) {
             controller.setAnimation(RawAnimation.begin().then("idle" + idle, Animation.LoopType.PLAY_ONCE));
-            return PlayState.CONTINUE;
+            return true;
         }
-        if (this.isRunning()) {
-            controller.setAnimation(RawAnimation.begin().then("run", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        if (this.isActuallyMoving()) {
-            controller.setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        controller.setAnimation(RawAnimation.begin().then("idle0", Animation.LoopType.LOOP));
-        return PlayState.CONTINUE;
+        return false;
     }
 
     private <T extends GeoAnimatable> PlayState idlesPredicate(AnimationState<T> animationState) {

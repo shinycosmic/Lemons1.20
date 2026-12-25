@@ -113,7 +113,7 @@ public class MillipedeEntity extends LandInsectBase implements GeoEntity, Scanna
         controllers.add(new AnimationController<GeoAnimatable>(this, "controller", 5, this::predicate));
     }
 
-    private <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
+    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
         if (this.isActuallyMoving()) {
             animationState.getController().setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
             return PlayState.CONTINUE;

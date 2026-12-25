@@ -145,7 +145,7 @@ public class ElaphodusEntity extends AnimaliaLandBase implements GeoEntity, Scan
         super.registerControllers(controllers);
     }
 
-    private <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
+    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
         animationState.getController().setAnimationSpeed(1.0D);
         animationState.getController().transitionLength(5);
         if (this.getThreatPhase() != THREAT_PHASE_DISPLAY) {

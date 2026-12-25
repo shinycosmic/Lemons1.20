@@ -168,7 +168,7 @@ public class HystrixCristataEntity extends AnimaliaLandBase implements GeoEntity
                 .triggerableAnim("threatAttack", RawAnimation.begin().then("threatAttack", Animation.LoopType.PLAY_ONCE)));
     }
 
-    private <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
+    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
         AnimationController<T> controller = animationState.getController();
         controller.transitionLength(15);
         AnimationProcessor.QueuedAnimation current = controller.getCurrentAnimation();

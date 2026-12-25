@@ -183,7 +183,7 @@ public class GalictisEntity extends AnimaliaLandBase implements GeoEntity, Scann
         super.registerControllers(controllers);
     }
 
-    private <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
+    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
         AnimationController<T> controller = animationState.getController();
         controller.transitionLength(5);
         AnimationProcessor.QueuedAnimation current = controller.getCurrentAnimation();
