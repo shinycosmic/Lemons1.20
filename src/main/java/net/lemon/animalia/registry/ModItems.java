@@ -2,6 +2,7 @@ package net.lemon.animalia.registry;
 
 import net.lemon.animalia.Animalia;
 import net.lemon.animalia.item.*;
+import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -28,8 +29,8 @@ public class ModItems {
     public static final RegistryObject<Item> COOKED_SMALL_MAMMAL = ITEMS.register("cooked_small_mammal", () -> new Item(new Item.Properties().food(ModFoods.COOKED_FISH)));
     public static final RegistryObject<Item> COOKED_LARGE_MAMMAL = ITEMS.register("cooked_large_mammal", () -> new Item(new Item.Properties().food(ModFoods.COOKED_LARGE_MAMMAL)));
     public static final RegistryObject<Item> COOKED_SHARK = ITEMS.register("cooked_shark", () -> new Item(new Item.Properties().food(ModFoods.COOKED_SHARK)));
-//    public static final RegistryObject<Item> RAW_SMALL_BIRD = ITEMS.register("raw_small_bird", () -> new Item(new Item.Properties().food(ModFoods.RAW_FISH)));
-//    public static final RegistryObject<Item> COOKED_SMALL_BIRD = ITEMS.register("cooked_small_bird", () -> new Item(new Item.Properties().food(ModFoods.COOKED_FISH)));
+//    public static final RegistryObject<Item> RAW_SMALL_BIRD = ITEMS.register("raw_small_bird", () -> new Item(new Item.Properties().food(Foods.CHICKEN)));
+//    public static final RegistryObject<Item> COOKED_SMALL_BIRD = ITEMS.register("cooked_small_bird", () -> new Item(new Item.Properties().food(Foods.COOKED_CHICKEN)));
 
     //Misc
     public static final RegistryObject<Item> FISH_EGG = ITEMS.register("fish_egg", () -> new FishEggItem(new Item.Properties()));

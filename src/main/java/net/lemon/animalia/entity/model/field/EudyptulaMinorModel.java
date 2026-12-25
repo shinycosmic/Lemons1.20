@@ -5,8 +5,11 @@ import net.lemon.animalia.entity.custom.land.HyemoschusEntity;
 import net.lemon.animalia.entity.custom.land.PenguinEntity;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.model.data.EntityModelData;
 
 public class EudyptulaMinorModel extends AnimaliaCustomModel<PenguinEntity> {
     public ResourceLocation getModelResource(PenguinEntity object) {
@@ -34,6 +37,9 @@ public class EudyptulaMinorModel extends AnimaliaCustomModel<PenguinEntity> {
     public void setCustomAnimations(PenguinEntity animatable, long instanceId, AnimationState<PenguinEntity> animationState) {
         super.setCustomAnimations(animatable, instanceId, animationState);
 
+        CoreGeoBone swim = this.getAnimationProcessor().getBone("swim");
 
+        EntityModelData data = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
+        swim.setRotX(data.headPitch() * Mth.DEG_TO_RAD);
     }
 }

@@ -11,13 +11,11 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
@@ -31,11 +29,11 @@ public class ModClientLayerEvents {
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
         EntityRenderDispatcher dispatcher = event.getContext().getEntityRenderDispatcher();
-        for (String skin : event.getSkins()) {
-            attachStickingProjectiles(event.getPlayerSkin(skin), dispatcher);
+        for (EntityRenderer<?> renderer : dispatcher.getSkinMap().values()) {
+            attachStickingProjectiles(renderer, dispatcher);
         }
-        for (EntityType<?> type : ForgeRegistries.ENTITY_TYPES) {
-            attachStickingProjectiles(event.getEntityRenderer(type), dispatcher);
+        for (EntityRenderer<?> renderer : dispatcher.renderers.values()) {
+            attachStickingProjectiles(renderer, dispatcher);
         }
     }
 

@@ -230,6 +230,7 @@
   "entity.wildlifeexplorers.congiopodus_torvus": "Smooth Horsefish",
   "entity.wildlifeexplorers.tautoga_onitis": "Tautog",
   "entity.wildlifeexplorers.inversotyphlus_ammirandus": "Inversotyphlus Millipede",
+  "entity.wildlifeexplorers.eudyptula_minor": "Little Penguin",
 
   "entity.wildlifeexplorers.dissostichus_eleginoides.scientific": "Dissostichus eleginoides",
   "entity.wildlifeexplorers.eleginops_maclovinus.scientific": "Eleginops maclovinus",
@@ -319,6 +320,7 @@
   "entity.wildlifeexplorers.tautoga_onitis.scientific": "Tautoga onitis",
   "entity.wildlifeexplorers.congiopodus_torvus.scientific": "Congiopodus torvus",
   "entity.wildlifeexplorers.inversotyphlus_ammirandus.scientific": "Inversotyphlus ammirandus",
+  "entity.wildlifeexplorers.eudyptula_minor.scientific": "Eudyptula minor",
 
   "order.wildlifeexplorers.perciformes": "Perciformes",
   "order.wildlifeexplorers.anabantiformes": "Anabantiformes",

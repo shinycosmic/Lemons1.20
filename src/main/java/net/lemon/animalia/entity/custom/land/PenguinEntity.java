@@ -122,9 +122,9 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
 
     @Override
     public Component getTrivia() {
-//        if(this.getType() == ModEntities.EUDYPTULA_MINOR.get()) {
-//            return Component.translatable("trivia.wildlifeexplorers.eudyptula_minor");
-//        }
+        if(this.getType() == ModEntities.EUDYPTULA_MINOR.get()) {
+            return Component.translatable("trivia.wildlifeexplorers.eudyptula_minor");
+        }
         return Component.translatable("debug.wildlifeexplorers.trivia");
     }
 
@@ -144,7 +144,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     }
 
     public static void registerHolonet(){
-//        HolonetEntities.register(ModEntities.EUDYPTULA_MINOR, Scannable.AppName.FIELD, "Sphenisciformes");
+        HolonetEntities.register(ModEntities.EUDYPTULA_MINOR, Scannable.AppName.FIELD, "Sphenisciformes");
     }
 
     @Override
