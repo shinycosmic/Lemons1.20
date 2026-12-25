@@ -7,6 +7,7 @@ import net.lemon.animalia.entity.bases.SemiaquaticBase;
 import net.lemon.animalia.entity.bases.helpers.ActivityTime;
 import net.lemon.animalia.entity.bases.helpers.ICanFloat;
 import net.lemon.animalia.entity.bases.helpers.ICanSwim;
+import net.lemon.animalia.registry.AnimaliaSound;
 import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.util.AnimaliaFunctionUtil;
 import net.lemon.animalia.util.HolonetEntities;
@@ -15,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
@@ -136,6 +138,23 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
         return 22;
     }
 
+    @Override
+    protected SoundEvent getAmbientSound() {
+        if (this.isAsleep()) {return null;}
+        return AnimaliaSound.EUDYPTULA_MINOR_AMBIENT.get();
+    }
+
+    @Override
+    public boolean startIdle(int displayId) {
+        if (!super.startIdle(displayId)) {
+            return false;
+        }
+        if (displayId >= this.getIdleCount()) {
+            this.playSound(displayId == this.getIdleCount() ? AnimaliaSound.EUDYPTULA_MINOR_LONG.get() : AnimaliaSound.EUDYPTULA_MINOR_SHORT.get(), this.getSoundVolume(), this.getVoicePitch());
+        }
+        return true;
+    }
+
     public static void registerHolonet(){
         HolonetEntities.register(ModEntities.EUDYPTULA_MINOR, Scannable.AppName.FIELD, "Sphenisciformes");
     }
@@ -226,6 +245,8 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
             case 3 -> 20;
             case 4 -> 51;
             case 5 -> 45;
+            case 7 -> 75;
+            case 8 -> 26;
             default -> 35;
         };
     }
@@ -233,7 +254,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     @Override
     public int pickIdleOfType(PathfinderMob mob, IdleType type) {
         return switch (type) {
-            case TWITCH -> new int[]{1, 2, 6}[this.random.nextInt(3)];
+            case TWITCH -> new int[]{1, 2, 6, 7, 8}[this.random.nextInt(this.isInWater() ? 3 : 5)];
             case MOVEMENT_NEGATIVE -> this.isInWater() ? -1 : 3 + this.random.nextInt(3);
             default -> -1;
         };
@@ -282,7 +303,8 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     private <T extends GeoAnimatable> PlayState idlesPredicate(AnimationState<T> animationState) {
         int twitch = this.getCurrTwitchIdle();
         if (twitch >= 0) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("idle" + twitch, Animation.LoopType.PLAY_ONCE));
+            String name = twitch >= this.getIdleCount() ? "call" + (twitch - this.getIdleCount()) : "idle" + twitch;
+            animationState.getController().setAnimation(RawAnimation.begin().then(name, Animation.LoopType.PLAY_ONCE));
             return PlayState.CONTINUE;
         }
         animationState.getController().forceAnimationReset();

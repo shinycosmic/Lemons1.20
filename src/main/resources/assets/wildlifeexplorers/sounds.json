@@ -27,5 +27,31 @@
     "sounds": [
       "wildlifeexplorers:entity/hystrix_cristata/rattle1"
     ]
+  },
+  "entity.eudyptula_minor.ambient": {
+    "subtitle": "entity.wildlifeexplorers.eudyptula_minor.ambient",
+    "sounds": [
+      "wildlifeexplorers:entity/eudyptula_minor/ambient1",
+      "wildlifeexplorers:entity/eudyptula_minor/ambient2",
+      {
+        "name": "wildlifeexplorers:entity.eudyptula_minor.short",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.eudyptula_minor.long": {
+    "subtitle": "entity.wildlifeexplorers.eudyptula_minor.long",
+    "sounds": [
+      "wildlifeexplorers:entity/eudyptula_minor/long1",
+      "wildlifeexplorers:entity/eudyptula_minor/long2"
+    ]
+  },
+  "entity.eudyptula_minor.short": {
+    "subtitle": "entity.wildlifeexplorers.eudyptula_minor.short",
+    "sounds": [
+      "wildlifeexplorers:entity/eudyptula_minor/short1",
+      "wildlifeexplorers:entity/eudyptula_minor/short2",
+      "wildlifeexplorers:entity/eudyptula_minor/short3"
+    ]
   }
 }
