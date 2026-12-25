@@ -183,9 +183,8 @@ public class GalictisEntity extends AnimaliaLandBase implements GeoEntity, Scann
         super.registerControllers(controllers);
     }
 
-    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
-        AnimationController<T> controller = animationState.getController();
-        controller.transitionLength(5);
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
         AnimationProcessor.QueuedAnimation current = controller.getCurrentAnimation();
         if (current != null && (current.animation().name().equals("toRest") || current.animation().name().equals("toSleep") || current.animation().name().equals("toThreat"))) {
             controller.transitionLength(0);
@@ -193,32 +192,24 @@ public class GalictisEntity extends AnimaliaLandBase implements GeoEntity, Scann
         switch (this.getSleepPhase()) {
             case SLEEP_PHASE_ENTERING:
                 controller.setAnimation(RawAnimation.begin().then("toRest", Animation.LoopType.PLAY_ONCE).thenLoop("rest"));
-                return PlayState.CONTINUE;
+                return true;
             case SLEEP_PHASE_SLEEPING:
                 controller.setAnimation(RawAnimation.begin().then("toSleep", Animation.LoopType.PLAY_ONCE).thenLoop("sleep"));
-                return PlayState.CONTINUE;
+                return true;
             case SLEEP_PHASE_EXITING:
                 controller.setAnimation(RawAnimation.begin().then("unSleep", Animation.LoopType.HOLD_ON_LAST_FRAME));
-                return PlayState.CONTINUE;
+                return true;
         }
         if (!this.isBaby() && this.getThreatPhase() == THREAT_PHASE_DISPLAY) {
             controller.setAnimation(RawAnimation.begin().then("toThreat", Animation.LoopType.PLAY_ONCE).thenLoop("threat"));
-            return PlayState.CONTINUE;
+            return true;
         }
         int idle = this.getCurrRegIdle();
         if (idle >= 0) {
             controller.setAnimation(RawAnimation.begin().then("idle" + idle, Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
+            return true;
         }
-        if (this.isRunning()) {
-            controller.setAnimation(RawAnimation.begin().then("run", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        if (this.isActuallyMoving()) {
-            controller.setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        return PlayState.STOP;
+        return false;
     }
 
     private <T extends GeoAnimatable> PlayState idlesPredicate(AnimationState<T> state) {

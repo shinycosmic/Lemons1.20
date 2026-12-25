@@ -168,8 +168,8 @@ public class HystrixCristataEntity extends AnimaliaLandBase implements GeoEntity
                 .triggerableAnim("threatAttack", RawAnimation.begin().then("threatAttack", Animation.LoopType.PLAY_ONCE)));
     }
 
-    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
-        AnimationController<T> controller = animationState.getController();
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
         controller.transitionLength(15);
         AnimationProcessor.QueuedAnimation current = controller.getCurrentAnimation();
         if (current != null && (current.animation().name().equals("toRest") || current.animation().name().equals("toSleep"))) {
@@ -181,15 +181,15 @@ public class HystrixCristataEntity extends AnimaliaLandBase implements GeoEntity
         switch (this.getSleepPhase()) {
             case SLEEP_PHASE_ENTERING:
                 controller.setAnimation(RawAnimation.begin().then("toRest", Animation.LoopType.PLAY_ONCE).thenLoop(this.isBaby() ? "resting" : "rest"));
-                return PlayState.CONTINUE;
+                return true;
             case SLEEP_PHASE_SLEEPING:
                 controller.setAnimation(this.isBaby()
                         ? RawAnimation.begin().then("restingTosleeping", Animation.LoopType.PLAY_ONCE).thenLoop("sleeping")
                         : RawAnimation.begin().then("toSleep", Animation.LoopType.PLAY_ONCE).thenLoop("sleep"));
-                return PlayState.CONTINUE;
+                return true;
             case SLEEP_PHASE_EXITING:
                 controller.setAnimation(RawAnimation.begin().then("unSleep", Animation.LoopType.HOLD_ON_LAST_FRAME));
-                return PlayState.CONTINUE;
+                return true;
         }
         if (!this.isBaby() && this.getThreatPhase() == THREAT_PHASE_DISPLAY) {
             controller.transitionLength(0);
@@ -201,21 +201,17 @@ public class HystrixCristataEntity extends AnimaliaLandBase implements GeoEntity
             } else {
                 controller.setAnimation(RawAnimation.begin().then("toThreat", Animation.LoopType.PLAY_ONCE).thenLoop("threat"));
             }
-            return PlayState.CONTINUE;
+            return true;
         }
         if (this.isGrazing() && !this.isBaby()) {
             controller.setAnimation(RawAnimation.begin().then("forage", Animation.LoopType.PLAY_ONCE));
-            return PlayState.CONTINUE;
+            return true;
         }
         if (this.getCurrRegIdle() == 2) {
             controller.setAnimation(RawAnimation.begin().then("idle2", Animation.LoopType.PLAY_ONCE));
-            return PlayState.CONTINUE;
+            return true;
         }
-        if (this.isActuallyMoving()) {
-            controller.setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        return PlayState.STOP;
+        return false;
     }
 
     private <T extends GeoAnimatable> PlayState idlesPredicate(AnimationState<T> state) {

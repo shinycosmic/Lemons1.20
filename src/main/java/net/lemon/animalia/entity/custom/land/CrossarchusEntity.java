@@ -157,78 +157,67 @@ public class CrossarchusEntity extends AnimaliaLandBase implements GeoEntity, Sc
         super.registerControllers(controllers);
     }
 
-    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
-        animationState.getController().setAnimationSpeed(1.0D);
-        animationState.getController().transitionLength(0);
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
+        controller.transitionLength(0);
         if (this.getThreatPhase() != THREAT_PHASE_DISPLAY) {
             this.currThreatPose = 0;
         }
 
         if (this.isAttached()) {
-            animationState.getController().transitionLength(5);
+            controller.transitionLength(5);
             if (!this.isActuallyMoving()) {
-                animationState.getController().setAnimationSpeed(0.0D);
-                animationState.getController().forceAnimationReset();
+                controller.setAnimationSpeed(0.0D);
+                controller.forceAnimationReset();
             }
-            animationState.getController().setAnimation(RawAnimation.begin().then("climb", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
+            controller.setAnimation(RawAnimation.begin().then("climb", Animation.LoopType.LOOP));
+            return true;
         }
         if (this.isGrazing() && !this.isBaby()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("forage", Animation.LoopType.PLAY_ONCE));
-            return PlayState.CONTINUE;
+            controller.setAnimation(RawAnimation.begin().then("forage", Animation.LoopType.PLAY_ONCE));
+            return true;
         }
         switch (this.getSleepPhase()) {
             case SLEEP_PHASE_ENTERING:
-                animationState.getController().setAnimation(RawAnimation.begin()
+                controller.setAnimation(RawAnimation.begin()
                         .then("toRest", Animation.LoopType.PLAY_ONCE).thenLoop("resting"));
-                return PlayState.CONTINUE;
+                return true;
             case SLEEP_PHASE_SLEEPING:
                 if (this.isBaby()) {
-                    animationState.getController().setAnimation(RawAnimation.begin()
+                    controller.setAnimation(RawAnimation.begin()
                             .then("restingTosleeping", Animation.LoopType.PLAY_ONCE).thenLoop("sleeping"));
                 } else {
-                    animationState.getController().setAnimation(RawAnimation.begin()
+                    controller.setAnimation(RawAnimation.begin()
                             .then("restingYawn", Animation.LoopType.PLAY_ONCE)
                             .then("restingTosleeping", Animation.LoopType.PLAY_ONCE).thenLoop("sleeping"));
                 }
-                return PlayState.CONTINUE;
+                return true;
             case SLEEP_PHASE_EXITING:
-                animationState.getController().setAnimation(RawAnimation.begin().then("unSleep", Animation.LoopType.HOLD_ON_LAST_FRAME));
-                return PlayState.CONTINUE;
+                controller.setAnimation(RawAnimation.begin().then("unSleep", Animation.LoopType.HOLD_ON_LAST_FRAME));
+                return true;
         }
         if (!this.isBaby() && this.getThreatPhase() == THREAT_PHASE_DISPLAY) {
             if (this.getCurrRegIdle() == 3) {
-                animationState.getController().setAnimation(RawAnimation.begin().then("idle3", Animation.LoopType.LOOP));
+                controller.setAnimation(RawAnimation.begin().then("idle3", Animation.LoopType.LOOP));
                 this.currThreatPose = 1;
             } else if (this.currThreatPose == 1) {
-                animationState.getController().setAnimation(RawAnimation.begin().then("threat", Animation.LoopType.LOOP));
+                controller.setAnimation(RawAnimation.begin().then("threat", Animation.LoopType.LOOP));
             } else {
-                animationState.getController().setAnimation(RawAnimation.begin()
+                controller.setAnimation(RawAnimation.begin()
                         .then("toThreat", Animation.LoopType.PLAY_ONCE).thenLoop("threat"));
             }
-            return PlayState.CONTINUE;
+            return true;
         }
         int idleNum = this.getCurrRegIdle();
         if(idleNum < 2 && idleNum >= 0 ) {
-            animationState.getController().transitionLength(5);
+            controller.transitionLength(5);
         }
         if (idleNum >= 0) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("idle" + idleNum, Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
+            controller.setAnimation(RawAnimation.begin().then("idle" + idleNum, Animation.LoopType.LOOP));
+            return true;
         }
-        if (this.isRunning()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("run", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        if (this.isActuallyMoving()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        return PlayState.STOP;
+        return false;
     }
-
-
-
 
 
     @Override
