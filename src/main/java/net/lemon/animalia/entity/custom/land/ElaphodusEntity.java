@@ -145,56 +145,47 @@ public class ElaphodusEntity extends AnimaliaLandBase implements GeoEntity, Scan
         super.registerControllers(controllers);
     }
 
-    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
-        animationState.getController().setAnimationSpeed(1.0D);
-        animationState.getController().transitionLength(5);
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
         if (this.getThreatPhase() != THREAT_PHASE_DISPLAY) {
             this.currThreatPose = 0;
         }
         if (this.isGrazing() && !this.isBaby()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("forage", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
+            controller.setAnimation(RawAnimation.begin().then("forage", Animation.LoopType.LOOP));
+            return true;
         }
         switch (this.getSleepPhase()) {
             case SLEEP_PHASE_ENTERING:
-                animationState.getController().setAnimation(RawAnimation.begin().then("toSleep", Animation.LoopType.HOLD_ON_LAST_FRAME));
-                return PlayState.CONTINUE;
+                controller.setAnimation(RawAnimation.begin().then("toSleep", Animation.LoopType.HOLD_ON_LAST_FRAME));
+                return true;
             case SLEEP_PHASE_SLEEPING:
-                animationState.getController().setAnimation(RawAnimation.begin().then("sleeping", Animation.LoopType.LOOP));
-                return PlayState.CONTINUE;
+                controller.setAnimation(RawAnimation.begin().then("sleeping", Animation.LoopType.LOOP));
+                return true;
             case SLEEP_PHASE_EXITING:
-                animationState.getController().setAnimation(RawAnimation.begin().then("unSleep", Animation.LoopType.HOLD_ON_LAST_FRAME));
-                return PlayState.CONTINUE;
+                controller.setAnimation(RawAnimation.begin().then("unSleep", Animation.LoopType.HOLD_ON_LAST_FRAME));
+                return true;
         }
 
         if (!this.isBaby() && this.getThreatPhase() == THREAT_PHASE_DISPLAY) {
-            AnimationProcessor.QueuedAnimation current = animationState.getController().getCurrentAnimation();
+            AnimationProcessor.QueuedAnimation current = controller.getCurrentAnimation();
             if (current != null && current.animation().name().equals("toThreat")) {
-                animationState.getController().transitionLength(0);
+                controller.transitionLength(0);
             }
             if (this.getCurrTwitchIdle() == 3) {
-                animationState.getController().transitionLength(10);
-                animationState.getController().setAnimation(RawAnimation.begin().then("idle3", Animation.LoopType.LOOP));
+                controller.transitionLength(10);
+                controller.setAnimation(RawAnimation.begin().then("idle3", Animation.LoopType.LOOP));
                 currThreatPose = 1;
             } else if (currThreatPose == 1) {
-                animationState.getController().transitionLength(10);
-                animationState.getController().setAnimation(RawAnimation.begin().then("threat", Animation.LoopType.LOOP));
+                controller.transitionLength(10);
+                controller.setAnimation(RawAnimation.begin().then("threat", Animation.LoopType.LOOP));
             } else {
-                animationState.getController().setAnimation(RawAnimation.begin().then("toThreat", Animation.LoopType.PLAY_ONCE)
-                    .thenLoop("threat"));
+                controller.setAnimation(RawAnimation.begin().then("toThreat", Animation.LoopType.PLAY_ONCE)
+                        .thenLoop("threat"));
                 currThreatPose = 0;
             }
-            return PlayState.CONTINUE;
+            return true;
         }
-        if (this.isRunning()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("run", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        if (this.isActuallyMoving()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        return PlayState.STOP;
+        return false;
     }
 
     private <T extends GeoAnimatable> PlayState idlesPredicate(AnimationState<T> state) {

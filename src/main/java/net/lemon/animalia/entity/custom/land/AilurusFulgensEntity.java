@@ -166,60 +166,51 @@ public class AilurusFulgensEntity extends AnimaliaLandBase implements GeoEntity,
         super.registerControllers(controllers);
     }
 
-    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
-        AnimationController<T> controller = animationState.getController();
-        controller.transitionLength(5);
+    @Override
+    protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
         AnimationProcessor.QueuedAnimation current = controller.getCurrentAnimation();
         if (current != null && (current.animation().name().equals("toRest") || current.animation().name().equals("toSleep") || current.animation().name().equals("toThreat") || current.animation().name().equals("toSit"))) {
             controller.transitionLength(0);
         }
         if (this.isAttached()) {
             controller.setAnimation(RawAnimation.begin().then("climb", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
+            return true;
         }
         switch (this.getSleepPhase()) {
             case SLEEP_PHASE_ENTERING:
                 controller.setAnimation(RawAnimation.begin().then("toRest", Animation.LoopType.PLAY_ONCE).thenLoop(this.isBaby() ? "resting" : "rest"));
-                return PlayState.CONTINUE;
+                return true;
             case SLEEP_PHASE_SLEEPING:
                 if (this.isBaby()) {
                     controller.setAnimation(RawAnimation.begin().then("restingTosleeping", Animation.LoopType.PLAY_ONCE).thenLoop("sleeping"));
                 } else {
                     controller.setAnimation(RawAnimation.begin().then("toSleep", Animation.LoopType.PLAY_ONCE).thenLoop("sleep"));
                 }
-                return PlayState.CONTINUE;
+                return true;
             case SLEEP_PHASE_EXITING:
                 controller.setAnimation(RawAnimation.begin().then("unSleep", Animation.LoopType.HOLD_ON_LAST_FRAME));
-                return PlayState.CONTINUE;
+                return true;
         }
         if (!this.isBaby()) {
             if (this.getThreatPhase() == THREAT_PHASE_DISPLAY) {
                 controller.setAnimation(RawAnimation.begin().then("toThreat", Animation.LoopType.PLAY_ONCE).thenLoop("threat"));
-                return PlayState.CONTINUE;
+                return true;
             }
             if (this.getThreatPhase() == THREAT_PHASE_EXITING) {
                 controller.setAnimation(RawAnimation.begin().then("threatEnd", Animation.LoopType.PLAY_ONCE));
-                return PlayState.CONTINUE;
+                return true;
             }
         }
         int idle = this.getCurrRegIdle();
         if (idle == 3) {
             controller.setAnimation(RawAnimation.begin().then("toSit", Animation.LoopType.PLAY_ONCE).thenLoop("sit"));
-            return PlayState.CONTINUE;
+            return true;
         }
         if (idle >= 0) {
             controller.setAnimation(RawAnimation.begin().then("idle" + idle, idle == 1 ? Animation.LoopType.LOOP : Animation.LoopType.PLAY_ONCE));
-            return PlayState.CONTINUE;
+            return true;
         }
-        if (this.isRunning()) {
-            controller.setAnimation(RawAnimation.begin().then("run", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        if (this.isActuallyMoving()) {
-            controller.setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        return PlayState.STOP;
+        return false;
     }
 
     private <T extends GeoAnimatable> PlayState idlesPredicate(AnimationState<T> state) {

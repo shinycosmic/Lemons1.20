@@ -21,7 +21,6 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
 import software.bernie.geckolib.core.animation.*;
-import software.bernie.geckolib.core.object.PlayState;
 
 public class MillipedeEntity extends LandInsectBase implements GeoEntity, Scannable {
     public
@@ -113,12 +112,6 @@ public class MillipedeEntity extends LandInsectBase implements GeoEntity, Scanna
         controllers.add(new AnimationController<GeoAnimatable>(this, "controller", 5, this::predicate));
     }
 
-    protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
-        if (this.isActuallyMoving()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
-            return PlayState.CONTINUE;
-        }
-        animationState.getController().setAnimation(RawAnimation.begin().then("still", Animation.LoopType.LOOP));
-        return PlayState.CONTINUE;
-    }
+    @Override
+    protected boolean hasStill() {return true;}
 }
