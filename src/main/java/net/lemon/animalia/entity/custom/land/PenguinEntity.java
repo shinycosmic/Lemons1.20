@@ -223,4 +223,18 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
         controller.setAnimation(RawAnimation.begin().then("idle0", Animation.LoopType.LOOP));
         return PlayState.CONTINUE;
     }
+
+    /***
+     * Idles Ref
+     * 0 - base land still
+     * 1 - head shake
+     * 2 - tail shake
+     * 3 - yawn
+     * 4 - full body stretch + yawn
+     * 5 - shake flippers shake neck
+     * 6 - blink and chew
+     *
+     * call0 - scream
+     * call1 - squeak
+     */
 }
