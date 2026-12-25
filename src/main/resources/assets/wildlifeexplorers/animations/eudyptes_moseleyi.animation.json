@@ -1929,7 +1929,7 @@
 				}
 			}
 		},
-		"toSit": {
+		"toRest": {
 			"animation_length": 1,
 			"bones": {
 				"neck2": {
@@ -2140,7 +2140,7 @@
 				}
 			}
 		},
-		"sit": {
+		"rest": {
 			"loop": true,
 			"bones": {
 				"neck2": {
@@ -2532,6 +2532,24 @@
 				"eye2": {
 					"scale": {
 						"vector": [1, 0, 1]
+					}
+				}
+			}
+		},
+		"eat": {
+			"animation_length": 0.2917,
+			"bones": {
+				"jaw": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.125": {
+							"vector": [17.5, 0, 0]
+						},
+						"0.2917": {
+							"vector": [0, 0, 0]
+						}
 					}
 				}
 			}
