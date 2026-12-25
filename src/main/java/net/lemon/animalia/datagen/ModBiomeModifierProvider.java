@@ -40,8 +40,8 @@ public class ModBiomeModifierProvider implements DataProvider {
 
                 BiomeModifier modifier = new MobSpawnBiomeModifier(
                         entry.selector().resolve(biomes), name, entry.type().get(),
-                        entry.weight(), entry.minGroup(), entry.maxGroup());
-
+                        entry.weight(), entry.minGroup(), entry.maxGroup(), entry.selector().maxTemperature());
+                
                 JsonElement json = BiomeModifier.DIRECT_CODEC.encodeStart(ops, modifier)
                         .getOrThrow(false, error -> {
                             throw new IllegalStateException("Failed to encode biome modifier " + name + ": " + error);

@@ -18,6 +18,7 @@ public class BiomeSelector {
     private final List<ResourceKey<Biome>> biomes = new ArrayList<>();
     private final List<TagKey<Biome>> excludedTags = new ArrayList<>();
     private final List<ResourceKey<Biome>> excludedBiomes = new ArrayList<>();
+    private float maxTemperature = Float.MAX_VALUE;
 
     private BiomeSelector() {
     }
@@ -54,6 +55,15 @@ public class BiomeSelector {
     public final BiomeSelector not(ResourceKey<Biome>... biomes) {
         this.excludedBiomes.addAll(List.of(biomes));
         return this;
+    }
+
+    public BiomeSelector colderThan(float temperature) {
+        this.maxTemperature = temperature;
+        return this;
+    }
+
+    public float maxTemperature() {
+        return this.maxTemperature;
     }
 
     public HolderSet<Biome> resolve(HolderLookup.RegistryLookup<Biome> lookup) {
