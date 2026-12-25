@@ -168,9 +168,9 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     @Override
     public float genVarSizeMultiplier() {
         if(this.getType() == ModEntities.EUDYPTULA_MINOR.get()) {
-            return AnimaliaFunctionUtil.getScaleForSize(11, 20);
+            return AnimaliaFunctionUtil.getScaleForSize(11, 35);
         }
-        return AnimaliaFunctionUtil.getScaleForSize(13, 35);
+        return AnimaliaFunctionUtil.getScaleForSize(13, 45);
     }
 
     @Override
