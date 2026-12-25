@@ -128,6 +128,7 @@ public class ModEntities {
     public static final RegistryObject<EntityType<GalictisEntity>> GALICTIS_CUJA = registerEntityType("galictis_cuja", GalictisEntity::new, ModMobCategories.ANIMALIA_LAND, 1f, 1f, GalictisEntity::setAttributes, 0xcacab6, 0x38322b);
     public static final RegistryObject<EntityType<AilurusFulgensEntity>> AILURUS_FULGENS = registerEntityType("ailurus_fulgens", AilurusFulgensEntity::new, ModMobCategories.ANIMALIA_LAND, 1f, 1f, AilurusFulgensEntity::setAttributes, 0xc25937, 0xe3c7af);
     public static final RegistryObject<EntityType<HystrixCristataEntity>> HYSTRIX_CRISTATA = registerEntityType("hystrix_cristata", HystrixCristataEntity::new, ModMobCategories.ANIMALIA_LAND, 1f, 1f, HystrixCristataEntity::setAttributes, 0x141010, 0xd7e1e3);
+    public static final RegistryObject<EntityType<PenguinEntity>> EUDYPTULA_MINOR = registerEntityType("eudyptula_minor", PenguinEntity::new, ModMobCategories.ANIMALIA_LAND, 1f, 1f, PenguinEntity::setAttributes, 0x141010, 0xd7e1e3);
 
 
     //Buggies

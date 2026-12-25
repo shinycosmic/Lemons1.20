@@ -205,6 +205,8 @@ public class ModSpawns {
                 BiomeSelector.in(BiomeTags.IS_SAVANNA));
         add(ModEntities.INVERSOTYPHLUS_AMMIRANDUS, 2, 1, 1,
                 BiomeSelector.in(BiomeTags.IS_OVERWORLD));
+        add(ModEntities.EUDYPTULA_MINOR, 2, 1, 2,
+                BiomeSelector.in(Tags.Biomes.IS_COLD));
 
     }
 

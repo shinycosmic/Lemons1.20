@@ -2,6 +2,7 @@ package net.lemon.animalia.entity.bases;
 
 import net.lemon.animalia.entity.ai.FindNearestBlockGoal;
 import net.lemon.animalia.entity.ai.FishBreedGoal;
+import net.lemon.animalia.entity.ai.RandomRunGoal;
 import net.lemon.animalia.entity.aimove.AnimaliaSmoothSwimmingMoveControl;
 import net.lemon.animalia.entity.bases.helpers.*;
 import net.lemon.animalia.item.FishEggItem;
@@ -53,7 +54,7 @@ import software.bernie.geckolib.core.object.PlayState;
 import java.util.Objects;
 import java.util.UUID;
 
-public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoEntity, IActivityTime, IFoodEater, IIdles, IGrazer, IDimorphism, ISpawnTime, IBold {
+public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoEntity, IActivityTime, IFoodEater, IIdles, IGrazer, IDimorphism, ISpawnTime, IBold, IRunner {
     private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> VAR_COLOR = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.INT);
@@ -65,6 +66,7 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
     private static final EntityDataAccessor<Integer> BODY_IDLE = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TWITCH_IDLE = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> BEACH_REST = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> IS_RUNNING = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.BOOLEAN);
 
     protected static final RawAnimation SWIM = RawAnimation.begin().thenLoop("swim");
     protected static final RawAnimation SWIM_FAST = RawAnimation.begin().thenLoop("swimFast");
@@ -148,6 +150,7 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
         this.goalSelector.addGoal(2, new PanicGoal(this, 1.5D));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.0D, this.foodIngredients(), false));
         //this.goalSelector.addGoal(4, new EatDroppedItemsGoal<>(this, 1.2D, 10.0F));
+        if (this.canRun()) this.goalSelector.addGoal(6, new RandomRunGoal(this));
         super.registerGoals();
     }
 
@@ -169,6 +172,7 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
         this.entityData.define(BODY_IDLE, -1);
         this.entityData.define(TWITCH_IDLE, -1);
         this.entityData.define(BEACH_REST, false);
+        this.entityData.define(IS_RUNNING, false);
     }
 
     @Override
@@ -249,6 +253,14 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
 
     public void setBeachResting(boolean resting) {this.entityData.set(BEACH_REST, resting);}
 
+    @Override
+    public boolean isRunning() {return this.entityData.get(IS_RUNNING);}
+
+    @Override
+    public void setRunning(boolean running) {this.entityData.set(IS_RUNNING, running);}
+
+    @Override
+    public boolean canRunHere() {return this.isInWater();}
     @Override
     public boolean isBaby() {
         return this.eatAge() < 0;

@@ -45,6 +45,7 @@ public class HolonetSetup {
         AilurusFulgensEntity.registerHolonet();
         HystrixCristataEntity.registerHolonet();
         MillipedeEntity.registerHolonet();
+        PenguinEntity.registerHolonet();
 
     }
 }

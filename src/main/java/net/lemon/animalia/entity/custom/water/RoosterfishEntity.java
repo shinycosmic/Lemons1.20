@@ -20,18 +20,14 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
-import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
 
 public class RoosterfishEntity extends FishBase implements GeoEntity, Scannable {
 
     private static final EntityDataAccessor<Boolean> IS_STARTLED = SynchedEntityData.defineId(RoosterfishEntity.class, EntityDataSerializers.BOOLEAN);
 
-    private int startleCooldown = 0;
     private WaterStartleGoal startleGoal;
 
     public RoosterfishEntity(EntityType<? extends FishBase> pEntityType, Level pLevel) {
@@ -43,7 +39,6 @@ public class RoosterfishEntity extends FishBase implements GeoEntity, Scannable 
         this.goalSelector.getAvailableGoals().removeIf(g -> g.getGoal() instanceof AvoidEntityGoal);
         this.startleGoal = new WaterStartleGoal(this, 5.0F, 2D, 100);
         this.goalSelector.addGoal(4, this.startleGoal);
-        this.goalSelector.addGoal(6, new RandomSprintGoal(this));
     }
 
     public int getEatLength() { return 5; }
@@ -52,6 +47,11 @@ public class RoosterfishEntity extends FishBase implements GeoEntity, Scannable 
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(IS_STARTLED, false);
+    }
+
+    @Override
+    public boolean canRun() {
+        return true;
     }
 
     public boolean isStartled() {
@@ -66,11 +66,9 @@ public class RoosterfishEntity extends FishBase implements GeoEntity, Scannable 
     public void aiStep() {
         super.aiStep();
         if (!this.level().isClientSide) {
-            if (startleCooldown > 0) startleCooldown--;
-
             if (startleGoal.isActive() && !isStartled()) {
                 setStartled(true);
-            } else if (!startleGoal.isActive() && isStartled() && startleCooldown <= 0) {
+            } else if (!startleGoal.isActive() && isStartled()) {
                 setStartled(false);
             }
         }
@@ -156,50 +154,5 @@ public class RoosterfishEntity extends FishBase implements GeoEntity, Scannable 
     @Override
     protected boolean isSwimFast() {
         return this.isStartled();
-    }
-
-
-
-
-
-    static class RandomSprintGoal extends Goal {
-        private final RoosterfishEntity fish;
-        private int cooldown;
-        private int duration;
-
-        public RandomSprintGoal(RoosterfishEntity fish) {
-            this.fish = fish;
-            this.cooldown = getRandomCooldown();
-        }
-
-        private int getRandomCooldown() {
-            return 100 + fish.getRandom().nextInt(200);
-        }
-
-        @Override
-        public boolean canUse() {
-            if (!fish.isInWater()) return false;
-            if (fish.isStartled()) return false;
-            if (fish.startleCooldown > 0) return false;
-            return --cooldown <= 0;
-        }
-
-        @Override
-        public void start() {
-            fish.setStartled(true);
-            this.duration = 40 + fish.getRandom().nextInt(60);
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return --duration > 0 && fish.isInWater();
-        }
-
-        @Override
-        public void stop() {
-            fish.setStartled(false);
-            fish.startleCooldown = 30;
-            this.cooldown = getRandomCooldown();
-        }
     }
 }

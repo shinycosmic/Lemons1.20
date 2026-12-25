@@ -104,6 +104,7 @@ public class AnimaliaRenderInit {
         EntityRenderers.register(ModEntities.AILURUS_FULGENS.get(), AilurusFulgensRenderer::new);
         EntityRenderers.register(ModEntities.HYSTRIX_CRISTATA.get(), HystrixCristataRenderer::new);
         EntityRenderers.register(ModEntities.INVERSOTYPHLUS_AMMIRANDUS.get(), MillipedeRenderer::new);
+        EntityRenderers.register(ModEntities.EUDYPTULA_MINOR.get(), EudyptulaMinorRenderer::new);
 
 
         EntityRenderers.register(ModEntities.WATER_SPIT.get(), WaterSpitRenderer::new);
