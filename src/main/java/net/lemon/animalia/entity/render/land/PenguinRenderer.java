@@ -1,20 +1,18 @@
 package net.lemon.animalia.entity.render.land;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.lemon.animalia.entity.custom.land.HyemoschusEntity;
 import net.lemon.animalia.entity.custom.land.PenguinEntity;
-import net.lemon.animalia.entity.model.field.EudyptulaMinorModel;
-import net.lemon.animalia.entity.model.field.HyemoschusAquaticusModel;
+import net.lemon.animalia.entity.model.field.PenguinModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
-public class EudyptulaMinorRenderer extends GeoEntityRenderer<PenguinEntity> {
+public class PenguinRenderer extends GeoEntityRenderer<PenguinEntity> {
     private float babyMult = 0.52f;
 
-    public EudyptulaMinorRenderer(EntityRendererProvider.Context context) {
-        super(context, new EudyptulaMinorModel());
+    public PenguinRenderer(EntityRendererProvider.Context context) {
+        super(context, new PenguinModel());
     }
 
     @Override

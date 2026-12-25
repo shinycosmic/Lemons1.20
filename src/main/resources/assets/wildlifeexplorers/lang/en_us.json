@@ -54,16 +54,8 @@
   "item.wildlifeexplorers.betta_fish_egg.species": "Betta Eggs",
   "item.wildlifeexplorers.land_egg": "Land Eggs",
   "item.wildlifeexplorers.land_egg.species": "%s Eggs",
-  "item.wildlifeexplorers.eagle_egg": "Eagle Egg",
-  "item.wildlifeexplorers.eagle_egg.species": "%s Egg",
-  "item.wildlifeexplorers.penguin_egg": "Penguin Egg",
-  "item.wildlifeexplorers.penguin_egg.species": "%s Egg",
-  "item.wildlifeexplorers.large_egg": "Large Egg",
-  "item.wildlifeexplorers.large_egg.species": "%s Egg",
   "item.wildlifeexplorers.medium_egg": "Medium Egg",
   "item.wildlifeexplorers.medium_egg.species": "%s Egg",
-  "item.wildlifeexplorers.small_egg": "Small Egg",
-  "item.wildlifeexplorers.small_egg.species": "%s Egg",
 
   "item.wildlifeexplorers.raw_icefish": "Raw Icefish",
   "item.wildlifeexplorers.raw_fish": "Raw Fish",
@@ -231,6 +223,7 @@
   "entity.wildlifeexplorers.tautoga_onitis": "Tautog",
   "entity.wildlifeexplorers.inversotyphlus_ammirandus": "Inversotyphlus Millipede",
   "entity.wildlifeexplorers.eudyptula_minor": "Little Penguin",
+  "entity.wildlifeexplorers.eudyptes_moseleyi": "Northern Rockhopper Penguin",
 
   "entity.wildlifeexplorers.dissostichus_eleginoides.scientific": "Dissostichus eleginoides",
   "entity.wildlifeexplorers.eleginops_maclovinus.scientific": "Eleginops maclovinus",
@@ -321,6 +314,7 @@
   "entity.wildlifeexplorers.congiopodus_torvus.scientific": "Congiopodus torvus",
   "entity.wildlifeexplorers.inversotyphlus_ammirandus.scientific": "Inversotyphlus ammirandus",
   "entity.wildlifeexplorers.eudyptula_minor.scientific": "Eudyptula minor",
+  "entity.wildlifeexplorers.eudyptes_moseleyi.scientific": "Eudyptes moseleyi",
 
   "order.wildlifeexplorers.perciformes": "Perciformes",
   "order.wildlifeexplorers.anabantiformes": "Anabantiformes",
@@ -488,6 +482,7 @@
   "trivia.wildlifeexplorers.tautoga_onitis": "The Tautog, also known as the blackfish is a species of wrasse that can be found in shallow waters. They have powerful jaws, allowing them to crush hard shelled prey. Their young take shelter in sea grasses and are green for camouflage.",
   "trivia.wildlifeexplorers.inversotyphlus_ammirandus": "Inversotyphlus ammirandus is a species of blind cave millipede that has been found in deep caverns in Albania. It has adaptations for filter-feeding and may be semi-aquatic.",
   "trivia.wildlifeexplorers.eudyptula_minor": "",
+  "trivia.wildlifeexplorers.eudyptes_moseleyi": "",
 
   "debug.wildlifeexplorers.trivia": "If this value displays, there is a bug [trivia]",
   "debug.wildlifeexplorers.family": "if this text appears, there is a bug [family]",

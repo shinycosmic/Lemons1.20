@@ -119,6 +119,8 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     public Component getTrivia() {
         if(this.getType() == ModEntities.EUDYPTULA_MINOR.get()) {
             return Component.translatable("trivia.wildlifeexplorers.eudyptula_minor");
+        } else if(this.getType() == ModEntities.EUDYPTES_MOSELEYI.get()) {
+            return Component.translatable("trivia.wildlifeexplorers.eudyptes_moseleyi");
         }
         return Component.translatable("debug.wildlifeexplorers.trivia");
     }
@@ -140,7 +142,9 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
 
     @Override
     protected SoundEvent getAmbientSound() {
-        if (this.isAsleep()) {return null;}
+        if (this.isAsleep()) {
+            return null;
+        }
         return AnimaliaSound.EUDYPTULA_MINOR_AMBIENT.get();
     }
 
@@ -157,11 +161,16 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
 
     public static void registerHolonet(){
         HolonetEntities.register(ModEntities.EUDYPTULA_MINOR, Scannable.AppName.FIELD, "Sphenisciformes");
+        HolonetEntities.register(ModEntities.EUDYPTES_MOSELEYI, Scannable.AppName.FIELD, "Sphenisciformes");
+
     }
 
     @Override
     public float genVarSizeMultiplier() {
-        return AnimaliaFunctionUtil.getScaleForSize(27, 20);
+        if(this.getType() == ModEntities.EUDYPTULA_MINOR.get()) {
+            return AnimaliaFunctionUtil.getScaleForSize(11, 20);
+        }
+        return AnimaliaFunctionUtil.getScaleForSize(13, 35);
     }
 
     @Override
