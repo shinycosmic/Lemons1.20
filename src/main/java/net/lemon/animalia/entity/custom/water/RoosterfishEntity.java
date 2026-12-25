@@ -86,9 +86,10 @@ public class RoosterfishEntity extends FishBase implements GeoEntity, Scannable 
         return SpawnBand.SHALLOW;
     }
 
-    public float getSwimSpeed() {
-        return this.isStartled() ? 4.5f : 2f;
-    }
+    public float getSwimSpeed() {return this.isSwimFast() ? 4.5f : 2f;}
+
+    @Override
+    public int getRunCooldown() {return 150;}
 
     @Override
     public TagKey<Item> getFoodTag() {
@@ -153,6 +154,6 @@ public class RoosterfishEntity extends FishBase implements GeoEntity, Scannable 
 
     @Override
     protected boolean isSwimFast() {
-        return this.isStartled();
+        return this.isStartled() || this.isRunning();
     }
 }
