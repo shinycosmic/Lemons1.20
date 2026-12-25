@@ -271,6 +271,9 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     protected boolean hasStill() {return true;}
 
     @Override
+    public int getEatLength() {return 6;}
+
+    @Override
     protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {
         AnimationProcessor.QueuedAnimation current = controller.getCurrentAnimation();
         if (current != null && (current.animation().name().equals("toRest") || current.animation().name().equals("toSleep"))) {
