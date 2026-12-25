@@ -1342,7 +1342,7 @@
 				}
 			}
 		},
-		"idle0": {
+		"still": {
 			"animation_length": 40,
 			"bones": {
 				"body": {
