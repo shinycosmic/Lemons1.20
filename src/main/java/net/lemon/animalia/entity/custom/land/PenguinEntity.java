@@ -32,6 +32,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import software.bernie.geckolib.core.animation.*;
+import software.bernie.geckolib.core.object.PlayState;
 
 public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICanSwim, ICanFloat {
     private static final EntityDataAccessor<Boolean> IS_FLOATING = SynchedEntityData.defineId(PenguinEntity.class, EntityDataSerializers.BOOLEAN);
@@ -47,7 +50,13 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     }
 
     @Override
-    public float getWalkSpeed() {return 0.8f;}
+    public float getWalkSpeed() {return this.isRunning() ? 1.6f : 0.8f;}
+
+    @Override
+    public float getSwimSpeed() {return this.isRunning() ? 1.5f : 1.0f;}
+
+    @Override
+    public boolean canRun() {return true;}
 
     public static AttributeSupplier setAttributes() {
         return Mob.createMobAttributes()
@@ -185,5 +194,33 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
             this.dryTicks = this.isInWater() ? 0 : this.dryTicks + 1;
             if (!this.isInWater()) this.setXRot(Mth.approachDegrees(pitch, 0.0F, 5.0F));
         }
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "controller", 5, this::predicate));
+        super.registerControllers(controllers);
+    }
+
+    private <T extends GeoAnimatable> PlayState predicate(AnimationState<T> animationState) {
+        AnimationController<T> controller = animationState.getController();
+        if (this.isFloating()) {
+            controller.setAnimation(RawAnimation.begin().then(this.isActuallyMoving() ? "float" : "floatStill", Animation.LoopType.LOOP));
+            return PlayState.CONTINUE;
+        }
+        if (this.isUnderWater() || (this.isInWater() && !this.onGround())) {
+            controller.setAnimation(RawAnimation.begin().then(this.isRunning() ? "swimFast" : "swim", Animation.LoopType.LOOP));
+            return PlayState.CONTINUE;
+        }
+        if (this.isRunning()) {
+            controller.setAnimation(RawAnimation.begin().then("run", Animation.LoopType.LOOP));
+            return PlayState.CONTINUE;
+        }
+        if (this.isActuallyMoving()) {
+            controller.setAnimation(RawAnimation.begin().then("walk", Animation.LoopType.LOOP));
+            return PlayState.CONTINUE;
+        }
+        controller.setAnimation(RawAnimation.begin().then("idle0", Animation.LoopType.LOOP));
+        return PlayState.CONTINUE;
     }
 }
