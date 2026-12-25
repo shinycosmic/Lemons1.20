@@ -35,19 +35,26 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.core.object.PlayState;
+
+import java.util.Arrays;
+import java.util.List;
 
 public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICanSwim, ICanFloat {
     private static final EntityDataAccessor<Boolean> IS_FLOATING = SynchedEntityData.defineId(PenguinEntity.class, EntityDataSerializers.BOOLEAN);
     private boolean wantsToSurface;
     private int floatTicks;
     private int dryTicks;
+    private final Species species;
 
-    public PenguinEntity(EntityType<? extends Animal> entityType, Level level) {
+    public PenguinEntity(EntityType<? extends Animal> entityType, Level level, Species species) {
         super(entityType, level);
+        this.species = species;
         this.setMaxUpStep(1.0F);
         this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.02F, 0.1F, false);
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
@@ -117,12 +124,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
 
     @Override
     public Component getTrivia() {
-        if(this.getType() == ModEntities.EUDYPTULA_MINOR.get()) {
-            return Component.translatable("trivia.wildlifeexplorers.eudyptula_minor");
-        } else if(this.getType() == ModEntities.EUDYPTES_MOSELEYI.get()) {
-            return Component.translatable("trivia.wildlifeexplorers.eudyptes_moseleyi");
-        }
-        return Component.translatable("debug.wildlifeexplorers.trivia");
+        return Component.translatable("trivia.wildlifeexplorers." + ForgeRegistries.ENTITY_TYPES.getKey(this.getType()).getPath());
     }
 
     @Override
@@ -146,6 +148,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
             return null;
         }
         return AnimaliaSound.EUDYPTULA_MINOR_AMBIENT.get();
+//        return this.species.ambient().get(); //only after we get species specific sounds for others
     }
 
     @Override
@@ -154,7 +157,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
             return false;
         }
         if (displayId >= this.getIdleCount()) {
-            this.playSound(displayId == this.getIdleCount() ? AnimaliaSound.EUDYPTULA_MINOR_LONG.get() : AnimaliaSound.EUDYPTULA_MINOR_SHORT.get(), this.getSoundVolume(), this.getVoicePitch());
+            this.playSound(this.species.callSounds().get(displayId - this.getIdleCount()).get(), this.getSoundVolume(), this.getVoicePitch());
         }
         return true;
     }
@@ -167,10 +170,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
 
     @Override
     public float genVarSizeMultiplier() {
-        if(this.getType() == ModEntities.EUDYPTULA_MINOR.get()) {
-            return AnimaliaFunctionUtil.getScaleForSize(11, 35);
-        }
-        return AnimaliaFunctionUtil.getScaleForSize(13, 45);
+        return AnimaliaFunctionUtil.getScaleForSize(this.species.modelPixels(), this.species.sizeCm());
     }
 
     @Override
@@ -236,35 +236,29 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     public ActivityTime activityTime() {return ActivityTime.DIURNAL;}
 
     @Override
-    public int getIdleCount() {return 7;}
+    public int getIdleCount() {return this.species.idleLengths().length;}
 
     @Override
     public IdleType getIdleType(int displayId) {
-        return switch (displayId) {
-            case 3, 4, 5 -> IdleType.MOVEMENT_NEGATIVE;
-            default -> IdleType.TWITCH;
-        };
+        return Arrays.stream(this.species.bodyIdles()).anyMatch(id -> id == displayId) ? IdleType.MOVEMENT_NEGATIVE : IdleType.TWITCH;
     }
 
     @Override
     public int getIdleLength(int displayId) {
-        return switch (displayId) {
-            case 1 -> 13;
-            case 2 -> 40;
-            case 3 -> 20;
-            case 4 -> 51;
-            case 5 -> 45;
-            case 7 -> 75;
-            case 8 -> 26;
-            default -> 35;
-        };
+        int count = this.getIdleCount();
+        return displayId < count ? this.species.idleLengths()[displayId] : this.species.callLengths()[displayId - count];
     }
 
     @Override
     public int pickIdleOfType(PathfinderMob mob, IdleType type) {
+        int[] twitch = this.species.twitchIdles();
+        int[] body = this.species.bodyIdles();
         return switch (type) {
-            case TWITCH -> new int[]{1, 2, 6, 7, 8}[this.random.nextInt(this.isInWater() ? 3 : 5)];
-            case MOVEMENT_NEGATIVE -> this.isInWater() ? -1 : 3 + this.random.nextInt(3);
+            case TWITCH -> {
+                int pick = this.random.nextInt(twitch.length + (this.isInWater() ? 0 : this.species.callLengths().length));
+                yield pick < twitch.length ? twitch[pick] : this.getIdleCount() + pick - twitch.length;
+            }
+            case MOVEMENT_NEGATIVE -> this.isInWater() ? -1 : body[this.random.nextInt(body.length)];
             default -> -1;
         };
     }
@@ -336,4 +330,17 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
      * call0 - scream
      * call1 - squeak
      */
+
+    public record Species(int[] idleLengths, int[] twitchIdles, int[] bodyIdles, int[] callLengths,
+                          RegistryObject<SoundEvent> ambient, List<RegistryObject<SoundEvent>> callSounds,
+                          float modelPixels, float sizeCm) {
+        public static final Species EUDYPTULA_MINOR = new Species(
+                new int[]{0, 13, 40, 20, 51, 45, 35}, new int[]{1, 2, 6}, new int[]{3, 4, 5}, new int[]{75, 26},
+                AnimaliaSound.EUDYPTULA_MINOR_AMBIENT, List.of(AnimaliaSound.EUDYPTULA_MINOR_LONG, AnimaliaSound.EUDYPTULA_MINOR_SHORT),
+                11, 35);
+        public static final Species EUDYPTES_MOSELEYI = new Species(
+                new int[]{0, 13, 40, 20, 25, 10, 45, 35}, new int[]{1, 2, 4, 5, 7}, new int[]{3, 6}, new int[]{75},
+                AnimaliaSound.EUDYPTULA_MINOR_AMBIENT, List.of(AnimaliaSound.EUDYPTULA_MINOR_LONG),
+                13, 45);
+    }
 }
