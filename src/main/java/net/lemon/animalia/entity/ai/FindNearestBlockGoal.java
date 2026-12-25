@@ -100,8 +100,7 @@ public class FindNearestBlockGoal extends Goal {
         if (this.targetPos == null || this.mob.hurtTime > 0) {
             return false;
         }
-        if (this.mob.blockPosition().equals(this.standPos)
-                || (this.mob.isInWater() && !this.mob.onGround() && this.standPos.distToCenterSqr(this.mob.position()) < 1.0D)) {
+        if (this.hasArrived(this.standPos)) {
             this.onArrival();
             return false;
         }
@@ -208,5 +207,10 @@ public class FindNearestBlockGoal extends Goal {
     }
 
     protected void onArrival() {
+    }
+
+    protected boolean hasArrived(BlockPos standPos) {
+        return this.mob.blockPosition().equals(standPos)
+                || (this.mob.isInWater() && !this.mob.onGround() && standPos.distToCenterSqr(this.mob.position()) < 1.0D);
     }
 }

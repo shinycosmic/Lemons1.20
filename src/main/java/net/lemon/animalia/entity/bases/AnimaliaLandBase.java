@@ -149,7 +149,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new BreedGoal(this, 1.15D));
-        if (this.getBirthLocation() != BirthLocation.ANY) this.goalSelector.addGoal(2, new SpawnChildGoal(this, 1.0D, 12));
+        this.goalSelector.addGoal(2, new SpawnChildGoal(this, 1.0D, 12));
         this.goalSelector.addGoal(2, new SleepGoal(this));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.0D, this.foodIngredients(), false));
         if (this.babyFollowsParent()) this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.25D));
@@ -763,7 +763,12 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
 
     @Override
     public void spawnChildFromBreeding(ServerLevel level, Animal mate) {
-        this.birthSelector(this.getEggType(), level, mate);
+        AnimaliaLandBase mother = (AnimaliaLandBase) this.pickEggGuardian(mate);
+        if (mother.isInWater() == mother.laysInWater()) {
+            mother.birthSelector(mother.getEggType(), level, mother == this ? mate : this);
+        } else {
+            mother.setPregnant(true);
+        }
         this.setAge(6000);
         this.resetLove();
         mate.setAge(6000);
@@ -830,7 +835,9 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
 
         egg.setSpecies(this.getType());
         egg.setHatchTicks(this.hatchTicks());
-        egg.moveTo(this.getX(), this.getY(), this.getZ(), this.random.nextFloat() * 360.0F, 0.0F);
+        Vec3 pos = this.position().add(Vec3.directionFromRotation(0.0F, this.yBodyRot).scale((this.getBbWidth() + egg.getBbWidth()) / 2.0D));
+        if (!this.canLayAt(BlockPos.containing(pos))) pos = this.position();
+        egg.moveTo(pos.x, pos.y, pos.z, this.random.nextFloat() * 360.0F, 0.0F);
         level.addFreshEntity(egg);
         this.giveXp(level);
     }
@@ -933,8 +940,10 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         return super.mobInteract(player, hand);
     }
 
-    public BirthLocation getBirthLocation() {
-        return BirthLocation.ANY;
+    public boolean laysInWater() {return false;}
+
+    public boolean canLayAt(BlockPos pos) {
+        return this.laysInWater() ? this.level().getFluidState(pos).is(FluidTags.WATER) : isLand(this.level(), pos);
     }
 
     @Override
@@ -958,12 +967,6 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         return PlayState.STOP;
     }
 
-    public enum BirthLocation {
-        ANY,
-        LAND,
-        WATER
-    }
-
     public static class SpawnChildGoal extends FindNearestBlockGoal {
         private final AnimaliaLandBase parent;
 
@@ -978,21 +981,18 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         }
 
         @Override
+        protected boolean hasArrived(BlockPos standPos) {
+            return this.parent.laysInWater() ? super.hasArrived(standPos) : this.mob.onGround() && !this.mob.isInWater();
+        }
+
+        @Override
         protected boolean passCheck() {
             return this.parent.isPregnant();
         }
 
         @Override
         protected boolean isTarget(BlockPos pos) {
-            if (!super.isTarget(pos)) {
-                return false;
-            }
-            Level level = this.parent.level();
-            return switch (this.parent.getBirthLocation()) {
-                case WATER -> level.getFluidState(pos).is(FluidTags.WATER);
-                case LAND -> isLand(level, pos);
-                default -> false;
-            };
+            return super.isTarget(pos) && this.parent.canLayAt(pos);
         }
 
         @Override

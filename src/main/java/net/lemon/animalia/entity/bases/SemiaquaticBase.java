@@ -80,19 +80,6 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
     }
 
     @Override
-    public void spawnChildFromBreeding(ServerLevel level, Animal mate) {
-        if (this.getBirthLocation() == BirthLocation.ANY) {
-            super.spawnChildFromBreeding(level, mate);
-            return;
-        }
-        this.setPregnant(true);
-        this.setAge(6000);
-        mate.setAge(6000);
-        this.resetLove();
-        mate.resetLove();
-    }
-
-    @Override
     public boolean isPushedByFluid() {
         return false;
     }
@@ -130,6 +117,16 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         @Override
         public boolean canCutCorner(BlockPathTypes pathType) {
             return pathType != BlockPathTypes.WATER_BORDER && super.canCutCorner(pathType);
+        }
+
+        @Override
+        protected void followThePath() {
+            BlockPos next = this.path.getNextNodePos();
+            if (isLand(this.level, next) && (this.mob.isInWater() || !this.mob.onGround())) {
+                this.doStuckDetection(this.getTempMobPos());
+                return;
+            }
+            super.followThePath();
         }
     }
 
