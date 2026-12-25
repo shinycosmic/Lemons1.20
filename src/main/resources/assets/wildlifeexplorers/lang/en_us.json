@@ -526,5 +526,8 @@
   "entity.wildlifeexplorers.quill": "Quill",
 
 
-  "entity.wildlifeexplorers.muntiacus_muntjak.bark": "Muntjac barks"
+  "entity.wildlifeexplorers.muntiacus_muntjak.bark": "Muntjac barks",
+  "entity.wildlifeexplorers.eudyptula_minor.ambient": "Penguin calls",
+  "entity.wildlifeexplorers.eudyptula_minor.long": "Penguin calls",
+  "entity.wildlifeexplorers.eudyptula_minor.short": "Penguin calls"
 }
