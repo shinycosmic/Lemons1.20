@@ -1929,7 +1929,7 @@
 				}
 			}
 		},
-		"toSit": {
+		"toRest": {
 			"animation_length": 1,
 			"bones": {
 				"neck2": {
@@ -2140,7 +2140,7 @@
 				}
 			}
 		},
-		"sit": {
+		"rest": {
 			"loop": true,
 			"bones": {
 				"neck2": {
