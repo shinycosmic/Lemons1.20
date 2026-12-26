@@ -837,6 +837,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
 
         egg.setSpecies(this.getType());
         egg.setHatchTicks(this.hatchTicks());
+        egg.setSize(this.eggSize());
         Vec3 pos = this.position().add(Vec3.directionFromRotation(0.0F, this.yBodyRot).scale((this.getBbWidth() + egg.getBbWidth()) / 2.0D));
         if (!this.canLayAt(BlockPos.containing(pos))) pos = this.position();
         egg.moveTo(pos.x, pos.y, pos.z, this.random.nextFloat() * 360.0F, 0.0F);
@@ -940,6 +941,10 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
             }
         }
         return super.mobInteract(player, hand);
+    }
+
+    public float eggSize() {
+        return 1.0f;
     }
 
     public boolean laysInWater() {return false;}

@@ -3,14 +3,14 @@ package net.lemon.animalia.entity.bases;
 import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.util.IdRemapper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -30,6 +30,8 @@ public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
     public static final String SPECIES_TAG = "Species";
     public static final String HATCH_TAG = "HatchTicks";
     public static final String GUARDIAN_TAG = "Guardian";
+    public static final String SIZE_TAG = "Size";
+    private static final EntityDataAccessor<Float> SIZE = SynchedEntityData.defineId(AnimaliaGenericEgg.class, EntityDataSerializers.FLOAT);
 
     private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     @Nullable
@@ -38,23 +40,52 @@ public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
     @Nullable
     private UUID guardian;
 
-    public AnimaliaGenericEgg(EntityType<? extends LivingEntity> type, Level level) {super(type, level);}
+    public AnimaliaGenericEgg(EntityType<? extends LivingEntity> type, Level level) { super(type, level); }
 
-    public static AttributeSupplier setAttributes() {return LivingEntity.createLivingAttributes().add(Attributes.MAX_HEALTH, 1.0D).build();}
+    public static AttributeSupplier setAttributes() { return LivingEntity.createLivingAttributes().add(Attributes.MAX_HEALTH, 1.0D).build(); }
 
-    public void setSpecies(@Nullable EntityType<?> species) {this.species = species;}
-
-    @Nullable
-    public EntityType<?> getSpecies() {return this.species;}
-
-    public void setHatchTicks(int ticks) {this.hatchTicks = ticks;}
-
-    public int getHatchTicks() {return this.hatchTicks;}
-
-    public void setGuardian(@Nullable UUID guardian) {this.guardian = guardian;}
+    public void setSpecies(@Nullable EntityType<?> species) { this.species = species; }
 
     @Nullable
-    public UUID getGuardian() {return this.guardian;}
+    public EntityType<?> getSpecies() { return this.species; }
+
+    public void setHatchTicks(int ticks) { this.hatchTicks = ticks; }
+
+    public int getHatchTicks() { return this.hatchTicks; }
+
+    public void setGuardian(@Nullable UUID guardian) { this.guardian = guardian; }
+
+    @Nullable
+    public UUID getGuardian() { return this.guardian; }
+
+    public float getSize() { return this.entityData.get(SIZE); }
+
+    public void setSize(float size) { this.entityData.set(SIZE, size); }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(SIZE, 1.0f);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        if (SIZE.equals(key)) {
+            this.refreshDimensions();
+        }
+        super.onSyncedDataUpdated(key);
+    }
+
+    @Override
+    public EntityDimensions getDimensions(Pose pose) {
+        EntityDimensions scaled = super.getDimensions(pose).scale(this.getSize());
+        float minSize = 0.2f;
+        float smallest = Math.min(scaled.width, scaled.height);
+        if (smallest < minSize) {
+            scaled = scaled.scale(minSize / smallest);
+        }
+        return scaled;
+    }
 
     @Override
     public void tick() {
@@ -90,6 +121,7 @@ public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
         if (this.guardian != null) {
             tag.putUUID(GUARDIAN_TAG, this.guardian);
         }
+        tag.putFloat(SIZE_TAG, this.getSize());
         return stack;
     }
 
@@ -103,6 +135,7 @@ public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
         if (this.guardian != null) {
             tag.putUUID(GUARDIAN_TAG, this.guardian);
         }
+        tag.putFloat(SIZE_TAG, this.getSize());
     }
 
     @Override
@@ -111,6 +144,7 @@ public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
         this.species = readType(tag.getString(SPECIES_TAG));
         this.hatchTicks = tag.getInt(HATCH_TAG);
         this.guardian = tag.hasUUID(GUARDIAN_TAG) ? tag.getUUID(GUARDIAN_TAG) : null;
+        this.setSize(tag.contains(SIZE_TAG) ? tag.getFloat(SIZE_TAG) : 1.0f);
     }
 
     @Nullable
@@ -121,20 +155,20 @@ public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
     }
 
     @Override
-    public Iterable<ItemStack> getArmorSlots() {return Collections.emptyList();}
+    public Iterable<ItemStack> getArmorSlots() { return Collections.emptyList(); }
 
     @Override
-    public ItemStack getItemBySlot(EquipmentSlot slot) {return ItemStack.EMPTY;}
+    public ItemStack getItemBySlot(EquipmentSlot slot) { return ItemStack.EMPTY; }
 
     @Override
     public void setItemSlot(EquipmentSlot slot, ItemStack stack) {}
 
     @Override
-    public HumanoidArm getMainArm() {return HumanoidArm.RIGHT;}
+    public HumanoidArm getMainArm() { return HumanoidArm.RIGHT; }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {}
 
     @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {return this.cache;}
+    public AnimatableInstanceCache getAnimatableInstanceCache() { return this.cache; }
 }

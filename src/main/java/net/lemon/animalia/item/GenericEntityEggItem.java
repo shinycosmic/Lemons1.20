@@ -70,8 +70,9 @@ public class GenericEntityEggItem extends Item {
         CompoundTag tag = stack.getOrCreateTag();
         egg.setHatchTicks(tag.getInt(AnimaliaGenericEgg.HATCH_TAG));
         egg.setGuardian(tag.hasUUID(AnimaliaGenericEgg.GUARDIAN_TAG) ? tag.getUUID(AnimaliaGenericEgg.GUARDIAN_TAG) : null);
+        egg.setSize(tag.contains(AnimaliaGenericEgg.SIZE_TAG) ? tag.getFloat(AnimaliaGenericEgg.SIZE_TAG) : 1.0f);
         egg.moveTo(place.getX() + 0.5D, place.getY(), place.getZ() + 0.5D, level.random.nextFloat() * 360.0F, 0.0F);
-        ((ServerLevel) level).addFreshEntity(egg);
+        level.addFreshEntity(egg);
 
         Player player = context.getPlayer();
         if (player == null || !player.getAbilities().instabuild) {
