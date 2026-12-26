@@ -938,7 +938,7 @@
 				}
 			}
 		},
-		"resting": {
+		"rest": {
 			"loop": true,
 			"bones": {
 				"main": {
@@ -1022,7 +1022,7 @@
 				}
 			}
 		},
-		"restingTosleeping": {
+		"toSleep": {
 			"animation_length": 0.25,
 			"bones": {
 				"main": {
@@ -1136,7 +1136,7 @@
 				}
 			}
 		},
-		"sleeping": {
+		"sleep": {
 			"loop": true,
 			"bones": {
 				"main": {
