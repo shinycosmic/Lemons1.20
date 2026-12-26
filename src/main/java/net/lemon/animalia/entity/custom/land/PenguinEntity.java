@@ -147,8 +147,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
         if (this.isAsleep()) {
             return null;
         }
-        return AnimaliaSound.EUDYPTULA_MINOR_AMBIENT.get();
-//        return this.species.ambient().get(); //only after we get species specific sounds for others
+        return this.species.ambient().get(); //only after we get species specific sounds for others
     }
 
     @Override
@@ -213,15 +212,27 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
         if (!this.level().isClientSide) {
             this.floatTicks = this.isFloating() ? this.floatTicks + 1 : 0;
             this.dryTicks = this.isInWater() ? 0 : this.dryTicks + 1;
-            if (!this.isInWater()) this.setXRot(Mth.approachDegrees(pitch, 0.0F, 5.0F));
+            if (!this.isInWater() || this.isFloating()) this.setXRot(Mth.approachDegrees(pitch, 0.0F, 5.0F));
         }
     }
 
     @Override
-    public float getWalkSpeed() {return this.isRunning() ? 1.6f : 0.8f;}
+    public float getWalkSpeed() {
+        float speed = 0.8f;
+        if (this.getType() == ModEntities.EUDYPTES_MOSELEYI.get()) {
+            speed = 1.0f;
+        }
+        return this.isRunning() ? 1.6f * speed : speed;
+    }
 
     @Override
-    public float getSwimSpeed() {return this.isRunning() ? 1.5f : 1.0f;}
+    public float getSwimSpeed() {
+        float speed = 1.0f;
+        if (this.getType() == ModEntities.EUDYPTES_MOSELEYI.get()) {
+            speed = 1.2f;
+        }
+        return this.isRunning() ? 1.6f * speed : speed;
+    }
 
     @Override
     public boolean canRun() {return true;}

@@ -252,10 +252,18 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
 
     public static class WaterStrollGoal extends RandomStrollGoal {
         private final ICanSwim swimmer;
+        private final int strollInterval;
+        private final int swimInterval;
 
         public WaterStrollGoal(PathfinderMob mob, double speedMult, int interval) {
+            this(mob, speedMult, interval, interval);
+        }
+
+        public WaterStrollGoal(PathfinderMob mob, double speedMult, int interval, int swimInterval) {
             super(mob, speedMult, interval);
             this.swimmer = (ICanSwim) mob;
+            this.strollInterval = interval;
+            this.swimInterval = swimInterval;
         }
 
         @Override
@@ -263,6 +271,7 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
             if (this.mob instanceof ICanFloat floater && floater.isFloating() && floater.getFloatTicks() < floater.minFloatTime()) {
                 return false;
             }
+            this.setInterval(this.mob.isUnderWater() ? this.swimInterval : this.strollInterval);
             return super.canUse();
         }
 

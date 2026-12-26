@@ -18,4 +18,9 @@ public class AnimaliaGenericEggRenderer extends GeoEntityRenderer<AnimaliaGeneri
         if(entity.tickCount <= 1 && !entity.isRemoved()) return;
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
     }
+
+    @Override
+    public boolean shouldShowName(AnimaliaGenericEgg entity) {
+        return entity.hasCustomName() && super.shouldShowName(entity);
+    }
 }
