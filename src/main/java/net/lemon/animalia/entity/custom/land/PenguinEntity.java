@@ -120,9 +120,6 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     public TagKey<Item> getFoodTag() {return ItemTags.FISHES;}
 
     @Override
-    public AppName getApp() {return AppName.FIELD;}
-
-    @Override
     public Component getTrivia() {
         return Component.translatable("trivia.wildlifeexplorers." + ForgeRegistries.ENTITY_TYPES.getKey(this.getType()).getPath());
     }

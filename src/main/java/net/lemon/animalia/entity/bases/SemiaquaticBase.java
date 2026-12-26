@@ -155,7 +155,9 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         }
 
         @Override
-        protected boolean passCheck() {return this.swimmer.getDryTicks() > this.swimmer.dryTolerance();}
+        protected boolean passCheck() {
+            return this.swimmer.getDryTicks() > this.swimmer.dryTolerance() && !(this.mob instanceof AnimaliaLandBase land && land.isGuardingEgg());
+        }
 
         @Override
         public boolean canContinueToUse() {return !this.mob.isInWater() && super.canContinueToUse();}

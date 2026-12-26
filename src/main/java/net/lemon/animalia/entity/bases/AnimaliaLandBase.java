@@ -4,6 +4,7 @@ import net.lemon.animalia.config.Config;
 import net.lemon.animalia.entity.ai.FindNearestBlockGoal;
 import net.lemon.animalia.entity.ai.RandomRunGoal;
 import net.lemon.animalia.entity.ai.SleepGoal;
+import net.lemon.animalia.entity.ai.StayNearEggGoal;
 import net.lemon.animalia.entity.aimove.ClimberMoveControl;
 import net.lemon.animalia.entity.bases.helpers.*;
 import net.lemon.animalia.entity.navigation.ClimberPathNavigation;
@@ -96,6 +97,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     private int twitchIdleTicks;
     private boolean wantsToClimb;
     private boolean bold;
+    private boolean guardingEgg;
 
     protected AnimaliaLandBase(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
@@ -152,6 +154,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         this.goalSelector.addGoal(1, new BreedGoal(this, 1.15D));
         this.goalSelector.addGoal(2, new SpawnChildGoal(this, 1.0D, 12));
         this.goalSelector.addGoal(2, new SleepGoal(this));
+        if (this.guardsEgg()) this.goalSelector.addGoal(3, new StayNearEggGoal(this, 1.0D));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.0D, this.foodIngredients(), false));
         if (this.babyFollowsParent()) this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.25D));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0D));
@@ -828,8 +831,10 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     }
 
     public int hatchTicks() {
-        return 24000;
+        return 12000;
     }
+
+    public boolean guardsEgg() {return false;}
 
     public void layEggEntity(ServerLevel level, @Nullable Animal mate) {
         AnimaliaGenericEgg egg = this.getEggVariant().getType().create(level);
@@ -838,6 +843,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         egg.setSpecies(this.getType());
         egg.setHatchTicks(this.hatchTicks());
         egg.setSize(this.eggSize());
+        egg.setGuardian(this.getUUID());
         Vec3 pos = this.position().add(Vec3.directionFromRotation(0.0F, this.yBodyRot).scale((this.getBbWidth() + egg.getBbWidth()) / 2.0D));
         if (!this.canLayAt(BlockPos.containing(pos))) pos = this.position();
         egg.moveTo(pos.x, pos.y, pos.z, this.random.nextFloat() * 360.0F, 0.0F);
@@ -861,6 +867,10 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     void setPregnant(boolean isPregnant) {
         this.entityData.set(IS_PREGNANT, isPregnant);
     }
+
+    public boolean isGuardingEgg() {return this.guardingEgg;}
+
+    public void setGuardingEgg(boolean guardingEgg) {this.guardingEgg = guardingEgg;}
 
     public boolean isRunning() { return this.entityData.get(IS_RUNNING); }
 
