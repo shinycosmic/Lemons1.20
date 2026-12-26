@@ -30,11 +30,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.*;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.object.PlayState;
 
 public class CrossarchusEntity extends AnimaliaLandBase implements GeoEntity, Scannable, ICanThreat {
     private static final EntityDataAccessor<Integer> THREAT_PHASE = SynchedEntityData.defineId(CrossarchusEntity.class, EntityDataSerializers.INT);
@@ -180,16 +176,16 @@ public class CrossarchusEntity extends AnimaliaLandBase implements GeoEntity, Sc
         switch (this.getSleepPhase()) {
             case SLEEP_PHASE_ENTERING:
                 controller.setAnimation(RawAnimation.begin()
-                        .then("toRest", Animation.LoopType.PLAY_ONCE).thenLoop("resting"));
+                        .then("toRest", Animation.LoopType.PLAY_ONCE).thenLoop("rest"));
                 return true;
             case SLEEP_PHASE_SLEEPING:
                 if (this.isBaby()) {
                     controller.setAnimation(RawAnimation.begin()
-                            .then("restingTosleeping", Animation.LoopType.PLAY_ONCE).thenLoop("sleeping"));
+                            .then("toSleep", Animation.LoopType.PLAY_ONCE).thenLoop("sleep"));
                 } else {
                     controller.setAnimation(RawAnimation.begin()
                             .then("restingYawn", Animation.LoopType.PLAY_ONCE)
-                            .then("restingTosleeping", Animation.LoopType.PLAY_ONCE).thenLoop("sleeping"));
+                            .then("toSleep", Animation.LoopType.PLAY_ONCE).thenLoop("sleep"));
                 }
                 return true;
             case SLEEP_PHASE_EXITING:
@@ -254,7 +250,7 @@ public class CrossarchusEntity extends AnimaliaLandBase implements GeoEntity, Sc
     //all of its idles are movement negative minus idle3, threatBark
     @Override
     public int pickIdleOfType(PathfinderMob mob, IdleType type) {
-        if (type != IdleType.MOVEMENT_NEGATIVE) {
+        if (type != IdleType.MOVEMENT_NEGATIVE || this.isBaby()) {
             return -1;
         }
         if (this.isThreatening()) {

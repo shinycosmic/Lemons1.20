@@ -30,8 +30,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.object.PlayState;
@@ -178,14 +176,10 @@ public class AilurusFulgensEntity extends AnimaliaLandBase implements GeoEntity,
         }
         switch (this.getSleepPhase()) {
             case SLEEP_PHASE_ENTERING:
-                controller.setAnimation(RawAnimation.begin().then("toRest", Animation.LoopType.PLAY_ONCE).thenLoop(this.isBaby() ? "resting" : "rest"));
+                controller.setAnimation(RawAnimation.begin().then("toRest", Animation.LoopType.PLAY_ONCE).thenLoop("rest"));
                 return true;
             case SLEEP_PHASE_SLEEPING:
-                if (this.isBaby()) {
-                    controller.setAnimation(RawAnimation.begin().then("restingTosleeping", Animation.LoopType.PLAY_ONCE).thenLoop("sleeping"));
-                } else {
-                    controller.setAnimation(RawAnimation.begin().then("toSleep", Animation.LoopType.PLAY_ONCE).thenLoop("sleep"));
-                }
+                controller.setAnimation(RawAnimation.begin().then("toSleep", Animation.LoopType.PLAY_ONCE).thenLoop("sleep"));
                 return true;
             case SLEEP_PHASE_EXITING:
                 controller.setAnimation(RawAnimation.begin().then("unSleep", Animation.LoopType.HOLD_ON_LAST_FRAME));

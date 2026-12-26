@@ -9,7 +9,7 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class PenguinRenderer extends GeoEntityRenderer<PenguinEntity> {
-    private float babyMult = 0.52f;
+    private float babyMult = 0.25f;
 
     public PenguinRenderer(EntityRendererProvider.Context context) {
         super(context, new PenguinModel());

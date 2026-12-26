@@ -288,7 +288,7 @@ public class GalictisEntity extends AnimaliaLandBase implements GeoEntity, Scann
     public int getToSleepLength() {return 200 + this.random.nextInt(200);}
 
     @Override
-    public int getSleepIdleCount() {return 2;}
+    public int getSleepIdleCount() {return this.isBaby() ? 0 : 2;}
 
     @Override
     public int getSleepIdleLength(int sleepIdleId) {
