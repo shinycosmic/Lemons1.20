@@ -82,7 +82,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
         this.goalSelector.addGoal(4, new SemiaquaticBase.GoToWaterGoal(this, 1.3D, 12));
         this.goalSelector.addGoal(4, new SemiaquaticBase.GoToLandGoal(this, 1.3D, 16));
         this.goalSelector.addGoal(5, new SemiaquaticBase.LandStrollGoal(this, 1.0D));
-        this.goalSelector.addGoal(5, new SemiaquaticBase.WaterStrollGoal(this, 1.0D, 240));
+        this.goalSelector.addGoal(5, new SemiaquaticBase.WaterStrollGoal(this, 1.0D, 240, 10));
         this.goalSelector.addGoal(5, new SurfaceStrollGoal(this, 1.0D));
     }
 
@@ -147,7 +147,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
         if (this.isAsleep()) {
             return null;
         }
-        return this.species.ambient().get(); //only after we get species specific sounds for others
+        return this.species.ambient().get();
     }
 
     @Override
@@ -236,6 +236,15 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
 
     @Override
     public boolean canRun() {return true;}
+
+    @Override
+    public float eggSize() {
+        float size = 0.3f;
+        if (this.getType() == ModEntities.EUDYPTES_MOSELEYI.get()) {
+            size = 0.4f;
+        }
+        return size;
+    }
 
     @Override
     public int restChance() {return 3000;}
