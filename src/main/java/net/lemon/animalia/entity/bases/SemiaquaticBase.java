@@ -226,7 +226,14 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         protected boolean isTarget(BlockPos pos) {return super.isTarget(pos) && isLand(this.mob.level(), pos);}
 
         @Override
-        public boolean canContinueToUse() {return this.mob.isInWater() && super.canContinueToUse();}
+        protected boolean hasArrived(BlockPos standPos) {
+            return super.hasArrived(standPos) && !(this.swimmer.avoidsWater() && this.mob.isInWater());
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return (this.mob.isInWater() || (this.swimmer.avoidsWater() && !this.mob.onGround())) && super.canContinueToUse();
+        }
 
         @Override
         public boolean isInterruptable() {
