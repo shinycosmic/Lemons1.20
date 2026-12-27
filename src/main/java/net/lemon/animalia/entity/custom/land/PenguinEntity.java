@@ -203,6 +203,9 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     }
 
     @Override
+    public boolean babiesSwim() {return false;}
+
+    @Override
     public void aiStep() {
         float pitch = this.getXRot();
         super.aiStep();

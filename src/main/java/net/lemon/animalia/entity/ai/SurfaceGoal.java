@@ -1,6 +1,7 @@
 package net.lemon.animalia.entity.ai;
 
 import net.lemon.animalia.entity.bases.helpers.ICanFloat;
+import net.lemon.animalia.entity.bases.helpers.ICanSwim;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.PathfinderMob;
@@ -29,7 +30,8 @@ public class SurfaceGoal extends Goal {
         if (!this.mob.isUnderWater() || this.animal.wantsToSurface()) {
             return false;
         }
-        return this.mob.getAirSupply() < this.mob.getMaxAirSupply() / 2
+        return (this.mob instanceof ICanSwim swimmer && swimmer.avoidsWater() && this.mob.getNavigation().isDone())
+                || this.mob.getAirSupply() < this.mob.getMaxAirSupply() / 2
                 || (this.animal.surfaceChance() > 0 && this.mob.getRandom().nextInt(this.animal.surfaceChance()) == 0);
     }
 

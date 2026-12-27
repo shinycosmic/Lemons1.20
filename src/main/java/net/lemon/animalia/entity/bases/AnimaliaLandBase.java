@@ -61,6 +61,7 @@ import software.bernie.geckolib.core.object.PlayState;
 
 import java.util.EnumSet;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.function.Predicate;
 
 import static net.lemon.animalia.entity.bases.AnimaliaBreedableWater.*;
@@ -98,6 +99,8 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     private boolean wantsToClimb;
     private boolean bold;
     private boolean guardingEgg;
+    @Nullable
+    private UUID parent;
 
     protected AnimaliaLandBase(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
@@ -481,6 +484,9 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         pCompound.putBoolean("Bold", this.isBold());
         pCompound.putInt("VarColor", this.getVarColor());
         pCompound.putBoolean("IsPregnant", this.isPregnant());
+        if (this.parent != null) {
+            pCompound.putUUID("Parent", this.parent);
+        }
         pCompound.putBoolean("IsPassive", this.getIsPassive());
         if (this.usesClimbing()) {
             pCompound.putByte("ClimbData", this.getClimbData());
@@ -502,6 +508,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         this.setGender(pCompound.getInt("Gender"));
         this.setVarColor(pCompound.getInt("VarColor"));
         this.setPregnant(pCompound.getBoolean("IsPregnant"));
+        this.parent = pCompound.hasUUID("Parent") ? pCompound.getUUID("Parent") : null;
         this.setIsPassive(pCompound.getBoolean("IsPassive"));
         if (this.usesClimbing()) {
             this.setClimbData(pCompound.getByte("ClimbData"));
@@ -803,15 +810,16 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     }
 
     public void giveBirth(ServerLevel level) {
-        if (spawnBaby(level, this.getType(), this.getX(), this.getY(), this.getZ())) {
+        if (spawnBaby(level, this.getType(), this.getX(), this.getY(), this.getZ(), this.getUUID())) {
             this.giveXp(level);
         }
     }
 
-    public static boolean spawnBaby(ServerLevel level, EntityType<?> type, double x, double y, double z) {
+    public static boolean spawnBaby(ServerLevel level, EntityType<?> type, double x, double y, double z, @Nullable UUID parent) {
         if (!(type.create(level) instanceof AnimaliaLandBase baby)) return false;
 
         baby.setBaby(true);
+        baby.setParent(parent);
         baby.moveTo(x, y, z, level.random.nextFloat() * 360.0F, 0.0F);
         baby.setVarSizeMultiplier(baby.genVarSizeMultiplier());
         baby.setGender(baby.getRandom().nextInt(2));
@@ -871,6 +879,11 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     public boolean isGuardingEgg() {return this.guardingEgg;}
 
     public void setGuardingEgg(boolean guardingEgg) {this.guardingEgg = guardingEgg;}
+
+    @Nullable
+    public UUID getParent() {return this.parent;}
+
+    public void setParent(@Nullable UUID parent) {this.parent = parent;}
 
     public boolean isRunning() { return this.entityData.get(IS_RUNNING); }
 
@@ -1050,6 +1063,37 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
             }
         }
 
+    }
+
+    public static class LandFollowParentGoal extends FollowParentGoal {
+        private final AnimaliaLandBase baby;
+
+        public LandFollowParentGoal(AnimaliaLandBase baby, double speedMult) {
+            super(baby, speedMult);
+            this.baby = baby;
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.canFollow() && super.canUse();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.canFollow() && super.canContinueToUse();
+        }
+
+        @Override
+        public void stop() {
+            super.stop();
+            if (!this.canFollow()) {
+                this.baby.getNavigation().stop();
+            }
+        }
+
+        private boolean canFollow() {
+            return !(this.baby instanceof ICanSwim swimmer && swimmer.avoidsWater() && (this.baby.isInWater() || !this.baby.onGround()));
+        }
     }
 
     public static class LandPanicGoal extends Goal {

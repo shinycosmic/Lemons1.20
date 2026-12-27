@@ -139,9 +139,12 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
         public void prepare(PathNavigationRegion region, Mob mob) {
             super.prepare(region, mob);
             if(mob instanceof ICanSwim semiaquatic) {
-                float pref = semiaquatic.waterPreference();
+                float pref = semiaquatic.avoidsWater() ? 0.0F : semiaquatic.waterPreference();
                 mob.setPathfindingMalus(BlockPathTypes.WATER, pref <= 0.0F ? (mob.isInWater() ? 8.0F : -1.0F) : Math.max(0.0F, (0.5F - pref) * 12.0F));
                 mob.setPathfindingMalus(BlockPathTypes.WALKABLE, Math.max(0.0F, (pref - 0.5F) * 12.0F));
+                if (pref <= 0.0F && !mob.isInWater()) {
+                    mob.setPathfindingMalus(BlockPathTypes.WATER_BORDER, -1.0F);
+                }
             }
         }
     }
@@ -156,7 +159,8 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
 
         @Override
         protected boolean passCheck() {
-            return this.swimmer.getDryTicks() > this.swimmer.dryTolerance() && !(this.mob instanceof AnimaliaLandBase land && land.isGuardingEgg());
+            return this.swimmer.getDryTicks() > this.swimmer.dryTolerance() && !this.swimmer.avoidsWater()
+                    && !(this.mob instanceof AnimaliaLandBase land && land.isGuardingEgg());
         }
 
         @Override
@@ -179,7 +183,7 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
 
         @Override
         protected boolean passCheck() {
-            if (!this.mob.isInWater() || this.swimmer.depthTolerance() <= 0 || !this.mob.getNavigation().isDone()) {
+            if (!this.mob.isInWater() || this.swimmer.avoidsWater() || this.swimmer.depthTolerance() <= 0 || !this.mob.getNavigation().isDone()) {
                 return false;
             }
             this.shallowY = this.swimmer.shallowY(this.mob.blockPosition());
@@ -214,8 +218,8 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
 
         @Override
         protected boolean passCheck() {
-            return this.mob.isInWater() && this.mob.getNavigation().isDone()
-                    && (this.swimmer.depthTolerance() <= 0 || !this.activityTime.isActiveWindow(this.mob));
+            return this.mob.isInWater() && (this.swimmer.avoidsWater() || (this.mob.getNavigation().isDone()
+                    && (this.swimmer.depthTolerance() <= 0 || !this.activityTime.isActiveWindow(this.mob))));
         }
 
         @Override
@@ -270,7 +274,8 @@ public abstract class SemiaquaticBase extends AnimaliaLandBase implements ICanSw
 
         @Override
         public boolean canUse() {
-            if (this.mob instanceof ICanFloat floater && floater.isFloating() && floater.getFloatTicks() < floater.minFloatTime()) {
+            if (this.swimmer.avoidsWater() || (this.mob instanceof AnimaliaLandBase land && land.isGuardingEgg())
+                    || (this.mob instanceof ICanFloat floater && floater.isFloating() && floater.getFloatTicks() < floater.minFloatTime())) {
                 return false;
             }
             this.setInterval(this.mob.isUnderWater() ? this.swimInterval : this.strollInterval);

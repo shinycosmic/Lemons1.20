@@ -1,6 +1,7 @@
 package net.lemon.animalia.entity.ai;
 
 import net.lemon.animalia.entity.bases.helpers.ICanFloat;
+import net.lemon.animalia.entity.bases.helpers.ICanSwim;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -25,7 +26,7 @@ public class SurfaceStrollGoal extends RandomStrollGoal {
 
     @Override
     public boolean canUse() {
-        return this.animal.isFloating() && super.canUse();
+        return this.animal.isFloating() && !(this.mob instanceof ICanSwim swimmer && swimmer.avoidsWater()) && super.canUse();
     }
 
     @Nullable
