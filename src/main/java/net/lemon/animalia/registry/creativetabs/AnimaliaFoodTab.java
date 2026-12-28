@@ -4,11 +4,12 @@ import net.lemon.animalia.registry.ModItems;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.List;
 
 public class AnimaliaFoodTab {
-    public static final List<DeferredHolder<Item, ? extends Item>> FOOD_ITEMS = List.of(
+    public static final List<DeferredItem<? extends Item>> FOOD_ITEMS = List.of(
             //Raws
             ModItems.RAW_ICEFISH,
             ModItems.RAW_FISH,
