@@ -1,4 +1,4 @@
-﻿//package net.lemon.animalia.client.block;
+//package net.lemon.animalia.client.block;
 //
 //import net.lemon.animalia.block.MoundNestBlock;
 //import net.minecraft.client.Minecraft;

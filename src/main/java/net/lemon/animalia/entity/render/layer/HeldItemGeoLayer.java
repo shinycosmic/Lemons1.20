@@ -1,4 +1,4 @@
-﻿//package net.lemon.animalia.entity.render.layer;
+//package net.lemon.animalia.entity.render.layer;
 //
 //import com.mojang.blaze3d.vertex.PoseStack;
 //import com.mojang.math.Axis;

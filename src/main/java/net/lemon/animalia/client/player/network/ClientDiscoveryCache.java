@@ -1,4 +1,4 @@
-﻿//package net.lemon.animalia.client.player.network;
+//package net.lemon.animalia.client.player.network;
 //
 //import net.lemon.animalia.util.HolonetPages;
 //import net.minecraft.resources.ResourceLocation;
