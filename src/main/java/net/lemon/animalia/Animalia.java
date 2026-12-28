@@ -31,7 +31,7 @@ public class Animalia {
         ModMobCategories.bootstrap();
         //register classes
 //        ModCreativeModeTabs.register(modEventBus);
-//        ModItems.register(modEventBus);
+        ModItems.register(modEventBus);
 //        ModBlocks.register(modEventBus);
 //        ModBlockEntities.register(modEventBus);
 //        ModMenuTypes.register(modEventBus);
