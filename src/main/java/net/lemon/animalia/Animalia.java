@@ -1,7 +1,6 @@
 package net.lemon.animalia;
 
 import com.mojang.logging.LogUtils;
-import net.lemon.animalia.client.player.network.ModNetwork;
 import net.lemon.animalia.registry.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
@@ -51,7 +50,7 @@ public class Animalia {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        ModNetwork.register();
+//        ModNetwork.register();
 //        HolonetSetup.init();
     }
 
