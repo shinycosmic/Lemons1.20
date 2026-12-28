@@ -1,0 +1,19 @@
+{
+  "entries": [
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_FISH", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:fish", 10, true, false, 84] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_SCHOOL_FISH", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:school_fish", 20, true, false, 84] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_FRESHWATER_FISH", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:freshwater_fish", 8, true, false, 84] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_JELLY", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:jelly", 4, true, false, 84] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_SHARK", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:shark", 2, true, false, 84] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_BOTTOM_DWELLER_FISH", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:bottom_dweller", 8, true, false, 84] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_AQUATIC_CRITTER", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:aquatic_critter", 8, true, false, 84] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_INVERTEBRATE", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:invertebrate", 8, true, false, 64] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_CEPHALOPOD", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:cephalopod", 4, true, false, 64] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_WATER_INVERTEBRATE", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:water_invertebrate", 6, true, false, 64] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_LAND", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:land", 20, true, true, 128] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_SEMIAQUATIC", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:semiaquatic", 8, true, true, 128] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_FLIER", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:flier", 8, true, true, 128] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_WATER_STRUCTURE", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:water_struct", 6, true, false, 84] },
+    { "enum": "net/minecraft/world/entity/MobCategory", "name": "WILDLIFEEXPLORERS_LAND_STRUCTURE", "constructor": "(Ljava/lang/String;IZZI)V", "parameters": ["wildlifeexplorers:land_struct", 6, true, true, 128] }
+  ]
+}

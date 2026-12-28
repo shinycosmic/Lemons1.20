@@ -1,6 +1,5 @@
 package net.lemon.animalia.registry;
 
-import net.lemon.animalia.Animalia;
 import net.minecraft.world.entity.MobCategory;
 
 public class ModMobCategories {
@@ -21,36 +20,21 @@ public class ModMobCategories {
     public static final int WATER_STRUCTURE_CAP = 6;
     public static final int LAND_STRUCTURE_CAP = 6;
 
-    public static final MobCategory ANIMALIA_FISH = MobCategory.create(
-            "ANIMALIA_FISH", Animalia.MODID + ":fish", FISH_CAP, true, false, 84);
-    public static final MobCategory ANIMALIA_SCHOOL_FISH = MobCategory.create(
-            "ANIMALIA_SCHOOL_FISH", Animalia.MODID + ":school_fish", SCHOOL_FISH_CAP, true, false, 84);
-    public static final MobCategory ANIMALIA_FRESHWATER_FISH = MobCategory.create(
-            "ANIMALIA_FRESHWATER_FISH", Animalia.MODID + ":freshwater_fish", FRESHWATER_FISH_CAP, true, false, 84);
-    public static final MobCategory ANIMALIA_JELLY = MobCategory.create(
-            "ANIMALIA_JELLY", Animalia.MODID + ":jelly", JELLY_CAP, true, false, 84);
-    public static final MobCategory ANIMALIA_SHARK = MobCategory.create(
-            "ANIMALIA_SHARK", Animalia.MODID + ":shark", SHARK_CAP, true, false, 84);
-    public static final MobCategory ANIMALIA_BOTTOM_DWELLER_FISH = MobCategory.create(
-            "ANIMALIA_BOTTOM_DWELLER_FISH", Animalia.MODID + ":bottom_dweller", BOTTOM_DWELLER_FISH_CAP, true, false, 84);
-    public static final MobCategory ANIMALIA_AQUATIC_CRITTER = MobCategory.create(
-            "ANIMALIA_AQUATIC_CRITTER", Animalia.MODID + ":aquatic_critter", AQUATIC_CRITTER, true, false, 84);
-    public static final MobCategory ANIMALIA_INVERTEBRATE = MobCategory.create(
-            "ANIMALIA_INVERTEBRATE", Animalia.MODID + ":invertebrate", INVERTEBRATE_CAP, true, false, 64);
-    public static final MobCategory ANIMALIA_CEPHALOPOD = MobCategory.create(
-            "ANIMALIA_CEPHALOPOD", Animalia.MODID + ":cephalopod", CEPHALOPOD_CAP, true, false, 64);
-    public static final MobCategory ANIMALIA_WATER_INVERTEBRATE = MobCategory.create(
-            "ANIMALIA_WATER_INVERTEBRATE", Animalia.MODID + ":water_invertebrate", WATER_INVERTEBRATE_CAP, true, false, 64);
-    public static final MobCategory ANIMALIA_LAND = MobCategory.create(
-            "ANIMALIA_LAND", Animalia.MODID + ":land", LAND_CAP, true, true, 128);
-    public static final MobCategory ANIMALIA_SEMIAQUATIC = MobCategory.create(
-            "ANIMALIA_SEMIAQUATIC", Animalia.MODID + ":semiaquatic", SEMIAQUATIC_CAP, true, true, 128);
-    public static final MobCategory ANIMALIA_FLIER = MobCategory.create(
-            "ANIMALIA_FLIER", Animalia.MODID + ":flier", FLIER_CAP, true, true, 128);
-    public static final MobCategory ANIMALIA_WATER_STRUCTURE = MobCategory.create(
-            "ANIMALIA_WATER_STRUCTURE", Animalia.MODID + ":water_struct", WATER_STRUCTURE_CAP, true, false, 84);
-    public static final MobCategory ANIMALIA_LAND_STRUCTURE = MobCategory.create(
-            "ANIMALIA_LAND_STRUCTURE", Animalia.MODID + ":land_struct", LAND_STRUCTURE_CAP, true, true, 128);
+    public static final MobCategory ANIMALIA_FISH = MobCategory.valueOf("WILDLIFEEXPLORERS_FISH");
+    public static final MobCategory ANIMALIA_SCHOOL_FISH = MobCategory.valueOf("WILDLIFEEXPLORERS_SCHOOL_FISH");
+    public static final MobCategory ANIMALIA_FRESHWATER_FISH = MobCategory.valueOf("WILDLIFEEXPLORERS_FRESHWATER_FISH");
+    public static final MobCategory ANIMALIA_JELLY = MobCategory.valueOf("WILDLIFEEXPLORERS_JELLY");
+    public static final MobCategory ANIMALIA_SHARK = MobCategory.valueOf("WILDLIFEEXPLORERS_SHARK");
+    public static final MobCategory ANIMALIA_BOTTOM_DWELLER_FISH = MobCategory.valueOf("WILDLIFEEXPLORERS_BOTTOM_DWELLER_FISH");
+    public static final MobCategory ANIMALIA_AQUATIC_CRITTER = MobCategory.valueOf("WILDLIFEEXPLORERS_AQUATIC_CRITTER");
+    public static final MobCategory ANIMALIA_INVERTEBRATE = MobCategory.valueOf("WILDLIFEEXPLORERS_INVERTEBRATE");
+    public static final MobCategory ANIMALIA_CEPHALOPOD = MobCategory.valueOf("WILDLIFEEXPLORERS_CEPHALOPOD");
+    public static final MobCategory ANIMALIA_WATER_INVERTEBRATE = MobCategory.valueOf("WILDLIFEEXPLORERS_WATER_INVERTEBRATE");
+    public static final MobCategory ANIMALIA_LAND = MobCategory.valueOf("WILDLIFEEXPLORERS_LAND");
+    public static final MobCategory ANIMALIA_SEMIAQUATIC = MobCategory.valueOf("WILDLIFEEXPLORERS_SEMIAQUATIC");
+    public static final MobCategory ANIMALIA_FLIER = MobCategory.valueOf("WILDLIFEEXPLORERS_FLIER");
+    public static final MobCategory ANIMALIA_WATER_STRUCTURE = MobCategory.valueOf("WILDLIFEEXPLORERS_WATER_STRUCTURE");
+    public static final MobCategory ANIMALIA_LAND_STRUCTURE = MobCategory.valueOf("WILDLIFEEXPLORERS_LAND_STRUCTURE");
 
     public static void bootstrap() {
     }
