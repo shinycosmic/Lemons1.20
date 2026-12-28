@@ -820,6 +820,7 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
             this.usePlayerItem(player, hand, itemstack);
             this.heal(healAmount);
             this.startEating();
+            this.ageUpFromFood();
             if (this.level().isClientSide) {
                 return InteractionResult.CONSUME;
             }

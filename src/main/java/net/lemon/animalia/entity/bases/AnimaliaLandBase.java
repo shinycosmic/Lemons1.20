@@ -4,6 +4,7 @@ import net.lemon.animalia.config.Config;
 import net.lemon.animalia.entity.ai.FindNearestBlockGoal;
 import net.lemon.animalia.entity.ai.RandomRunGoal;
 import net.lemon.animalia.entity.ai.SleepGoal;
+import net.lemon.animalia.entity.ai.StayNearEggGoal;
 import net.lemon.animalia.entity.aimove.ClimberMoveControl;
 import net.lemon.animalia.entity.bases.helpers.*;
 import net.lemon.animalia.entity.navigation.ClimberPathNavigation;
@@ -60,6 +61,7 @@ import software.bernie.geckolib.core.object.PlayState;
 
 import java.util.EnumSet;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.function.Predicate;
 
 import static net.lemon.animalia.entity.bases.AnimaliaBreedableWater.*;
@@ -96,6 +98,9 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     private int twitchIdleTicks;
     private boolean wantsToClimb;
     private boolean bold;
+    private boolean guardingEgg;
+    @Nullable
+    private UUID parent;
 
     protected AnimaliaLandBase(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
@@ -152,6 +157,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         this.goalSelector.addGoal(1, new BreedGoal(this, 1.15D));
         this.goalSelector.addGoal(2, new SpawnChildGoal(this, 1.0D, 12));
         this.goalSelector.addGoal(2, new SleepGoal(this));
+        if (this.guardsEgg()) this.goalSelector.addGoal(3, new StayNearEggGoal(this, 1.0D));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.0D, this.foodIngredients(), false));
         if (this.babyFollowsParent()) this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.25D));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0D));
@@ -216,6 +222,11 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
 
     public boolean isBreedingItem(ItemStack stack) {
         return stack.is(getBreedingItem());
+    }
+
+    @Override
+    public boolean isFood(ItemStack stack) {
+        return this.isBreedingItem(stack);
     }
 
     public abstract Item getBreedingItem();
@@ -478,6 +489,9 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         pCompound.putBoolean("Bold", this.isBold());
         pCompound.putInt("VarColor", this.getVarColor());
         pCompound.putBoolean("IsPregnant", this.isPregnant());
+        if (this.parent != null) {
+            pCompound.putUUID("Parent", this.parent);
+        }
         pCompound.putBoolean("IsPassive", this.getIsPassive());
         if (this.usesClimbing()) {
             pCompound.putByte("ClimbData", this.getClimbData());
@@ -499,6 +513,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         this.setGender(pCompound.getInt("Gender"));
         this.setVarColor(pCompound.getInt("VarColor"));
         this.setPregnant(pCompound.getBoolean("IsPregnant"));
+        this.parent = pCompound.hasUUID("Parent") ? pCompound.getUUID("Parent") : null;
         this.setIsPassive(pCompound.getBoolean("IsPassive"));
         if (this.usesClimbing()) {
             this.setClimbData(pCompound.getByte("ClimbData"));
@@ -800,15 +815,16 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     }
 
     public void giveBirth(ServerLevel level) {
-        if (spawnBaby(level, this.getType(), this.getX(), this.getY(), this.getZ())) {
+        if (spawnBaby(level, this.getType(), this.getX(), this.getY(), this.getZ(), this.getUUID())) {
             this.giveXp(level);
         }
     }
 
-    public static boolean spawnBaby(ServerLevel level, EntityType<?> type, double x, double y, double z) {
+    public static boolean spawnBaby(ServerLevel level, EntityType<?> type, double x, double y, double z, @Nullable UUID parent) {
         if (!(type.create(level) instanceof AnimaliaLandBase baby)) return false;
 
         baby.setBaby(true);
+        baby.setParent(parent);
         baby.moveTo(x, y, z, level.random.nextFloat() * 360.0F, 0.0F);
         baby.setVarSizeMultiplier(baby.genVarSizeMultiplier());
         baby.setGender(baby.getRandom().nextInt(2));
@@ -828,8 +844,10 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     }
 
     public int hatchTicks() {
-        return 24000;
+        return 12000;
     }
+
+    public boolean guardsEgg() {return false;}
 
     public void layEggEntity(ServerLevel level, @Nullable Animal mate) {
         AnimaliaGenericEgg egg = this.getEggVariant().getType().create(level);
@@ -838,6 +856,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         egg.setSpecies(this.getType());
         egg.setHatchTicks(this.hatchTicks());
         egg.setSize(this.eggSize());
+        egg.setGuardian(this.getUUID());
         Vec3 pos = this.position().add(Vec3.directionFromRotation(0.0F, this.yBodyRot).scale((this.getBbWidth() + egg.getBbWidth()) / 2.0D));
         if (!this.canLayAt(BlockPos.containing(pos))) pos = this.position();
         egg.moveTo(pos.x, pos.y, pos.z, this.random.nextFloat() * 360.0F, 0.0F);
@@ -861,6 +880,15 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     void setPregnant(boolean isPregnant) {
         this.entityData.set(IS_PREGNANT, isPregnant);
     }
+
+    public boolean isGuardingEgg() {return this.guardingEgg;}
+
+    public void setGuardingEgg(boolean guardingEgg) {this.guardingEgg = guardingEgg;}
+
+    @Nullable
+    public UUID getParent() {return this.parent;}
+
+    public void setParent(@Nullable UUID parent) {this.parent = parent;}
 
     public boolean isRunning() { return this.entityData.get(IS_RUNNING); }
 
@@ -936,9 +964,8 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
             this.heal(healAmount);
             this.startEating();
             this.tryTrust();
-            if (this.level().isClientSide) {
-                return InteractionResult.CONSUME;
-            }
+            this.ageUpFromFood();
+            return InteractionResult.CONSUME;
         }
         return super.mobInteract(player, hand);
     }

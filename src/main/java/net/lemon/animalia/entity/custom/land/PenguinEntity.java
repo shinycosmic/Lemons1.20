@@ -120,9 +120,6 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     public TagKey<Item> getFoodTag() {return ItemTags.FISHES;}
 
     @Override
-    public AppName getApp() {return AppName.FIELD;}
-
-    @Override
     public Component getTrivia() {
         return Component.translatable("trivia.wildlifeexplorers." + ForgeRegistries.ENTITY_TYPES.getKey(this.getType()).getPath());
     }
@@ -204,6 +201,9 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     public int dryTolerance() {
         return 2400;
     }
+
+    @Override
+    public boolean babiesSwim() {return false;}
 
     @Override
     public void aiStep() {
@@ -310,11 +310,11 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
             controller.setAnimation(RawAnimation.begin().then("toSleep", Animation.LoopType.PLAY_ONCE).thenLoop("sleep"));
             return true;
         }
-        if (this.isFloating()) {
+        if (!this.isBaby() && this.isFloating()) {
             controller.setAnimation(RawAnimation.begin().then(this.isActuallyMoving() ? "float" : "floatStill", Animation.LoopType.LOOP));
             return true;
         }
-        if (this.isUnderWater() || (this.isInWater() && !this.onGround())) {
+        if (!this.isBaby() && (this.isUnderWater() || (this.isInWater() && !this.onGround()))) {
             controller.setAnimation(RawAnimation.begin().then(this.isRunning() ? "swimFast" : "swim", Animation.LoopType.LOOP));
             return true;
         }

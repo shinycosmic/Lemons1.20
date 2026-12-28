@@ -189,9 +189,10 @@ public class SpinnerSharkEntity extends FishBase implements Scannable, GeoEntity
     }
 
     @Override
-    protected boolean hasSwimFast() {
-        return true;
-    }
+    public float getSwimSpeed() {return this.isRunning() ? 2.0f : 1.0f;}
+
+    @Override
+    protected boolean isSwimFast() {return this.isRunning();}
 
     @Override
     protected boolean hasBeached() {
@@ -255,6 +256,7 @@ public class SpinnerSharkEntity extends FishBase implements Scannable, GeoEntity
             } else {
                 this.side = toShark.normalize();
             }
+            this.shark.setRunning(true);
             this.moveToUnder();
         }
 
@@ -270,6 +272,7 @@ public class SpinnerSharkEntity extends FishBase implements Scannable, GeoEntity
         @Override
         public void stop() {
             this.leader = null;
+            this.shark.setRunning(false);
             this.shark.getNavigation().stop();
             if (this.shark.isSpinning()) {
                 this.shark.setSpinPhase(SPIN_PHASE_NONE);
@@ -349,6 +352,7 @@ public class SpinnerSharkEntity extends FishBase implements Scannable, GeoEntity
         }
 
         private void startSpin() {
+            this.shark.setRunning(false);
             this.shark.getNavigation().stop();
             this.spinDir = this.center.subtract(this.shark.position()).normalize();
             float yaw = (float) (Mth.atan2(this.spinDir.z, this.spinDir.x) * Mth.RAD_TO_DEG) - 90.0F;

@@ -92,7 +92,7 @@ public class AnimaliaGenericEgg extends LivingEntity implements GeoEntity {
         super.tick();
         if (!(this.level() instanceof ServerLevel server) || !this.isAlive() || this.species == null) return;
         if (--this.hatchTicks <= 0) {
-            AnimaliaLandBase.spawnBaby(server, this.species, this.getX(), this.getY(), this.getZ());
+            AnimaliaLandBase.spawnBaby(server, this.species, this.getX(), this.getY(), this.getZ(), this.guardian);
             this.discard();
         }
     }

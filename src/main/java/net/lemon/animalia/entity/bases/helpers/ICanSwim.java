@@ -27,6 +27,14 @@ public interface ICanSwim {
         return 0.5f;
     }
 
+    default boolean babiesSwim() {
+        return true;
+    }
+
+    default boolean avoidsWater() {
+        return ((Mob) this).isBaby() && !this.babiesSwim();
+    }
+
     default int dryTolerance() {
         return 0;
     }
