@@ -224,6 +224,11 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         return stack.is(getBreedingItem());
     }
 
+    @Override
+    public boolean isFood(ItemStack stack) {
+        return this.isBreedingItem(stack);
+    }
+
     public abstract Item getBreedingItem();
 
     @Override
@@ -959,9 +964,8 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
             this.heal(healAmount);
             this.startEating();
             this.tryTrust();
-            if (this.level().isClientSide) {
-                return InteractionResult.CONSUME;
-            }
+            this.ageUpFromFood();
+            return InteractionResult.CONSUME;
         }
         return super.mobInteract(player, hand);
     }
