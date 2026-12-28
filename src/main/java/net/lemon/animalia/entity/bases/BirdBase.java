@@ -24,15 +24,13 @@ public abstract class BirdBase extends AnimaliaLandBase implements Scannable{
     }
 
     @Override
-    protected void registerGoals() {
-        super.registerGoals();
-        this.goalSelector.getAvailableGoals().removeIf(g -> g.getGoal() instanceof FollowParentGoal);
-        this.goalSelector.addGoal(5, new LandFollowParentGoal(this, 1.25D));
+    public boolean guardsEgg() {
+        return true;
     }
 
     @Override
-    public boolean guardsEgg() {
-        return true;
+    public boolean babyFollowsParent() {
+        return false;
     }
 
     @Override

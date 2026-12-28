@@ -36,9 +36,11 @@ public class PenguinModel extends AnimaliaCustomModel<PenguinEntity> {
     @Override
     public void setCustomAnimations(PenguinEntity animatable, long instanceId, AnimationState<PenguinEntity> animationState) {
         super.setCustomAnimations(animatable, instanceId, animationState);
+        if (animatable.isBaby()) {
+            return;
+        }
 
         CoreGeoBone swim = this.getAnimationProcessor().getBone("swim");
-
         EntityModelData data = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
         swim.setRotX(data.headPitch() * Mth.DEG_TO_RAD);
     }

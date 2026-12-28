@@ -1069,37 +1069,6 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
 
     }
 
-    public static class LandFollowParentGoal extends FollowParentGoal {
-        private final AnimaliaLandBase baby;
-
-        public LandFollowParentGoal(AnimaliaLandBase baby, double speedMult) {
-            super(baby, speedMult);
-            this.baby = baby;
-        }
-
-        @Override
-        public boolean canUse() {
-            return this.canFollow() && super.canUse();
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return this.canFollow() && super.canContinueToUse();
-        }
-
-        @Override
-        public void stop() {
-            super.stop();
-            if (!this.canFollow()) {
-                this.baby.getNavigation().stop();
-            }
-        }
-
-        private boolean canFollow() {
-            return !(this.baby instanceof ICanSwim swimmer && swimmer.avoidsWater() && (this.baby.isInWater() || !this.baby.onGround()));
-        }
-    }
-
     public static class LandPanicGoal extends Goal {
         protected final AnimaliaLandBase mob;
         protected final double speedMult;
