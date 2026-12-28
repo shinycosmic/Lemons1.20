@@ -1,7 +1,7 @@
 package net.lemon.animalia.util;
 
 import net.minecraft.world.entity.EntityType;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.*;
 
@@ -9,7 +9,7 @@ public class HolonetEntities {
 
     private static final Map<Scannable.AppName, LinkedHashMap<String, List<EntityType<?>>>> registry = new HashMap<>();
 
-    public static void register(RegistryObject<? extends EntityType<?>> type, Scannable.AppName app, String order) {
+    public static void register(DeferredHolder<EntityType<?>, ? extends EntityType<?>> type, Scannable.AppName app, String order) {
         register(type.get(), app, order);
     }
 

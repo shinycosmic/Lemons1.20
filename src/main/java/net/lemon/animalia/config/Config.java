@@ -1,34 +1,34 @@
 package net.lemon.animalia.config;
 
 import net.lemon.animalia.Animalia;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.config.ModConfigEvent;
 
 // An example config class. This is not required, but it's a good idea to have one to keep your config organized.
 // Demonstrates how to use Forge's config APIs
-@Mod.EventBusSubscriber(modid = Animalia.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = Animalia.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class Config
 {
-    private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
-    public static final ForgeConfigSpec.BooleanValue TRUST_PLAYER = BUILDER
+    public static final ModConfigSpec.BooleanValue TRUST_PLAYER = BUILDER
             .comment("If true, feeding land animals causes it to trust players, thus not panicking on sight.")
             .define("trustPlayer", true);
 
 //    // a list of strings that are treated as resource locations for items
-//    private static final ForgeConfigSpec.ConfigValue<List<? extends String>> ITEM_STRINGS = BUILDER
+//    private static final ModConfigSpec.ConfigValue<List<? extends String>> ITEM_STRINGS = BUILDER
 //            .comment("A list of items to log on common setup.")
 //            .defineListAllowEmpty("items", List.of("minecraft:iron_ingot"), Config::validateItemName);
 
-    public static final ForgeConfigSpec SPEC = BUILDER.build();
+    public static final ModConfigSpec SPEC = BUILDER.build();
 
 //    public static Set<Item> items;
 
 //    private static boolean validateItemName(final Object obj)
 //    {
-//        return obj instanceof final String itemName && ForgeRegistries.ITEMS.containsKey(new ResourceLocation(itemName));
+//        return obj instanceof final String itemName && BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath(itemName));
 //    }
 
     @SubscribeEvent
@@ -37,7 +37,7 @@ public class Config
 
 //        // convert the list of strings into a set of items
 //        items = ITEM_STRINGS.get().stream()
-//                .map(itemName -> ForgeRegistries.ITEMS.getValue(new ResourceLocation(itemName)))
+//                .map(itemName -> BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath(itemName)))
 //                .collect(Collectors.toSet());
     }
 }

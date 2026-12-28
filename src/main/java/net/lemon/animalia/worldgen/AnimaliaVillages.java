@@ -11,26 +11,26 @@ import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
-import net.minecraftforge.event.server.ServerAboutToStartEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Mod.EventBusSubscriber(modid = Animalia.MODID)
+@EventBusSubscriber(modid = Animalia.MODID)
 public class AnimaliaVillages {
     @SubscribeEvent
     public static void onServerAboutToStart(ServerAboutToStartEvent event) {
         Registry<StructureTemplatePool> pools = event.getServer().registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
         Registry<StructureProcessorList> processors = event.getServer().registryAccess().registryOrThrow(Registries.PROCESSOR_LIST);
         Holder<StructureProcessorList> empty = processors.getHolderOrThrow(
-                ResourceKey.create(Registries.PROCESSOR_LIST, new ResourceLocation("minecraft", "empty")));
+                ResourceKey.create(Registries.PROCESSOR_LIST, ResourceLocation.fromNamespaceAndPath("minecraft", "empty")));
         for (String type : List.of("plains", "desert", "savanna", "snowy", "taiga")) {
             addToPool(pools, villagePool(type, "houses"), villagePiece(type + "_aquarist_1"), empty, 5);
         }
         System.out.println("[AQUARIST] handler fired, template present=" + event.getServer().getStructureManager()
-                .get(new ResourceLocation(Animalia.MODID, "village/desert_aquarist_1")).isPresent());
+                .get(ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "village/desert_aquarist_1")).isPresent());
     }
 
     private static void addToPool(Registry<StructureTemplatePool> pools, ResourceLocation poolId, String pieceId,
@@ -52,7 +52,7 @@ public class AnimaliaVillages {
     }
 
     private static ResourceLocation villagePool(String type, String pool) {
-        return new ResourceLocation("minecraft", "village/" + type + "/" + pool);
+        return ResourceLocation.fromNamespaceAndPath("minecraft", "village/" + type + "/" + pool);
     }
 
     private static String villagePiece(String name) {

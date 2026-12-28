@@ -24,7 +24,7 @@ public class ModTags {
 
 
         private static TagKey<Block> tag(String name) {
-            return BlockTags.create(new ResourceLocation(Animalia.MODID, name));
+            return BlockTags.create(ResourceLocation.fromNamespaceAndPath(Animalia.MODID, name));
         }
     }
 
@@ -49,10 +49,10 @@ public class ModTags {
         public static final TagKey<Item> FORGE_COOKED_FISHES = forgeTag("cooked_fishes");
 
         private static TagKey<Item> tag(String name) {
-            return ItemTags.create(new ResourceLocation(Animalia.MODID, name));
+            return ItemTags.create(ResourceLocation.fromNamespaceAndPath(Animalia.MODID, name));
         }
         private static TagKey<Item> forgeTag(String name) {
-            return ItemTags.create(new ResourceLocation("forge", name));
+            return ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", name));
         }
     }
 
@@ -61,7 +61,7 @@ public class ModTags {
         public static final TagKey<Biome> FRESHWATER = tag("spawns/freshwater");
 
         private static TagKey<Biome> tag(String name) {
-            return TagKey.create(Registries.BIOME, new ResourceLocation(Animalia.MODID, name));
+            return TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(Animalia.MODID, name));
         }
     }
 
@@ -70,7 +70,7 @@ public class ModTags {
         public static final TagKey<EntityType<?>> PREDATORS = tag("predators");
 
         private static TagKey<EntityType<?>> tag(String name) {
-            return TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(Animalia.MODID, name));
+            return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(Animalia.MODID, name));
         }
     }
 }

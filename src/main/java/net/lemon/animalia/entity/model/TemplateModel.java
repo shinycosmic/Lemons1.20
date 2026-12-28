@@ -6,24 +6,23 @@
 //import net.minecraft.util.Mth;
 //import net.minecraft.world.entity.Entity;
 //import software.bernie.geckolib.constant.DataTickets;
-//import software.bernie.geckolib.core.animatable.GeoAnimatable;
-//import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
-//import software.bernie.geckolib.core.animation.AnimationState;
+//import software.bernie.geckolib.animatable.GeoAnimatable;
+////import software.bernie.geckolib.animation.AnimationState;
 //import software.bernie.geckolib.model.GeoModel;
 //import software.bernie.geckolib.model.data.EntityModelData;
 //
 
 //public class TemplateModel extends GeoModel<Entity> {
 //    public ResourceLocation getModelResource(Entity object) {
-//        return new ResourceLocation(PlanetEarth.MODID, "geo/name.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(PlanetEarth.MODID, "geo/name.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(Entity object) {
-//        return new ResourceLocation(PlanetEarth.MODID, "textures/entity/scientific_name.png");
+//        return ResourceLocation.fromNamespaceAndPath(PlanetEarth.MODID, "textures/entity/scientific_name.png");
 //    }
 //
 //    public ResourceLocation getAnimationResource(Entity animatable) {
-//        return new ResourceLocation(PlanetEarth.MODID, "animations/scientific_name.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(PlanetEarth.MODID, "animations/scientific_name.animation.json");
 //    }
 //
 //    /***
@@ -31,7 +30,7 @@
 //     */
 //    @Override
 //    public void setCustomAnimations(Entity animatable, long instanceId, AnimationState<Entity> animationState) {
-//        CoreGeoBone head = getAnimationProcessor().getBone("head");
+//        GeoBone head = getAnimationProcessor().getBone("head");
 //        if (head != null) {
 //            EntityModelData entityData = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
 //

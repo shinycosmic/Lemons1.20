@@ -13,7 +13,7 @@ public class JEIAnimaliaPlugin implements IModPlugin {
 
     @Override
     public ResourceLocation getPluginUid() {
-        return new ResourceLocation(Animalia.MODID, "jei_plugin");
+        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "jei_plugin");
     }
 
     @Override

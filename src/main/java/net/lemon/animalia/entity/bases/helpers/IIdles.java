@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.bases.helpers;
 
 import net.minecraft.world.entity.PathfinderMob;
-import net.minecraftforge.common.ForgeMod;
+import net.neoforged.neoforge.common.NeoForgeMod;
 
 public interface IIdles {
 
@@ -32,7 +32,7 @@ public interface IIdles {
     default boolean waterBlocksIdle(int displayId) {
         PathfinderMob mob = (PathfinderMob) this;
         return mob.isUnderWater()
-                && mob.canDrownInFluidType(ForgeMod.WATER_TYPE.get())
+                && mob.canDrownInFluidType(NeoForgeMod.WATER_TYPE.value())
                 && !this.canIdleInWater(displayId);
     }
 

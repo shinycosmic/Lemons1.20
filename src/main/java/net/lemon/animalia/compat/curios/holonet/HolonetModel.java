@@ -7,8 +7,8 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 
 public class HolonetModel {
-    public static final ModelLayerLocation WIDE = new ModelLayerLocation(new ResourceLocation(Animalia.MODID, "holonet_wide"), "main");
-    public static final ModelLayerLocation SLIM = new ModelLayerLocation(new ResourceLocation(Animalia.MODID, "holonet_slim"), "main");
+    public static final ModelLayerLocation WIDE = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "holonet_wide"), "main");
+    public static final ModelLayerLocation SLIM = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "holonet_slim"), "main");
 
     public static LayerDefinition create(boolean slim) {
         MeshDefinition mesh = new MeshDefinition();

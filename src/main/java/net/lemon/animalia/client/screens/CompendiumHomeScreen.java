@@ -1,211 +1,211 @@
-package net.lemon.animalia.client.screens;
-
-import com.mojang.blaze3d.platform.Lighting;
-import com.mojang.blaze3d.systems.RenderSystem;
-import net.lemon.animalia.entity.bases.FishBase;
-import net.lemon.animalia.client.player.network.ClientDiscoveryCache;
-import net.lemon.animalia.entity.model.AnimaliaCustomModel;
-import net.lemon.animalia.util.HolonetEntities;
-import net.lemon.animalia.entity.bases.helpers.IsGenetic;
-import net.lemon.animalia.util.HolonetPages;
-import net.lemon.animalia.util.Scannable;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.WaterAnimal;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.registries.ForgeRegistries;
-import org.joml.Quaternionf;
-
-import java.util.Random;
-
-import static net.lemon.animalia.util.AnimaliaConstants.*;
-
-@OnlyIn(Dist.CLIENT)
-public class CompendiumHomeScreen extends Screen {
-    private static final int BAR_WIDTH = 120;
-    private static final int BAR_HEIGHT = 8;
-    private static final int BAR_BG_COLOR = 0x44000000;
-    private static final int FISH_BAR_COLOR = 0xFF1A8A5C;
-    private static final int FIELD_BAR_COLOR = 0xFF1A8A5C;
-
-    private final Scannable.AppName app;
-    private final Screen parent;
-
-    private int bgX;
-    private int bgY;
-    private int backBtnX;
-    private int backBtnY;
-    private LivingEntity displayEntity;
-    private EntityType<?> displayType;
-
-    public CompendiumHomeScreen(Scannable.AppName app, Screen parent) {
-        super(Component.translatable("gui.wildlifeexplorers.holonet.splash"));
-        this.app = app;
-        this.parent = parent;
-    }
-
-    @Override
-    protected void init() {
-        super.init();
-        bgX = (this.width - BG_WIDTH) / 2;
-        bgY = (this.height - BG_HEIGHT) / 2;
-        backBtnX = bgX + BACK_BUTTON_MARGIN_LEFT;
-        backBtnY = bgY + BACK_BUTTON_MARGIN_TOP;
-        buildFeaturedEntity();
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderHelper(graphics, app, FISH_BG, FIELD_BG, bgX, bgY, BG_WIDTH, BG_HEIGHT, BORDER);
-        graphics.blit(BACK_BUTTON, backBtnX, backBtnY, 0, 0, BACK_BUTTON_SIZE, BACK_BUTTON_SIZE, BACK_BUTTON_SIZE, BACK_BUTTON_SIZE);
-        if (isOverBackButton(mouseX, mouseY)) {
-            graphics.fill(backBtnX - 1, backBtnY - 1, backBtnX + BACK_BUTTON_SIZE + 1, backBtnY + BACK_BUTTON_SIZE + 1, 0x44FFFFFF);
-        }
-
-        String key = app == Scannable.AppName.FISH ? "gui.wildlifeexplorers.holonet.fish_compendium" : "gui.wildlifeexplorers.holonet.field_guide";
-        int color = app == Scannable.AppName.FISH ? 0x00FFCC : 0x65e900;
-        graphics.drawCenteredString(this.font, Component.translatable(key), bgX + BG_WIDTH / 2, bgY + 35, color);
-
-        renderFeaturedEntity(graphics);
-
-        int totalSpecies = HolonetEntities.getTotalCount(app);
-        int discovered = 0;
-        for (EntityType<?> type : HolonetEntities.getAllForApp(app)) {
-            if (ClientDiscoveryCache.isDiscovered(ForgeRegistries.ENTITY_TYPES.getKey(type))) {
-                discovered++;
-            }
-        }
-
-        int barX = bgX + (BG_WIDTH - BAR_WIDTH) / 2;
-        int barY = bgY + BG_HEIGHT - 70;
-
-        graphics.fill(barX, barY, barX + BAR_WIDTH, barY + BAR_HEIGHT, BAR_BG_COLOR);
-
-        if (totalSpecies > 0) {
-            int fillWidth = (int) ((float) discovered / totalSpecies * BAR_WIDTH);
-            int barColor = app == Scannable.AppName.FISH ? FISH_BAR_COLOR : FIELD_BAR_COLOR;
-            graphics.fill(barX, barY, barX + fillWidth, barY + BAR_HEIGHT, barColor);
-        }
-
-        String progress = discovered + " / " + totalSpecies;
-        graphics.drawCenteredString(this.font, progress, bgX + BG_WIDTH / 2, barY - 12, 0xFFFFFF);
-        super.render(graphics, mouseX, mouseY, partialTick);
-    }
-
-    static void renderHelper(GuiGraphics graphics, Scannable.AppName app, ResourceLocation fishBackground, ResourceLocation fieldBackground, int bgX, int bgY, int bgWidth, int bgHeight, ResourceLocation border) {
-        ResourceLocation bg = app == Scannable.AppName.FISH ? fishBackground : fieldBackground;
-        graphics.blit(bg, bgX, bgY, 0, 0, bgWidth, bgHeight, bgWidth, (int) (bgHeight *1.6));
-        graphics.blit(border, bgX, bgY, 0, 0, bgWidth, bgHeight, bgWidth, (int) (bgHeight *1.6));
-    }
-
-    private void renderFeaturedEntity(GuiGraphics graphics) {
-        if (displayEntity == null) return;
-
-        Quaternionf rotation = new Quaternionf().rotateY((float) Math.toRadians(90)).rotateZ((float) Math.PI);
-        int entityY = bgY + BG_HEIGHT / 2 + 5;
-        int scale = 40;
-        int entityX = bgX + BG_WIDTH / 2;
-
-        HolonetPages.Entry page = HolonetPages.get(ForgeRegistries.ENTITY_TYPES.getKey(displayType));
-        if (displayEntity instanceof Scannable scannable) {
-            scale = Math.min(scannable.getScaleforGUI() * 3, 60);
-            entityX -= scannable.getXOffsetForGUI();
-        } else if (page != null) {
-            scale = Math.round(scale * page.gridScale());
-        }
-
-        boolean discovered = ClientDiscoveryCache.isDiscovered(ForgeRegistries.ENTITY_TYPES.getKey(displayType));
-        if (!discovered) {
-            RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
-        }
-
-        Lighting.setupForEntityInInventory();
-        InventoryScreen.renderEntityInInventory(graphics, entityX, entityY, scale, rotation, null, displayEntity);
-
-        if (!discovered) {
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        }
-    }
-
-    @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 1) {
-            goBack();
-            return true;
-        }
-        if (button == 0 && isOverBackButton((int) mouseX, (int) mouseY)) {
-            goBack();
-            return true;
-        }
-        if (button == 0) {
-            Minecraft.getInstance().setScreen(new OrderGridScreen(app, null, this));
-            return true;
-        }
-
-        return super.mouseClicked(mouseX, mouseY, button);
-    }
-
-    @Override
-    public void onClose() {
-        Minecraft.getInstance().setScreen(null);
-    }
-
-    private void goBack() {
-        Minecraft.getInstance().setScreen(parent);
-    }
-
-    private boolean isOverBackButton(int mouseX, int mouseY) {
-        return mouseX >= backBtnX && mouseX <= backBtnX + BACK_BUTTON_SIZE
-                && mouseY >= backBtnY && mouseY <= backBtnY + BACK_BUTTON_SIZE;
-    }
-
-    @Override
-    public boolean isPauseScreen() {
-        return false;
-    }
-
-    private void buildFeaturedEntity() {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) return;
-
-        displayType = HolonetEntities.getRandom(app, new Random());
-        if (displayType == null) return;
-
-        displayEntity = (LivingEntity) displayType.create(mc.level);
-        if (displayEntity == null) return;
-
-        if (displayEntity instanceof Mob mob) {
-            mob.setNoAi(true);
-        }
-
-        if (displayEntity instanceof FishBase fish) {
-            fish.setForcedInWater(true);
-        } else if (displayEntity instanceof WaterAnimal) {
-            displayEntity.wasTouchingWater = true;
-        }
-        displayEntity.setOnGround(true);
-
-        if (displayEntity instanceof IsGenetic genetic) {
-            genetic.buildTraitsRandom();
-        }
-
-        displayEntity.addTag(AnimaliaCustomModel.GUI_DUMMY_TAG);
-        displayEntity.discard();
-    }
-
-    @Override
-    public void tick() {
-        super.tick();
-        if (displayEntity != null) {
-            displayEntity.tickCount++;
-        }
-    }
-}
+//package net.lemon.animalia.client.screens;
+//
+//import com.mojang.blaze3d.platform.Lighting;
+//import com.mojang.blaze3d.systems.RenderSystem;
+//import net.lemon.animalia.entity.bases.FishBase;
+//import net.lemon.animalia.client.player.network.ClientDiscoveryCache;
+//import net.lemon.animalia.entity.model.AnimaliaCustomModel;
+//import net.lemon.animalia.util.HolonetEntities;
+//import net.lemon.animalia.entity.bases.helpers.IsGenetic;
+//import net.lemon.animalia.util.HolonetPages;
+//import net.lemon.animalia.util.Scannable;
+//import net.minecraft.client.Minecraft;
+//import net.minecraft.client.gui.GuiGraphics;
+//import net.minecraft.client.gui.screens.Screen;
+//import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+//import net.minecraft.core.registries.BuiltInRegistries;
+//import net.minecraft.network.chat.Component;
+//import net.minecraft.resources.ResourceLocation;
+//import net.minecraft.world.entity.EntityType;
+//import net.minecraft.world.entity.LivingEntity;
+//import net.minecraft.world.entity.Mob;
+//import net.minecraft.world.entity.animal.WaterAnimal;
+//import net.neoforged.api.distmarker.Dist;
+//import net.neoforged.api.distmarker.OnlyIn;
+//import org.joml.Quaternionf;
+//
+//import java.util.Random;
+//
+//import static net.lemon.animalia.util.AnimaliaConstants.*;
+//
+//@OnlyIn(Dist.CLIENT)
+//public class CompendiumHomeScreen extends Screen {
+//    private static final int BAR_WIDTH = 120;
+//    private static final int BAR_HEIGHT = 8;
+//    private static final int BAR_BG_COLOR = 0x44000000;
+//    private static final int FISH_BAR_COLOR = 0xFF1A8A5C;
+//    private static final int FIELD_BAR_COLOR = 0xFF1A8A5C;
+//
+//    private final Scannable.AppName app;
+//    private final Screen parent;
+//
+//    private int bgX;
+//    private int bgY;
+//    private int backBtnX;
+//    private int backBtnY;
+//    private LivingEntity displayEntity;
+//    private EntityType<?> displayType;
+//
+//    public CompendiumHomeScreen(Scannable.AppName app, Screen parent) {
+//        super(Component.translatable("gui.wildlifeexplorers.holonet.splash"));
+//        this.app = app;
+//        this.parent = parent;
+//    }
+//
+//    @Override
+//    protected void init() {
+//        super.init();
+//        bgX = (this.width - BG_WIDTH) / 2;
+//        bgY = (this.height - BG_HEIGHT) / 2;
+//        backBtnX = bgX + BACK_BUTTON_MARGIN_LEFT;
+//        backBtnY = bgY + BACK_BUTTON_MARGIN_TOP;
+//        buildFeaturedEntity();
+//    }
+//
+//    @Override
+//    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+//        renderHelper(graphics, app, FISH_BG, FIELD_BG, bgX, bgY, BG_WIDTH, BG_HEIGHT, BORDER);
+//        graphics.blit(BACK_BUTTON, backBtnX, backBtnY, 0, 0, BACK_BUTTON_SIZE, BACK_BUTTON_SIZE, BACK_BUTTON_SIZE, BACK_BUTTON_SIZE);
+//        if (isOverBackButton(mouseX, mouseY)) {
+//            graphics.fill(backBtnX - 1, backBtnY - 1, backBtnX + BACK_BUTTON_SIZE + 1, backBtnY + BACK_BUTTON_SIZE + 1, 0x44FFFFFF);
+//        }
+//
+//        String key = app == Scannable.AppName.FISH ? "gui.wildlifeexplorers.holonet.fish_compendium" : "gui.wildlifeexplorers.holonet.field_guide";
+//        int color = app == Scannable.AppName.FISH ? 0x00FFCC : 0x65e900;
+//        graphics.drawCenteredString(this.font, Component.translatable(key), bgX + BG_WIDTH / 2, bgY + 35, color);
+//
+//        renderFeaturedEntity(graphics);
+//
+//        int totalSpecies = HolonetEntities.getTotalCount(app);
+//        int discovered = 0;
+//        for (EntityType<?> type : HolonetEntities.getAllForApp(app)) {
+//            if (ClientDiscoveryCache.isDiscovered(BuiltInRegistries.ENTITY_TYPE.getKey(type))) {
+//                discovered++;
+//            }
+//        }
+//
+//        int barX = bgX + (BG_WIDTH - BAR_WIDTH) / 2;
+//        int barY = bgY + BG_HEIGHT - 70;
+//
+//        graphics.fill(barX, barY, barX + BAR_WIDTH, barY + BAR_HEIGHT, BAR_BG_COLOR);
+//
+//        if (totalSpecies > 0) {
+//            int fillWidth = (int) ((float) discovered / totalSpecies * BAR_WIDTH);
+//            int barColor = app == Scannable.AppName.FISH ? FISH_BAR_COLOR : FIELD_BAR_COLOR;
+//            graphics.fill(barX, barY, barX + fillWidth, barY + BAR_HEIGHT, barColor);
+//        }
+//
+//        String progress = discovered + " / " + totalSpecies;
+//        graphics.drawCenteredString(this.font, progress, bgX + BG_WIDTH / 2, barY - 12, 0xFFFFFF);
+//        super.render(graphics, mouseX, mouseY, partialTick);
+//    }
+//
+//    static void renderHelper(GuiGraphics graphics, Scannable.AppName app, ResourceLocation fishBackground, ResourceLocation fieldBackground, int bgX, int bgY, int bgWidth, int bgHeight, ResourceLocation border) {
+//        ResourceLocation bg = app == Scannable.AppName.FISH ? fishBackground : fieldBackground;
+//        graphics.blit(bg, bgX, bgY, 0, 0, bgWidth, bgHeight, bgWidth, (int) (bgHeight *1.6));
+//        graphics.blit(border, bgX, bgY, 0, 0, bgWidth, bgHeight, bgWidth, (int) (bgHeight *1.6));
+//    }
+//
+//    private void renderFeaturedEntity(GuiGraphics graphics) {
+//        if (displayEntity == null) return;
+//
+//        Quaternionf rotation = new Quaternionf().rotateY((float) Math.toRadians(90)).rotateZ((float) Math.PI);
+//        int entityY = bgY + BG_HEIGHT / 2 + 5;
+//        int scale = 40;
+//        int entityX = bgX + BG_WIDTH / 2;
+//
+//        HolonetPages.Entry page = HolonetPages.get(BuiltInRegistries.ENTITY_TYPE.getKey(displayType));
+//        if (displayEntity instanceof Scannable scannable) {
+//            scale = Math.min(scannable.getScaleforGUI() * 3, 60);
+//            entityX -= scannable.getXOffsetForGUI();
+//        } else if (page != null) {
+//            scale = Math.round(scale * page.gridScale());
+//        }
+//
+//        boolean discovered = ClientDiscoveryCache.isDiscovered(BuiltInRegistries.ENTITY_TYPE.getKey(displayType));
+//        if (!discovered) {
+//            RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
+//        }
+//
+//        Lighting.setupForEntityInInventory();
+//        InventoryScreen.renderEntityInInventory(graphics, entityX, entityY, scale, rotation, null, displayEntity);
+//
+//        if (!discovered) {
+//            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+//        }
+//    }
+//
+//    @Override
+//    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+//        if (button == 1) {
+//            goBack();
+//            return true;
+//        }
+//        if (button == 0 && isOverBackButton((int) mouseX, (int) mouseY)) {
+//            goBack();
+//            return true;
+//        }
+//        if (button == 0) {
+//            Minecraft.getInstance().setScreen(new OrderGridScreen(app, null, this));
+//            return true;
+//        }
+//
+//        return super.mouseClicked(mouseX, mouseY, button);
+//    }
+//
+//    @Override
+//    public void onClose() {
+//        Minecraft.getInstance().setScreen(null);
+//    }
+//
+//    private void goBack() {
+//        Minecraft.getInstance().setScreen(parent);
+//    }
+//
+//    private boolean isOverBackButton(int mouseX, int mouseY) {
+//        return mouseX >= backBtnX && mouseX <= backBtnX + BACK_BUTTON_SIZE
+//                && mouseY >= backBtnY && mouseY <= backBtnY + BACK_BUTTON_SIZE;
+//    }
+//
+//    @Override
+//    public boolean isPauseScreen() {
+//        return false;
+//    }
+//
+//    private void buildFeaturedEntity() {
+//        Minecraft mc = Minecraft.getInstance();
+//        if (mc.level == null) return;
+//
+//        displayType = HolonetEntities.getRandom(app, new Random());
+//        if (displayType == null) return;
+//
+//        displayEntity = (LivingEntity) displayType.create(mc.level);
+//        if (displayEntity == null) return;
+//
+//        if (displayEntity instanceof Mob mob) {
+//            mob.setNoAi(true);
+//        }
+//
+//        if (displayEntity instanceof FishBase fish) {
+//            fish.setForcedInWater(true);
+//        } else if (displayEntity instanceof WaterAnimal) {
+//            displayEntity.wasTouchingWater = true;
+//        }
+//        displayEntity.setOnGround(true);
+//
+//        if (displayEntity instanceof IsGenetic genetic) {
+//            genetic.buildTraitsRandom();
+//        }
+//
+//        displayEntity.addTag(AnimaliaCustomModel.GUI_DUMMY_TAG);
+//        displayEntity.discard();
+//    }
+//
+//    @Override
+//    public void tick() {
+//        super.tick();
+//        if (displayEntity != null) {
+//            displayEntity.tickCount++;
+//        }
+//    }
+//}
