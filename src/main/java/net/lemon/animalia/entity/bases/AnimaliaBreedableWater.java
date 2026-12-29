@@ -54,7 +54,7 @@ import software.bernie.geckolib.animation.PlayState;
 import java.util.Objects;
 import java.util.UUID;
 
-public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoEntity, IActivityTime, IFoodEater, IIdles, IGrazer, IDimorphism, ISpawnTime, IBold, IRunner {
+public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoEntity, IActivityTime, IFoodEater, IIdles, IGrazer, IDimorphism, ISpawnTime, IBold, IRunner, ISizeMult {
     private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> VAR_COLOR = SynchedEntityData.defineId(AnimaliaBreedableWater.class, EntityDataSerializers.INT);

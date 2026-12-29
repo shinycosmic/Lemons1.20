@@ -111,6 +111,11 @@ public class CrossarchusEntity extends AnimaliaLandBase implements GeoEntity, Sc
     }
 
     @Override
+    public float babyMult() {
+        return 0.2f;
+    }
+
+    @Override
     protected void registerGoals() {
         super.registerGoals();
         this.climbPanic = new ClimbPanicGoal(this, 1.6D, 200, 8.0D, 16);

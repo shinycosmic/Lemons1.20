@@ -66,7 +66,7 @@ import java.util.function.Predicate;
 
 import static net.lemon.animalia.entity.bases.AnimaliaBreedableWater.*;
 
-public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IActivityTime, IFoodEater, IIdles, IGrazer, IDimorphism, ICanSleep, ICanClimb, IBold, IRunner{
+public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IActivityTime, IFoodEater, IIdles, IGrazer, IDimorphism, ICanSleep, ICanClimb, IBold, IRunner, ISizeMult {
     private static final EntityDataAccessor<Integer> GENDER = SynchedEntityData.defineId(AnimaliaLandBase.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> VAR_COLOR = SynchedEntityData.defineId(AnimaliaLandBase.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> VAR_SIZE_MULTIPLIER = SynchedEntityData.defineId(AnimaliaLandBase.class, EntityDataSerializers.FLOAT);

@@ -83,7 +83,12 @@ public class ToothfishEntity extends FishBase implements GeoEntity, Scannable {
 
     @Override
     public float genVarSizeMultiplier() {
-        return AnimaliaFunctionUtil.getScaleForSize(37, this.genVarSize(70, 230, 80));
+        if (this.getType() == ModEntities.ELEGINOPS_MACLOVINUS.get()) {
+            return AnimaliaFunctionUtil.getScaleForSize(38, 112);
+        } else if (this.getType() == ModEntities.PERCOPHIS_BRASILIENSIS.get()) {
+            return AnimaliaFunctionUtil.getScaleForSize(30, 68);
+        }
+        return AnimaliaFunctionUtil.getScaleForSize(37, this.genVarSize(70, 230, 100));
     }
 
     @Override
@@ -108,8 +113,6 @@ public class ToothfishEntity extends FishBase implements GeoEntity, Scannable {
     public InteractionResult mobInteract(Player pPlayer, InteractionHand pHand) {
         return super.mobInteract(pPlayer, pHand);
     }
-
-
 
     @Override
     public AppName getApp() {
