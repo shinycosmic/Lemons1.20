@@ -4,6 +4,9 @@ import net.lemon.animalia.Animalia;
 //import net.lemon.animalia.registry.worldgen.ModBiomeModifiers;
 //import net.lemon.animalia.registry.worldgen.ModConfiguredFeatures;
 //import net.lemon.animalia.registry.worldgen.ModPlacedFeatures;
+import net.lemon.animalia.registry.worldgen.ModBiomeModifiers;
+import net.lemon.animalia.registry.worldgen.ModConfiguredFeatures;
+import net.lemon.animalia.registry.worldgen.ModPlacedFeatures;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
@@ -45,9 +48,9 @@ public class DataGenerators {
 //        generator.addProvider(event.includeServer(), new ModBiomeModifierProvider(packOutput, biomeTagGenerator.contentsGetter()));
         generator.addProvider(event.includeServer(), new ModPoiTypeTagsProvider(packOutput, lookupProvider, existingFileHelper));
 
-//        generator.addProvider(event.includeServer(), new DatapackBuiltinEntriesProvider(packOutput, lookupProvider, new RegistrySetBuilder()
-//                .add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap)
-//                .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
-//                .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap), Set.of(Animalia.MODID)));
+        generator.addProvider(event.includeServer(), new DatapackBuiltinEntriesProvider(packOutput, lookupProvider, new RegistrySetBuilder()
+                .add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap)
+                .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
+                .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap), Set.of(Animalia.MODID)));
     }
 }
