@@ -28,18 +28,18 @@ public class DataGenerators {
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
-//        generator.addProvider(event.includeServer(), new ModRecipeProvider(packOutput, lookupProvider));
-//        generator.addProvider(event.includeServer(), ModLootTableProvider.create(packOutput, lookupProvider));
+        generator.addProvider(event.includeServer(), new ModRecipeProvider(packOutput, lookupProvider));
+        generator.addProvider(event.includeServer(), ModLootTableProvider.create(packOutput, lookupProvider));
 
         generator.addProvider(event.includeClient(), new ModBlockStateProvider(packOutput, existingFileHelper));
         generator.addProvider(event.includeClient(), new ModItemModelProvider(packOutput, existingFileHelper));
 
         ModBlockTagGenerator blockTagGenerator = generator.addProvider(event.includeServer(),
                 new ModBlockTagGenerator(packOutput, lookupProvider, existingFileHelper));
-//        generator.addProvider(event.includeServer(), new ModItemTagGenerator(packOutput, lookupProvider, blockTagGenerator.contentsGetter(), existingFileHelper));
+        generator.addProvider(event.includeServer(), new ModItemTagGenerator(packOutput, lookupProvider, blockTagGenerator.contentsGetter(), existingFileHelper));
 //        generator.addProvider(event.includeServer(), new ModEntityTypeTagGenerator(packOutput, lookupProvider, existingFileHelper));
 
-//        generator.addProvider(event.includeServer(), new ModGlobalLootModifiersProvider(packOutput, lookupProvider));
+        generator.addProvider(event.includeServer(), new ModGlobalLootModifiersProvider(packOutput, lookupProvider));
         ModBiomeTagGenerator biomeTagGenerator = generator.addProvider(event.includeServer(),
                 new ModBiomeTagGenerator(packOutput, lookupProvider, existingFileHelper));
 //        generator.addProvider(event.includeServer(), new ModBiomeModifierProvider(packOutput, biomeTagGenerator.contentsGetter()));

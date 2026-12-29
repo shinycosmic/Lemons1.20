@@ -6,5 +6,5 @@
   "ingredient": {
     "item": "wildlifeexplorers:raw_crustacean"
   },
-  "result": "wildlifeexplorers:cooked_crustacean"
+  "result": {"id": "wildlifeexplorers:cooked_crustacean"}
 }

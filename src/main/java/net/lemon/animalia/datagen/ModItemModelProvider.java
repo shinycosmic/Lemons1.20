@@ -57,7 +57,7 @@ public class ModItemModelProvider extends ItemModelProvider {
 //        simpleItem(ModItems.MOUND_FISH_EGG);
 //        simpleItem(ModItems.AMPHIBIAN_EGG);
 //        simpleItem(ModItems.BETTA_FISH_EGG);
-//        simpleItem(ModItems.FISH_FOOD);
+        simpleItem(ModItems.FISH_FOOD);
 //        simpleItem(ModItems.HOLONET);
 
         //Block Items
