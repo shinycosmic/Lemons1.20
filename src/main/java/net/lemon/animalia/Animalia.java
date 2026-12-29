@@ -35,7 +35,7 @@ public class Animalia {
 //        ModBlocks.register(modEventBus);
 //        ModBlockEntities.register(modEventBus);
 //        ModMenuTypes.register(modEventBus);
-//        ModEntities.register(modEventBus);
+        ModEntities.register(modEventBus);
 //        ModLootModifiers.register(modEventBus);
 //        ModFeatures.register(modEventBus);
 //        ModVillagers.register(modEventBus);

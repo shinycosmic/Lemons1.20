@@ -9,7 +9,7 @@ import net.lemon.animalia.entity.aimove.ClimberMoveControl;
 import net.lemon.animalia.entity.bases.helpers.*;
 import net.lemon.animalia.entity.navigation.ClimberPathNavigation;
 //import net.lemon.animalia.item.FishEggItem;
-//import net.lemon.animalia.registry.ModEntities;
+import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.registry.ModItems;
 import net.lemon.animalia.registry.ModTags;
 import net.lemon.animalia.registry.spawning.SpawnBand;

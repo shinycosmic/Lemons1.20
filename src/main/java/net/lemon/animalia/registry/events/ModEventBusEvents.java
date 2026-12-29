@@ -1,6 +1,6 @@
-//package net.lemon.animalia.registry.events;
+package net.lemon.animalia.registry.events;
 //
-//import net.lemon.animalia.Animalia;
+import net.lemon.animalia.Animalia;
 //import net.lemon.animalia.client.player.capability.StickingProjectilesCapability;
 //import net.lemon.animalia.client.player.capability.StickingProjectilesCapabilityProvider;
 //import net.lemon.animalia.entity.bases.helpers.IDimorphism;
@@ -9,7 +9,7 @@
 //import net.lemon.animalia.client.player.network.DiscoverSpeciesPacket;
 //import net.lemon.animalia.client.player.network.ModNetwork;
 //import net.lemon.animalia.client.player.network.SyncAllDiscoveriesPacket;
-//import net.lemon.animalia.registry.ModEntities;
+import net.lemon.animalia.registry.ModEntities;
 //import net.lemon.animalia.util.HolonetPages;
 //import net.lemon.animalia.util.Scannable;
 //import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,21 +21,21 @@
 //import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 //import net.neoforged.neoforge.event.AddReloadListenerEvent;
 //import net.minecraftforge.event.AttachCapabilitiesEvent;
-//import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 //import net.minecraftforge.event.entity.living.LivingEvent;
 //import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 //import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 //import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-//import net.neoforged.bus.api.SubscribeEvent;
-//import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 //
-//@EventBusSubscriber(modid = Animalia.MODID, bus = EventBusSubscriber.Bus.MOD)
-//public class ModEventBusEvents {
-//
-//    @SubscribeEvent
-//    public static void registerAttributes(EntityAttributeCreationEvent event) {
-//        ModEntities.ATTRIBUTE_SUPPLIERS.forEach((type, attributes) -> event.put(type.get(), attributes.get()));
-//    }
+@EventBusSubscriber(modid = Animalia.MODID, bus = EventBusSubscriber.Bus.MOD)
+public class ModEventBusEvents {
+
+    @SubscribeEvent
+    public static void registerAttributes(EntityAttributeCreationEvent event) {
+        ModEntities.ATTRIBUTE_SUPPLIERS.forEach((type, attributes) -> event.put(type.get(), attributes.get()));
+    }
 //
 //    @SubscribeEvent
 //    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -137,4 +137,4 @@
 //            });
 //        }
 //    }
-//}
+}
