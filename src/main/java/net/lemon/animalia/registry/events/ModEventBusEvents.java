@@ -9,6 +9,7 @@ import net.lemon.animalia.Animalia;
 //import net.lemon.animalia.client.player.network.DiscoverSpeciesPacket;
 //import net.lemon.animalia.client.player.network.ModNetwork;
 //import net.lemon.animalia.client.player.network.SyncAllDiscoveriesPacket;
+import net.lemon.animalia.registry.ModBlockEntities;
 import net.lemon.animalia.registry.ModEntities;
 //import net.lemon.animalia.util.HolonetPages;
 //import net.lemon.animalia.util.Scannable;
@@ -18,9 +19,10 @@ import net.lemon.animalia.registry.ModEntities;
 //import net.minecraft.world.entity.Entity;
 //import net.minecraft.world.entity.LivingEntity;
 //import net.minecraft.world.entity.player.Player;
-//import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 //import net.neoforged.neoforge.event.AddReloadListenerEvent;
 //import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 //import net.minecraftforge.event.entity.living.LivingEvent;
 //import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
@@ -37,11 +39,10 @@ public class ModEventBusEvents {
         ModEntities.ATTRIBUTE_SUPPLIERS.forEach((type, attributes) -> event.put(type.get(), attributes.get()));
     }
 //
-//    @SubscribeEvent
-//    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-//        event.register(HolonetCapability.class);
-//        event.register(StickingProjectilesCapability.class);
-//    }
+    @SubscribeEvent
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.FILTER_TRAP_BE.get(), (blockEntity, side) -> blockEntity.getItemHandler());
+    }
 //
 //    @EventBusSubscriber(modid = Animalia.MODID, bus = EventBusSubscriber.Bus.GAME)
 //    public static class ForgeEvents {

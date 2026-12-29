@@ -37,7 +37,7 @@
               "condition": "minecraft:any_of",
               "terms": [
                 { "condition": "wildlifeexplorers:biome_tag", "tag": "minecraft:is_river" },
-                { "condition": "wildlifeexplorers:biome_tag", "tag": "forge:is_swamp" }
+                { "condition": "wildlifeexplorers:biome_tag", "tag": "c:is_swamp" }
               ]
             }
           ]
@@ -51,7 +51,7 @@
               "condition": "minecraft:any_of",
               "terms": [
                 { "condition": "wildlifeexplorers:biome_tag", "tag": "minecraft:is_river" },
-                { "condition": "wildlifeexplorers:biome_tag", "tag": "forge:is_swamp" }
+                { "condition": "wildlifeexplorers:biome_tag", "tag": "c:is_swamp" }
               ]
             }
           ]
@@ -65,7 +65,7 @@
               "condition": "minecraft:any_of",
               "terms": [
                 { "condition": "wildlifeexplorers:biome_tag", "tag": "minecraft:is_river" },
-                { "condition": "wildlifeexplorers:biome_tag", "tag": "forge:is_swamp" }
+                { "condition": "wildlifeexplorers:biome_tag", "tag": "c:is_swamp" }
               ]
             }
           ]
@@ -79,7 +79,7 @@
               "condition": "minecraft:any_of",
               "terms": [
                 { "condition": "wildlifeexplorers:biome_tag", "tag": "minecraft:is_river" },
-                { "condition": "wildlifeexplorers:biome_tag", "tag": "forge:is_swamp" }
+                { "condition": "wildlifeexplorers:biome_tag", "tag": "c:is_swamp" }
               ]
             }
           ]
@@ -89,7 +89,7 @@
           "name": "wildlifeexplorers:procambarus_lucifugus",
           "weight": 20,
           "conditions": [
-            { "condition": "wildlifeexplorers:biome_tag", "tag": "forge:is_cave" }
+            { "condition": "wildlifeexplorers:biome_tag", "tag": "c:is_cave" }
           ]
         },
         {

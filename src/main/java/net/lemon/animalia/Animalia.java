@@ -1,7 +1,10 @@
 package net.lemon.animalia;
 
 import com.mojang.logging.LogUtils;
+import net.lemon.animalia.client.screens.FilterTrapScreen;
 import net.lemon.animalia.registry.*;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -36,7 +39,7 @@ public class Animalia {
         ModBlockEntities.register(modEventBus);
         ModMenuTypes.register(modEventBus);
         ModEntities.register(modEventBus);
-//        ModLootModifiers.register(modEventBus);
+        ModLootModifiers.register(modEventBus);
 //        ModFeatures.register(modEventBus);
 //        ModVillagers.register(modEventBus);
         AnimaliaSound.register(modEventBus);
@@ -71,7 +74,7 @@ public class Animalia {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
 //            AnimaliaRenderInit.init();
-//            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FILTER_TRAP.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FILTER_TRAP.get(), RenderType.cutout());
 
 //            if(CURIOS) {
 //                CuriosAnimaliaCompat.init();
@@ -80,7 +83,7 @@ public class Animalia {
 
         @SubscribeEvent
         public static void registerScreens(RegisterMenuScreensEvent event) {
-//            event.register(ModMenuTypes.FILTER_TRAP_MENU.get(), FilterTrapScreen::new);
+            event.register(ModMenuTypes.FILTER_TRAP_MENU.get(), FilterTrapScreen::new);
         }
     }
 }

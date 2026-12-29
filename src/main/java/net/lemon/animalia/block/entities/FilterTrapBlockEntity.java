@@ -6,7 +6,6 @@ import net.lemon.animalia.registry.ModBlockEntities;
 import net.lemon.animalia.client.screens.FilterTrapMenu;
 import net.lemon.animalia.registry.ModTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
