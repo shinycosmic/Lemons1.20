@@ -3,6 +3,7 @@ package net.lemon.animalia;
 import com.mojang.logging.LogUtils;
 import net.lemon.animalia.client.screens.FilterTrapScreen;
 import net.lemon.animalia.registry.*;
+import net.lemon.animalia.registry.creativetabs.ModCreativeModeTabs;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.neoforged.api.distmarker.Dist;
@@ -33,7 +34,7 @@ public class Animalia {
     public Animalia(IEventBus modEventBus, ModContainer modContainer) {
         ModMobCategories.bootstrap();
         //register classes
-//        ModCreativeModeTabs.register(modEventBus);
+        ModCreativeModeTabs.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModBlockEntities.register(modEventBus);
