@@ -3,6 +3,7 @@ package net.lemon.animalia;
 import com.mojang.logging.LogUtils;
 import net.lemon.animalia.client.player.network.ModNetwork;
 import net.lemon.animalia.client.screens.FilterTrapScreen;
+import net.lemon.animalia.compat.curios.CuriosAnimaliaCompat;
 import net.lemon.animalia.registry.*;
 import net.lemon.animalia.registry.creativetabs.ModCreativeModeTabs;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -77,9 +78,9 @@ public class Animalia {
 //            AnimaliaRenderInit.init();
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FILTER_TRAP.get(), RenderType.cutout());
 
-//            if(CURIOS) {
-//                CuriosAnimaliaCompat.init();
-//            }
+            if(CURIOS) {
+                CuriosAnimaliaCompat.init();
+            }
         }
 
         @SubscribeEvent
