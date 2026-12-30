@@ -1,44 +1,35 @@
-//package net.lemon.animalia.client.player.network;
-//
-//import net.minecraft.network.FriendlyByteBuf;
-//import net.minecraftforge.network.NetworkEvent;
-//
-//import java.util.HashSet;
-//import java.util.Set;
-//import java.util.function.Supplier;
-//
-//public class SyncAllDiscoveriesPacket {
-//
-//    private final Set<String> discoveries;
-//    private final boolean hasSeenWelcome;
-//
-//    public SyncAllDiscoveriesPacket(Set<String> discoveries, boolean hasSeenWelcome) {
-//        this.discoveries = discoveries;
-//        this.hasSeenWelcome = hasSeenWelcome;
-//    }
-//
-//    public SyncAllDiscoveriesPacket(FriendlyByteBuf buf) {
-//        int size = buf.readVarInt();
-//        this.discoveries = new HashSet<>(size);
-//        for (int i = 0; i < size; i++) {
-//            discoveries.add(buf.readUtf());
-//        }
-//        this.hasSeenWelcome = buf.readBoolean();
-//    }
-//
-//    public void encode(FriendlyByteBuf buf) {
-//        buf.writeVarInt(discoveries.size());
-//        for (String key : discoveries) {
-//            buf.writeUtf(key);
-//        }
-//        buf.writeBoolean(hasSeenWelcome);
-//    }
-//
-//    public void handle(Supplier<NetworkEvent.Context> ctx) {
-//        ctx.get().enqueueWork(() -> {
-//            ClientDiscoveryCache.replaceAll(discoveries);
-//            ClientWelcomeCache.set(hasSeenWelcome);
-//        });
-//        ctx.get().setPacketHandled(true);
-//    }
-//}
+package net.lemon.animalia.client.player.network;
+
+import io.netty.buffer.ByteBuf;
+import net.lemon.animalia.Animalia;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public record SyncAllDiscoveriesPacket(Set<String> discoveries, boolean hasSeenWelcome) implements CustomPacketPayload {
+
+    public static final Type<SyncAllDiscoveriesPacket> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "sync_all_discoveries"));
+    public static final StreamCodec<ByteBuf, SyncAllDiscoveriesPacket> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.collection(HashSet::new, ByteBufCodecs.STRING_UTF8), SyncAllDiscoveriesPacket::discoveries,
+            ByteBufCodecs.BOOL, SyncAllDiscoveriesPacket::hasSeenWelcome,
+            SyncAllDiscoveriesPacket::new);
+
+    public SyncAllDiscoveriesPacket {
+        discoveries = Set.copyOf(discoveries);
+    }
+
+    public static void handle(SyncAllDiscoveriesPacket packet, IPayloadContext ctx) {
+        ClientDiscoveryCache.replaceAll(packet.discoveries());
+        ClientWelcomeCache.set(packet.hasSeenWelcome());
+    }
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+}

@@ -38,6 +38,7 @@ public abstract class AnimaliaCustomModel<T extends Entity & GeoAnimatable> exte
 //        return animatable instanceof AnimaliaBreedableWater && !(animatable instanceof RegSchoolingEntity);
 //    }
 
+    @Override
     public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> animationState) {
         if (animatable.getTags().contains(GUI_DUMMY_TAG)) {
             for (GeoBone bone : this.getAnimationProcessor().getRegisteredBones()) {

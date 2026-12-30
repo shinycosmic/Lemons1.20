@@ -1,40 +1,27 @@
-//package net.lemon.animalia.client.player.network;
-//
-//import net.lemon.animalia.client.toast.DiscoveryToast;
-//import net.minecraft.client.Minecraft;
-//import net.minecraft.network.FriendlyByteBuf;
-//import net.minecraft.network.chat.Component;
-//import net.minecraft.resources.ResourceLocation;
-//import net.minecraft.sounds.SoundEvents;
-//import net.minecraft.world.entity.EntityType;
-//import net.neoforged.api.distmarker.Dist;
-//import net.minecraftforge.fml.DistExecutor;
-//import net.minecraftforge.network.NetworkEvent;
-//
-//import java.util.function.Supplier;
-//
-//public class DiscoverSpeciesPacket {
-//
-//    private final ResourceLocation entityType;
-//    private final int gender;
-//
-//    public DiscoverSpeciesPacket(ResourceLocation entityType, int gender) {
-//        this.entityType = entityType;
-//        this.gender = gender;
-//    }
-//
-//    public DiscoverSpeciesPacket(FriendlyByteBuf buf) {
-//        this.entityType = buf.readResourceLocation();
-//        this.gender = buf.readVarInt();
-//    }
-//
-//    public void encode(FriendlyByteBuf buf) {
-//        buf.writeResourceLocation(entityType);
-//        buf.writeVarInt(gender);
-//    }
-//
-//    public void handle(Supplier<NetworkEvent.Context> ctx) {
-//        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.discoverSpecies(entityType, gender)));
-//        ctx.get().setPacketHandled(true);
-//    }
-//}
+package net.lemon.animalia.client.player.network;
+
+import io.netty.buffer.ByteBuf;
+import net.lemon.animalia.Animalia;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+public record DiscoverSpeciesPacket(ResourceLocation entityType, int gender) implements CustomPacketPayload {
+
+    public static final Type<DiscoverSpeciesPacket> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "discover_species"));
+    public static final StreamCodec<ByteBuf, DiscoverSpeciesPacket> STREAM_CODEC = StreamCodec.composite(
+            ResourceLocation.STREAM_CODEC, DiscoverSpeciesPacket::entityType,
+            ByteBufCodecs.VAR_INT, DiscoverSpeciesPacket::gender,
+            DiscoverSpeciesPacket::new);
+
+    public static void handle(DiscoverSpeciesPacket packet, IPayloadContext ctx) {
+        ClientPacketHandler.discoverSpecies(packet.entityType(), packet.gender());
+    }
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+}

@@ -17,7 +17,7 @@ public class AnimaliaMiscTab {
     );
 
     public static final List<DeferredHolder<Item, ? extends Item>> MISC_ITEMS = List.of(
-//            ModItems.HOLONET
+            ModItems.HOLONET
 
     );
 

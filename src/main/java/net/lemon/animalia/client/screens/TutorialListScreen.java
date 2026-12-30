@@ -186,8 +186,8 @@ public class TutorialListScreen extends Screen {
         return super.mouseScrolled(mouseX, mouseY, scrollX, delta);
     }
 
-    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-    }
+    @Override
+    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {    }
 
     @Override
     public void onClose() {

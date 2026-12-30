@@ -2,6 +2,7 @@ package net.lemon.animalia.registry;
 
 import net.lemon.animalia.Animalia;
 //import net.lemon.animalia.item.*;
+import net.lemon.animalia.item.HolonetItem;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -37,7 +38,7 @@ public class ModItems {
 ////    public static final DeferredItem<Item> SHARK_EGG = ITEMS.register("shark_egg", () -> new FishEggItem(new Item.Properties()));
 //    public static final DeferredItem<Item> BETTA_FISH_EGG = ITEMS.register("betta_fish_egg", () -> new BettaFishEggItem(new Item.Properties()));
 //    public static final DeferredItem<Item> INSECT_EGG = ITEMS.register("insect_egg", () -> new LandEggItem(new Item.Properties()));
-//    public static final DeferredItem<Item> HOLONET = ITEMS.register("holonet", () -> new HolonetItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> HOLONET = ITEMS.register("holonet", () -> new HolonetItem(new Item.Properties().stacksTo(1)));
 
     //Animal Items
     public static final DeferredItem<Item> AMPHIPOD = ITEMS.register("amphipod", () -> new Item(new Item.Properties()));

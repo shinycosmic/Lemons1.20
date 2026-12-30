@@ -34,8 +34,7 @@ public class ModCreativeModeTabs {
 //                    })
 //                    .build());
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ANIMALIA_MISC = CREATIVE_MODE_TABS.register("animalia_misc",
-//            () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModItems.HOLONET.get()))
-            () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.FILTER_TRAP.get()))
+            () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModItems.HOLONET.get()))
                     .title(Component.translatable("creativetab.animalia_misc"))
                     .displayItems((param, output) -> {
                         AnimaliaMiscTab.displayItems(output);
