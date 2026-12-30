@@ -1,6 +1,8 @@
 package net.lemon.animalia.registry.worldgen;
 
 import net.lemon.animalia.Animalia;
+import net.lemon.animalia.registry.spawning.MobSpawnBiomeModifier;
+import net.lemon.animalia.registry.spawning.ModSpawns;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -41,6 +43,7 @@ public class ModBiomeModifiers {
         addFeature(context, ADD_TERMITE_MOUND, ModPlacedFeatures.TERMITE_MOUND, GenerationStep.Decoration.SURFACE_STRUCTURES, Tags.Biomes.IS_DESERT);
         addFeature(context, ADD_RED_TERMITE_MOUND, ModPlacedFeatures.RED_TERMITE_MOUND, GenerationStep.Decoration.SURFACE_STRUCTURES, BiomeTags.IS_SAVANNA, BiomeTags.IS_BADLANDS);
         addFeature(context, ADD_DEEP_SEA_STATICS, ModPlacedFeatures.DEEP_SEA_STATICS, GenerationStep.Decoration.VEGETAL_DECORATION, BiomeTags.IS_DEEP_OCEAN);
+        addSpawns(context);
 
     }
 
@@ -61,6 +64,15 @@ public class ModBiomeModifiers {
         context.register(key, new BiomeModifiers.AddFeaturesBiomeModifier(
                 sets.size() == 1 ? sets.get(0) : new OrHolderSet<>(sets),
                 HolderSet.direct(featureLookup.getOrThrow(feature)), step));
+    }
+
+    private static void addSpawns(BootstrapContext<BiomeModifier> context) {
+        HolderGetter<Biome> biomeLookup = context.lookup(Registries.BIOME);
+        for (ModSpawns.SpawnEntry entry : ModSpawns.ENTRIES) {
+            context.register(createKey(entry.name()), new MobSpawnBiomeModifier(
+                    entry.selector().resolve(biomeLookup), entry.name(), entry.type().get(),
+                    entry.weight(), entry.minGroup(), entry.maxGroup(), entry.selector().maxTemperature()));
+        }
     }
 
     private static ResourceKey<BiomeModifier> createKey(String name) {

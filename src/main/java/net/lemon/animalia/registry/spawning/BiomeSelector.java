@@ -1,13 +1,13 @@
 package net.lemon.animalia.registry.spawning;
 
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
-import net.neoforged.neoforge.registries.holdersets.AndHolderSet;
-import net.neoforged.neoforge.registries.holdersets.NotHolderSet;
+//import net.neoforged.neoforge.registries.holdersets.AndHolderSet;
+//import net.neoforged.neoforge.registries.holdersets.NotHolderSet;
 import net.neoforged.neoforge.registries.holdersets.OrHolderSet;
 
 import java.util.ArrayList;
@@ -16,8 +16,8 @@ import java.util.List;
 public class BiomeSelector {
     private final List<TagKey<Biome>> tags = new ArrayList<>();
     private final List<ResourceKey<Biome>> biomes = new ArrayList<>();
-    private final List<TagKey<Biome>> excludedTags = new ArrayList<>();
-    private final List<ResourceKey<Biome>> excludedBiomes = new ArrayList<>();
+    //    private final List<TagKey<Biome>> excludedTags = new ArrayList<>();
+//    private final List<ResourceKey<Biome>> excludedBiomes = new ArrayList<>();
     private float maxTemperature = Float.MAX_VALUE;
 
     private BiomeSelector() {
@@ -45,17 +45,17 @@ public class BiomeSelector {
         return this;
     }
 
-    @SafeVarargs
-    public final BiomeSelector not(TagKey<Biome>... tags) {
-        this.excludedTags.addAll(List.of(tags));
-        return this;
-    }
-
-    @SafeVarargs
-    public final BiomeSelector not(ResourceKey<Biome>... biomes) {
-        this.excludedBiomes.addAll(List.of(biomes));
-        return this;
-    }
+//    @SafeVarargs
+//    public final BiomeSelector not(TagKey<Biome>... tags) {
+//        this.excludedTags.addAll(List.of(tags));
+//        return this;
+//    }
+//
+//    @SafeVarargs
+//    public final BiomeSelector not(ResourceKey<Biome>... biomes) {
+//        this.excludedBiomes.addAll(List.of(biomes));
+//        return this;
+//    }
 
     public BiomeSelector colderThan(float temperature) {
         this.maxTemperature = temperature;
@@ -66,23 +66,24 @@ public class BiomeSelector {
         return this.maxTemperature;
     }
 
-    public HolderSet<Biome> resolve(HolderLookup.RegistryLookup<Biome> lookup) {
+    public HolderSet<Biome> resolve(HolderGetter<Biome> lookup) {
         HolderSet<Biome> included = union(lookup, this.tags, this.biomes);
         if (included == null) {
             throw new IllegalStateException("BiomeSelector resolved with no tags or biomes");
         }
-        HolderSet<Biome> excluded = union(lookup, this.excludedTags, this.excludedBiomes);
-        if (excluded == null) {
-            return included;
-        }
-        return new AndHolderSet<>(List.of(included, new NotHolderSet<>(lookup, excluded)));
+//        HolderSet<Biome> excluded = union(lookup, this.excludedTags, this.excludedBiomes);
+//        if (excluded == null) {
+//            return included;
+//        }
+//        return new AndHolderSet<>(List.of(included, new NotHolderSet<>(lookup, excluded)));
+        return included;
     }
 
-    private static HolderSet<Biome> union(HolderLookup.RegistryLookup<Biome> lookup,
+    private static HolderSet<Biome> union(HolderGetter<Biome> lookup,
                                           List<TagKey<Biome>> tags, List<ResourceKey<Biome>> biomes) {
         List<HolderSet<Biome>> parts = new ArrayList<>();
         for (TagKey<Biome> tag : tags) {
-            parts.add(lookup.get(tag).orElseGet(() -> HolderSet.emptyNamed(lookup, tag)));
+            parts.add(lookup.getOrThrow(tag));
         }
         if (!biomes.isEmpty()) {
             List<Holder<Biome>> direct = new ArrayList<>();

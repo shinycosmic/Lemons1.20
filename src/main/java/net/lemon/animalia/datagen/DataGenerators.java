@@ -43,9 +43,7 @@ public class DataGenerators {
 //        generator.addProvider(event.includeServer(), new ModEntityTypeTagGenerator(packOutput, lookupProvider, existingFileHelper));
 
         generator.addProvider(event.includeServer(), new ModGlobalLootModifiersProvider(packOutput, lookupProvider));
-        ModBiomeTagGenerator biomeTagGenerator = generator.addProvider(event.includeServer(),
-                new ModBiomeTagGenerator(packOutput, lookupProvider, existingFileHelper));
-//        generator.addProvider(event.includeServer(), new ModBiomeModifierProvider(packOutput, biomeTagGenerator.contentsGetter()));
+        generator.addProvider(event.includeServer(), new ModBiomeTagGenerator(packOutput, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new ModPoiTypeTagsProvider(packOutput, lookupProvider, existingFileHelper));
 
         generator.addProvider(event.includeServer(), new DatapackBuiltinEntriesProvider(packOutput, lookupProvider, new RegistrySetBuilder()
