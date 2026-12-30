@@ -1,11 +1,10 @@
 package net.lemon.animalia.entity.bases;
 
-import net.lemon.animalia.entity.ai.FindNearestBlockGoal;
 import net.lemon.animalia.entity.ai.FishBreedGoal;
 import net.lemon.animalia.entity.ai.RandomRunGoal;
 import net.lemon.animalia.entity.aimove.AnimaliaSmoothSwimmingMoveControl;
 import net.lemon.animalia.entity.bases.helpers.*;
-//import net.lemon.animalia.item.FishEggItem;
+import net.lemon.animalia.item.FishEggItem;
 import net.lemon.animalia.registry.ModItems;
 import net.lemon.animalia.registry.spawning.ISpawnTime;
 import net.lemon.animalia.registry.spawning.SpawnBand;
@@ -771,13 +770,13 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
     public void spawnChildFromBreeding(ServerLevel level, AnimaliaBreedableWater fish) {
         switch (this.getEggType()) {
             case ITEM_EGG:
-//                this.dropEggItem();
+                this.dropEggItem();
                 break;
             case LIVE_BIRTH:
                 this.giveBirth(level);
                 break;
             case BLOCK_EGG:
-//                this.dropEggItem();
+                this.dropEggItem();
         }
         this.setEatAge(6000);
         fish.setEatAge(6000);
@@ -824,17 +823,17 @@ public abstract class AnimaliaBreedableWater extends WaterAnimal implements GeoE
         return super.mobInteract(player, hand);
     }
 
-//    public Item getEggItem() {
-//        return ModItems.FISH_EGG.get();
-//    }
-//
-//    public void dropEggItem() {
-//        if (this.level().isClientSide) return;
-//
-//        ItemStack egg = new ItemStack(getEggItem());
-//        FishEggItem.setEntity(egg, this.getType());
-//        this.spawnAtLocation(egg);
-//    }
+    public Item getEggItem() {
+        return ModItems.FISH_EGG.get();
+    }
+
+    public void dropEggItem() {
+        if (this.level().isClientSide) return;
+
+        ItemStack egg = new ItemStack(getEggItem());
+        FishEggItem.setEntity(egg, this.getType());
+        this.spawnAtLocation(egg);
+    }
 
     public SpawnBand spawnBand() {
         return SpawnBand.ANY_WATER;

@@ -2,6 +2,7 @@ package net.lemon.animalia.registry;
 
 import net.lemon.animalia.Animalia;
 //import net.lemon.animalia.item.*;
+import net.lemon.animalia.item.FishEggItem;
 import net.lemon.animalia.item.HolonetItem;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
@@ -32,9 +33,9 @@ public class ModItems {
     public static final DeferredItem<Item> COOKED_BIRD = ITEMS.register("cooked_bird", () -> new Item(new Item.Properties().food(Foods.COOKED_CHICKEN)));
 
     //Misc
-//    public static final DeferredItem<Item> FISH_EGG = ITEMS.register("fish_egg", () -> new FishEggItem(new Item.Properties()));
-//    public static final DeferredItem<Item> MOUND_FISH_EGG = ITEMS.register("mound_fish_egg", () -> new FishEggItem(new Item.Properties()));
-//    public static final DeferredItem<Item> AMPHIBIAN_EGG = ITEMS.register("amphibian_egg", () -> new FishEggItem(new Item.Properties()));
+    public static final DeferredItem<Item> FISH_EGG = ITEMS.register("fish_egg", () -> new FishEggItem(new Item.Properties()));
+    public static final DeferredItem<Item> MOUND_FISH_EGG = ITEMS.register("mound_fish_egg", () -> new FishEggItem(new Item.Properties()));
+    public static final DeferredItem<Item> AMPHIBIAN_EGG = ITEMS.register("amphibian_egg", () -> new FishEggItem(new Item.Properties()));
 ////    public static final DeferredItem<Item> SHARK_EGG = ITEMS.register("shark_egg", () -> new FishEggItem(new Item.Properties()));
 //    public static final DeferredItem<Item> BETTA_FISH_EGG = ITEMS.register("betta_fish_egg", () -> new BettaFishEggItem(new Item.Properties()));
 //    public static final DeferredItem<Item> INSECT_EGG = ITEMS.register("insect_egg", () -> new LandEggItem(new Item.Properties()));

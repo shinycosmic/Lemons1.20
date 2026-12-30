@@ -4,11 +4,10 @@ import net.lemon.animalia.config.Config;
 import net.lemon.animalia.entity.ai.FindNearestBlockGoal;
 import net.lemon.animalia.entity.ai.RandomRunGoal;
 import net.lemon.animalia.entity.ai.SleepGoal;
-//import net.lemon.animalia.entity.ai.StayNearEggGoal;
 import net.lemon.animalia.entity.aimove.ClimberMoveControl;
 import net.lemon.animalia.entity.bases.helpers.*;
 import net.lemon.animalia.entity.navigation.ClimberPathNavigation;
-//import net.lemon.animalia.item.FishEggItem;
+import net.lemon.animalia.item.FishEggItem;
 import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.registry.ModItems;
 import net.lemon.animalia.registry.ModTags;
@@ -791,13 +790,13 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     public void birthSelector(AnimaliaEggTypes type, ServerLevel level, @Nullable Animal mate) {
         switch (type) {
             case ITEM_EGG:
-//                this.dropEggItem();
+                this.dropEggItem();
                 break;
             case LIVE_BIRTH:
                 this.giveBirth(level);
                 break;
             case BLOCK_EGG:
-//                this.dropEggItem(); //TODO implement layEggInNest()
+                this.dropEggItem(); //TODO implement layEggInNest()
                 break;
             case ENTITY_EGG:
 //                this.layEggEntity(level, mate);
@@ -925,17 +924,17 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
      * 10/30/2026 - One of these days.... sigh
      * @return
      */
-//    public Item getEggItem() {
-//        return ModItems.FISH_EGG.get();
-//    }
+    public Item getEggItem() {
+        return ModItems.FISH_EGG.get();
+    }
 
-//    public void dropEggItem() {
-//        if (this.level().isClientSide) return;
-//
-//        ItemStack egg = new ItemStack(getEggItem());
-//        FishEggItem.setEntity(egg, this.getType());
-//        this.spawnAtLocation(egg);
-//    }
+    public void dropEggItem() {
+        if (this.level().isClientSide) return;
+
+        ItemStack egg = new ItemStack(getEggItem());
+        FishEggItem.setEntity(egg, this.getType());
+        this.spawnAtLocation(egg);
+    }
 
     @Override
     public boolean canFallInLove() {

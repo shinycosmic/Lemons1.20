@@ -52,10 +52,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.PROCAMBARUS_LUCIFUGUS);
 
         //Misc
-//        simpleItem(ModItems.FISH_EGG);
+        simpleItem(ModItems.FISH_EGG);
 //        simpleItem(ModItems.INSECT_EGG);
-//        simpleItem(ModItems.MOUND_FISH_EGG);
-//        simpleItem(ModItems.AMPHIBIAN_EGG);
+        simpleItem(ModItems.MOUND_FISH_EGG);
+        simpleItem(ModItems.AMPHIBIAN_EGG);
 //        simpleItem(ModItems.BETTA_FISH_EGG);
         simpleItem(ModItems.FISH_FOOD);
         simpleItem(ModItems.HOLONET);

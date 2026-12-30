@@ -495,10 +495,10 @@ public abstract class FishBase extends AnimaliaBreedableWater implements Bucketa
         return super.mobInteract(player, hand);
     }
 
-//    @Override
-//    public Item getEggItem() {
-//        return ModItems.FISH_EGG.get();
-//    }
+    @Override
+    public Item getEggItem() {
+        return ModItems.FISH_EGG.get();
+    }
 
     public static class FishSwimGoal extends RandomSwimmingGoal {
         private final FishBase fish;
