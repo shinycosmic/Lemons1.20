@@ -1,31 +1,31 @@
-//package net.lemon.animalia.registry.spawning;
-//
-//import net.lemon.animalia.registry.ModEntities;
-//import net.lemon.animalia.registry.ModTags;
-//import net.minecraft.tags.BiomeTags;
-//import net.minecraft.world.entity.EntityType;
-//import net.minecraft.world.level.biome.Biomes;
-//import net.neoforged.neoforge.common.Tags;
-//import net.neoforged.neoforge.registries.DeferredHolder;
-//
-//import java.util.ArrayList;
-//import java.util.HashMap;
-//import java.util.List;
-//import java.util.Map;
-//
-//public class ModSpawns {
-//    public static final List<SpawnEntry> ENTRIES = new ArrayList<>();
-//    private static final Map<String, Integer> NAMES = new HashMap<>();
-//
-//    /***
-//     * Parameter definitions:
-//     * Type - the mob to spawn
-//     * weight - a ratio against other mobs in the same biome. more weight = more slots on the wheel to land on
-//     * minGroup/maxGroup - spawning group size
-//     * selector - this is what biomes they spawn in. can be tags and individual biomes.
-//     * The Y level and time based spawns are defined in the entity classes themselves by ActivityTime and SpawnBand
-//     */
-//    static {
+package net.lemon.animalia.registry.spawning;
+
+import net.lemon.animalia.registry.ModEntities;
+import net.lemon.animalia.registry.ModTags;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.biome.Biomes;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class ModSpawns {
+    public static final List<SpawnEntry> ENTRIES = new ArrayList<>();
+    private static final Map<String, Integer> NAMES = new HashMap<>();
+
+    /***
+     * Parameter definitions:
+     * Type - the mob to spawn
+     * weight - a ratio against other mobs in the same biome. more weight = more slots on the wheel to land on
+     * minGroup/maxGroup - spawning group size
+     * selector - this is what biomes they spawn in. can be tags and individual biomes.
+     * The Y level and time based spawns are defined in the entity classes themselves by ActivityTime and SpawnBand
+     */
+    static {
 //        add(ModEntities.DISSOSTICHUS_ELEGINOIDES, 5, 1, 2,
 //                BiomeSelector.in(ModTags.Biomes.POLAR_OCEAN));
 //        add(ModEntities.ELEGINOPS_MACLOVINUS, 8, 1, 3,
@@ -209,15 +209,15 @@
 //                BiomeSelector.in(BiomeTags.IS_BEACH).colderThan(0.5F));
 //        add(ModEntities.EUDYPTES_MOSELEYI, 2, 1, 2,
 //                BiomeSelector.in(BiomeTags.IS_BEACH).colderThan(0.5F));
-//
-//    }
-//
-//    private static void add(DeferredHolder<EntityType<?>, ? extends EntityType<?>> type, int weight, int minGroup, int maxGroup, BiomeSelector selector) {
-//        String base = type.getId().getPath();
-//        int count = NAMES.merge(base, 1, Integer::sum);
-//        String name = count == 1 ? base : base + "_" + count;
-//        ENTRIES.add(new SpawnEntry(name, type, weight, minGroup, maxGroup, selector));
-//    }
-//
-//    public record SpawnEntry(String name, DeferredHolder<EntityType<?>, ? extends EntityType<?>> type, int weight, int minGroup, int maxGroup, BiomeSelector selector) { }
-//}
+
+    }
+
+    private static void add(DeferredHolder<EntityType<?>, ? extends EntityType<?>> type, int weight, int minGroup, int maxGroup, BiomeSelector selector) {
+        String base = type.getId().getPath();
+        int count = NAMES.merge(base, 1, Integer::sum);
+        String name = count == 1 ? base : base + "_" + count;
+        ENTRIES.add(new SpawnEntry(name, type, weight, minGroup, maxGroup, selector));
+    }
+
+    public record SpawnEntry(String name, DeferredHolder<EntityType<?>, ? extends EntityType<?>> type, int weight, int minGroup, int maxGroup, BiomeSelector selector) { }
+}
