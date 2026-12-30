@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public class DiscoveryToast implements Toast {
-    private static final ResourceLocation BACKGROUND = ResourceLocation.withDefaultNamespace("textures/gui/toasts.png");
+    private static final ResourceLocation BACKGROUND = ResourceLocation.withDefaultNamespace("toast/advancement");
     private static final Component TITLE = Component.translatable("toast.wildlifeexplorers.discovered");
     private static final ItemStack ICON = new ItemStack(ModItems.HOLONET.get());
     private final Component entityName;

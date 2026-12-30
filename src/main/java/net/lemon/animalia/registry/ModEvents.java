@@ -29,22 +29,22 @@ import java.util.List;
 @EventBusSubscriber(modid = Animalia.MODID)
 public class ModEvents {
     private static final String HOLONET_GIVEN_TAG = Animalia.MODID + ":holonet_given";
-//    @SubscribeEvent
-//    public static void giveHolonetOnFirstJoin(PlayerEvent.PlayerLoggedInEvent event) {
-//        if (!(event.getEntity() instanceof ServerPlayer player)) {
-//            return;
-//        }
-//        CompoundTag persisted = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-//        if (persisted.getBoolean(HOLONET_GIVEN_TAG) || persisted.getBoolean(Animalia.MODID + ":holonet_given")) {
-//            return;
-//        }
-//        persisted.putBoolean(HOLONET_GIVEN_TAG, true);
-//        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);
-//        ItemStack holonet = new ItemStack(ModItems.HOLONET.get());
-//        if (!player.getInventory().add(holonet)) {
-//            player.drop(holonet, false);
-//        }
-//    }
+    @SubscribeEvent
+    public static void giveHolonetOnFirstJoin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        CompoundTag persisted = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        if (persisted.getBoolean(HOLONET_GIVEN_TAG) || persisted.getBoolean(Animalia.MODID + ":holonet_given")) {
+            return;
+        }
+        persisted.putBoolean(HOLONET_GIVEN_TAG, true);
+        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);
+        ItemStack holonet = new ItemStack(ModItems.HOLONET.get());
+        if (!player.getInventory().add(holonet)) {
+            player.drop(holonet, false);
+        }
+    }
 
 
     @SubscribeEvent
