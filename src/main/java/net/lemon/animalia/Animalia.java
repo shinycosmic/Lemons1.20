@@ -43,6 +43,7 @@ public class Animalia {
         ModLootModifiers.register(modEventBus);
         ModFeatures.register(modEventBus);
         ModVillagers.register(modEventBus);
+        ModAttachments.register(modEventBus);
         AnimaliaSound.register(modEventBus);
 //        BiomeModifiersHandler.register(modEventBus);
 
