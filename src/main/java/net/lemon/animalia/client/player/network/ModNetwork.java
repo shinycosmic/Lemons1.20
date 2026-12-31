@@ -21,7 +21,7 @@ public class ModNetwork {
         registrar.playToClient(DiscoverSpeciesPacket.TYPE, DiscoverSpeciesPacket.STREAM_CODEC, DiscoverSpeciesPacket::handle);
         registrar.playToClient(SyncAllDiscoveriesPacket.TYPE, SyncAllDiscoveriesPacket.STREAM_CODEC, SyncAllDiscoveriesPacket::handle);
         registrar.playToServer(MarkLoadedFirstTimePacket.TYPE, MarkLoadedFirstTimePacket.STREAM_CODEC, MarkLoadedFirstTimePacket::handle);
-//        registrar.playToClient(SyncStickingProjectilePacket.TYPE, SyncStickingProjectilePacket.STREAM_CODEC, SyncStickingProjectilePacket::handle);
+        registrar.playToClient(SyncStickingProjectilePacket.TYPE, SyncStickingProjectilePacket.STREAM_CODEC, SyncStickingProjectilePacket::handle);
     }
 
     public static void sendToPlayer(ServerPlayer player, CustomPacketPayload packet) {
