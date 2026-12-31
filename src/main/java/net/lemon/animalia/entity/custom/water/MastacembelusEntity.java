@@ -1,7 +1,6 @@
 //package net.lemon.animalia.entity.custom.water;
 //
 //import net.lemon.animalia.entity.ai.FishHideGoal;
-//import net.lemon.animalia.entity.aimove.BottomDwellingMoveHelperController;
 //import net.lemon.animalia.entity.bases.BottomWalkerSwimmerBase;
 //import net.lemon.animalia.entity.bases.helpers.ActivityTime;
 //import net.lemon.animalia.entity.bases.AnimaliaBreedableWater;
@@ -33,7 +32,7 @@
 //
 //    public MastacembelusEntity(EntityType<? extends FishBase> entityType, Level level) {
 //        super(entityType, level);
-//        this.moveControl = new BottomDwellingMoveHelperController(this);
+//        this.moveControl = new BottomDwellingMoveControl(this);
 //    }
 //
 //    @Override

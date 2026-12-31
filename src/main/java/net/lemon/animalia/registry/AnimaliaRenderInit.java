@@ -1,25 +1,38 @@
 package net.lemon.animalia.registry;
 
+import net.lemon.animalia.Animalia;
 import net.lemon.animalia.entity.bases.helpers.AnimaliaEntityEggVar;
+import net.lemon.animalia.entity.bases.helpers.ISizeMult;
+import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.lemon.animalia.entity.render.*;
+import net.lemon.animalia.entity.render.AnimaliaCustomRenderer;
 import net.lemon.animalia.entity.render.bases.AnimaliaGenericEggRenderer;
-import net.lemon.animalia.entity.render.land.*;
-import net.lemon.animalia.entity.render.water.*;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import software.bernie.geckolib.animatable.GeoAnimatable;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class AnimaliaRenderInit {
+    private static final Map<EntityType<?>, Assets> FILES = new HashMap<>();
+
     public static void init() {
         //put render initializers here
         for (AnimaliaEntityEggVar variant : AnimaliaEntityEggVar.values()) {
             EntityRenderers.register(variant.getType(), AnimaliaGenericEggRenderer::new);
         }
 
-//        EntityRenderers.register(ModEntities.DISSOSTICHUS_ELEGINOIDES.get(), ChileanSeaBassRenderer::new);
-//        EntityRenderers.register(ModEntities.ELEGINOPS_MACLOVINUS.get(), EleginopsMaclovinusRenderer::new);
-//        EntityRenderers.register(ModEntities.PSEUDAPHRITIS_URVILLII.get(), PseudaphritisUrvilliiRenderer::new);
+        creature(ModEntities.DISSOSTICHUS_ELEGINOIDES).geo("chileanseabass").texture("chileanseabass").anim("notothen").baby("babynotothen", "babygenericnotothen");
+        creature(ModEntities.ELEGINOPS_MACLOVINUS).model("eleginops").texture("eleginops").baby("babynotothen", "babygenericnotothen");
+        //        EntityRenderers.register(ModEntities.PSEUDAPHRITIS_URVILLII.get(), PseudaphritisUrvilliiRenderer::new);
 //        EntityRenderers.register(ModEntities.BETTA_SPLENDENS.get(), BettaSplendensRenderer::new);
-//        EntityRenderers.register(ModEntities.PERCOPHIS_BRASILIENSIS.get(), PercophisBrasiliensisRenderer::new);
-//        EntityRenderers.register(ModEntities.SYNBRANCHUS_MARMORATUS.get(), SynbranchusMarmoratusRenderer::new);
+        creature(ModEntities.PERCOPHIS_BRASILIENSIS).geo("percophisbrasiliensis").anim("percophis").baby("babynotothen", "babygenericnotothen");
+        //        EntityRenderers.register(ModEntities.SYNBRANCHUS_MARMORATUS.get(), SynbranchusMarmoratusRenderer::new);
 //        EntityRenderers.register(ModEntities.CHAUDHURIA_CAUDATA.get(), ChaudhuriaCaudataRenderer::new);
 //        EntityRenderers.register(ModEntities.MASTACEMBELUS_ERYTHROTAENIA.get(), MastacembelusErythrotaeniaRenderer::new);
 //        EntityRenderers.register(ModEntities.MASTACEMBELUS_ARMATUS.get(), MastacembelusArmatusRenderer::new);
@@ -90,12 +103,12 @@ public class AnimaliaRenderInit {
 //        EntityRenderers.register(ModEntities.SARDINA_PILCHARDUS.get(), SardineRenderer::new);
 //        EntityRenderers.register(ModEntities.CONGIOPODUS_TORVUS.get(), CongiopodusTorvusRenderer::new);
 //        EntityRenderers.register(ModEntities.TAUTOGA_ONITIS.get(), TautogaOnitisRenderer::new);
-//
+
 //        //Land
 //        EntityRenderers.register(ModEntities.SMUTSIA_GIGANTEA.get(), SmutsiaGiganteaRenderer::new);
 //        EntityRenderers.register(ModEntities.HYEMOSCHUS_AQUATICUS.get(), HyemoschusAquaticusRenderer::new);
-//        EntityRenderers.register(ModEntities.CROSSARCHUS_OBSCURUS.get(), CrossarchusRenderer::new);
-//        EntityRenderers.register(ModEntities.CROSSARCHUS_PLATYCEPHALUS.get(), CrossarchusRenderer::new);
+        creature(ModEntities.CROSSARCHUS_OBSCURUS).model("crossarchus").baby("babymongoose", "babymongoose");
+        creature(ModEntities.CROSSARCHUS_PLATYCEPHALUS).model("crossarchus").baby("babymongoose", "babymongoose");
 //        EntityRenderers.register(ModEntities.MUNTIACUS_MUNTJAK.get(), MuntiacusMuntjakRenderer::new);
 //        EntityRenderers.register(ModEntities.MOSCHUS_MOSCHIFERUS.get(), MoschusMoschiferusRenderer::new);
 //        EntityRenderers.register(ModEntities.ELAPHODUS_CEPHALOPHUS.get(), ElaphodusCephalophusRenderer::new);
@@ -103,7 +116,7 @@ public class AnimaliaRenderInit {
 //        EntityRenderers.register(ModEntities.GALICTIS_VITTATA.get(), GalictisRenderer::new);
 //        EntityRenderers.register(ModEntities.AILURUS_FULGENS.get(), AilurusFulgensRenderer::new);
 //        EntityRenderers.register(ModEntities.HYSTRIX_CRISTATA.get(), HystrixCristataRenderer::new);
-//        EntityRenderers.register(ModEntities.INVERSOTYPHLUS_AMMIRANDUS.get(), MillipedeRenderer::new);
+        creature(ModEntities.INVERSOTYPHLUS_AMMIRANDUS);
 //        EntityRenderers.register(ModEntities.EUDYPTULA_MINOR.get(), PenguinRenderer::new);
 //        EntityRenderers.register(ModEntities.EUDYPTES_MOSELEYI.get(), PenguinRenderer::new);
 
@@ -111,5 +124,81 @@ public class AnimaliaRenderInit {
         EntityRenderers.register(ModEntities.WATER_SPIT.get(), WaterSpitRenderer::new);
         EntityRenderers.register(ModEntities.QUILL.get(), QuillRenderer::new);
 
+    }
+
+    public static Assets assets(Entity entity) {
+        return FILES.get(entity.getType());
+    }
+
+    private static <T extends LivingEntity & GeoAnimatable & ISizeMult> Assets creature(DeferredHolder<EntityType<?>, EntityType<T>> type) {
+        Assets files = new Assets(type.getId().getPath());
+        FILES.put(type.get(), files);
+        EntityRenderers.register(type.get(), context -> new AnimaliaCustomRenderer<>(context, new AnimaliaCustomModel<>()));
+        return files;
+    }
+
+    public static class Assets {
+        private final String id;
+        private ResourceLocation geo;
+        private ResourceLocation anim;
+        private ResourceLocation texture;
+        private ResourceLocation babyGeo;
+        private ResourceLocation babyAnim;
+        private ResourceLocation babyTexture;
+
+        private Assets(String id) {
+            this.id = id;
+            this.model(id).texture(id);
+        }
+
+        public Assets geo(String name) {
+            this.geo = path("geo/" + name + ".geo.json");
+            return this;
+        }
+
+        public Assets anim(String name) {
+            this.anim = path("animations/" + name + ".animation.json");
+            return this;
+        }
+
+        public Assets texture(String name) {
+            this.texture = path("textures/entity/" + name + ".png");
+            return this;
+        }
+
+        public Assets model(String name) {
+            return this.geo(name).anim(name);
+        }
+
+        public Assets baby(String model) {
+            return this.baby(model, "baby" + this.id);
+        }
+
+        public Assets baby(String model, String texture) {
+            this.babyGeo = path("geo/" + model + ".geo.json");
+            this.babyAnim = path("animations/" + model + ".animation.json");
+            this.babyTexture = path("textures/entity/" + texture + ".png");
+            return this;
+        }
+
+        public ResourceLocation getGeo(Entity entity) {
+            return isBaby(entity) && this.babyGeo != null ? this.babyGeo : this.geo;
+        }
+
+        public ResourceLocation getAnim(Entity entity) {
+            return isBaby(entity) && this.babyAnim != null ? this.babyAnim : this.anim;
+        }
+
+        public ResourceLocation getTexture(Entity entity) {
+            return isBaby(entity) && this.babyTexture != null ? this.babyTexture : this.texture;
+        }
+
+        private static boolean isBaby(Entity entity) {
+            return entity instanceof LivingEntity living && living.isBaby();
+        }
+
+        private static ResourceLocation path(String path) {
+            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, path);
+        }
     }
 }

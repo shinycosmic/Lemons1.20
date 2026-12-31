@@ -1,8 +1,9 @@
 package net.lemon.animalia.entity.model;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
-import net.lemon.animalia.entity.bases.AnimaliaBreedableWater;
 //import net.lemon.animalia.entity.custom.water.RegSchoolingEntity;
+import net.lemon.animalia.registry.AnimaliaRenderInit;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public abstract class AnimaliaCustomModel<T extends Entity & GeoAnimatable> extends GeoModel<T> {
+public class AnimaliaCustomModel<T extends Entity & GeoAnimatable> extends GeoModel<T> {
     //handles animation exit lerping between idles on different controllers
     private static final DataTicket<ExitBlends> EXIT_BLENDS = new DataTicket<>("animalia_exit_blends", ExitBlends.class);
     //handles dynamic tail turns that follow mobs
@@ -37,6 +38,21 @@ public abstract class AnimaliaCustomModel<T extends Entity & GeoAnimatable> exte
 //    protected boolean shouldTailBend(T animatable) {
 //        return animatable instanceof AnimaliaBreedableWater && !(animatable instanceof RegSchoolingEntity);
 //    }
+
+    @Override
+    public ResourceLocation getModelResource(T animatable) {
+        return AnimaliaRenderInit.assets(animatable).getGeo(animatable);
+    }
+
+    @Override
+    public ResourceLocation getTextureResource(T animatable) {
+        return AnimaliaRenderInit.assets(animatable).getTexture(animatable);
+    }
+
+    @Override
+    public ResourceLocation getAnimationResource(T animatable) {
+        return AnimaliaRenderInit.assets(animatable).getAnim(animatable);
+    }
 
     @Override
     public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> animationState) {
