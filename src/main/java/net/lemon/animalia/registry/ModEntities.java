@@ -4,6 +4,8 @@ import net.lemon.animalia.Animalia;
 import net.lemon.animalia.entity.bases.AnimaliaGenericEgg;
 import net.lemon.animalia.entity.custom.land.*;
 import net.lemon.animalia.entity.custom.water.*;
+import net.lemon.animalia.entity.projectiles.QuillProjectile;
+import net.lemon.animalia.entity.projectiles.WaterSpitProjectile;
 import net.lemon.animalia.item.AnimaliaBucketItem;
 import net.lemon.animalia.item.AnimaliaSpawnEggItem;
 import net.lemon.animalia.item.GenericEntityEggItem;
@@ -130,14 +132,14 @@ public class ModEntities {
 
     //Buggies
     public static final DeferredHolder<EntityType<?>, EntityType<MillipedeEntity>> INVERSOTYPHLUS_AMMIRANDUS = registerEntityType("inversotyphlus_ammirandus", MillipedeEntity::new, ModMobCategories.ANIMALIA_INVERTEBRATE, 1f, 0.6f, MillipedeEntity::setAttributes, 0xda8c37, 0x3d2414);
-//
-//
-//
-//    public static final DeferredHolder<EntityType<?>, EntityType<WaterSpitProjectile>> WATER_SPIT = ENTITY_TYPES.register("water_spit",
-//            () -> EntityType.Builder.<WaterSpitProjectile>of(WaterSpitProjectile::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("water_spit"));
-//    public static final DeferredHolder<EntityType<?>, EntityType<QuillProjectile>> QUILL = ENTITY_TYPES.register("quill",
-//            () -> EntityType.Builder.<QuillProjectile>of(QuillProjectile::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build("quill"));
-//
+
+
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WaterSpitProjectile>> WATER_SPIT = ENTITY_TYPES.register("water_spit",
+            () -> EntityType.Builder.<WaterSpitProjectile>of(WaterSpitProjectile::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("water_spit"));
+    public static final DeferredHolder<EntityType<?>, EntityType<QuillProjectile>> QUILL = ENTITY_TYPES.register("quill",
+            () -> EntityType.Builder.<QuillProjectile>of(QuillProjectile::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build("quill"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<AnimaliaGenericEgg>> MEDIUM_EGG = registerEggType("medium_egg", 0.3f, 0.4f);
 
     //Supplier Helper Methods
