@@ -60,7 +60,7 @@ public class Animalia {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-//        HolonetSetup.init();
+        HolonetSetup.init();
     }
 
     // Add the example block item to the building blocks tab

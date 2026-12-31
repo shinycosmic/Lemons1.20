@@ -1,13 +1,13 @@
-//package net.lemon.animalia.registry;
-//
-//import net.lemon.animalia.entity.custom.land.*;
-//import net.lemon.animalia.entity.custom.water.*;
-//
-//public class HolonetSetup {
-//
-//    public static void init() {
-//        //Fish
-//        ToothfishEntity.registerHolonet();
+package net.lemon.animalia.registry;
+
+import net.lemon.animalia.entity.custom.land.*;
+import net.lemon.animalia.entity.custom.water.*;
+
+public class HolonetSetup {
+
+    public static void init() {
+        //Fish
+        ToothfishEntity.registerHolonet();
 //        CongolliEntity.registerHolonet();
 //        BettaEntity.registerHolonet();
 //        SynbranchusEntity.registerHolonet();
@@ -29,14 +29,14 @@
 //        HeterocongerEntity.registerHolonet();
 //        SpinnerSharkEntity.registerHolonet();
 //        TautogaEntity.registerHolonet();
-//
-//        //Field
+
+        //Field
 //        CrayfishEntity.registerHolonet();
 //        WalkingCrustaceanEntity.registerHolonet();
 //        PangolinEntity.registerHolonet();
 //        HyemoschusEntity.registerHolonet();
 //        PelagicInvertSwimmerEntity.registerHolonet();
-//        CrossarchusEntity.registerHolonet();
+        CrossarchusEntity.registerHolonet();
 //        MuntiacusEntity.registerHolonet();
 //        MoschusEntity.registerHolonet();
 //        ElaphodusEntity.registerHolonet();
@@ -44,8 +44,8 @@
 //        GalictisEntity.registerHolonet();
 //        AilurusFulgensEntity.registerHolonet();
 //        HystrixCristataEntity.registerHolonet();
-//        MillipedeEntity.registerHolonet();
+        MillipedeEntity.registerHolonet();
 //        PenguinEntity.registerHolonet();
-//
-//    }
-//}
+
+    }
+}

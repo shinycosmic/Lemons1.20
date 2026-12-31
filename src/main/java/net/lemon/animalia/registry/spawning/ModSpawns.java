@@ -26,14 +26,14 @@ public class ModSpawns {
      * The Y level and time based spawns are defined in the entity classes themselves by ActivityTime and SpawnBand
      */
     static {
-//        add(ModEntities.DISSOSTICHUS_ELEGINOIDES, 5, 1, 2,
-//                BiomeSelector.in(ModTags.Biomes.POLAR_OCEAN));
-//        add(ModEntities.ELEGINOPS_MACLOVINUS, 8, 1, 3,
-//                BiomeSelector.in(Biomes.FROZEN_RIVER, Biomes.SNOWY_BEACH));
+        add(ModEntities.DISSOSTICHUS_ELEGINOIDES, 5, 1, 2,
+                BiomeSelector.in(ModTags.Biomes.POLAR_OCEAN));
+        add(ModEntities.ELEGINOPS_MACLOVINUS, 8, 1, 3,
+                BiomeSelector.in(Biomes.FROZEN_RIVER, Biomes.SNOWY_BEACH));
 //        add(ModEntities.PSEUDAPHRITIS_URVILLII, 8, 1, 2,
 //                BiomeSelector.in(Biomes.FROZEN_RIVER));
-//        add(ModEntities.PERCOPHIS_BRASILIENSIS, 6, 1, 2,
-//                BiomeSelector.in(Biomes.LUKEWARM_OCEAN, Biomes.COLD_OCEAN));
+        add(ModEntities.PERCOPHIS_BRASILIENSIS, 6, 1, 2,
+                BiomeSelector.in(Biomes.LUKEWARM_OCEAN, Biomes.COLD_OCEAN));
 //        add(ModEntities.POGONOPHRYNE_MARMORATA, 4, 1, 1,
 //                BiomeSelector.in(ModTags.Biomes.POLAR_OCEAN));
 //        add(ModEntities.CHAENOCEPHALUS_ACERATUS, 6, 1, 2,
@@ -185,10 +185,10 @@ public class ModSpawns {
 //                BiomeSelector.in(BiomeTags.IS_SAVANNA));
 //        add(ModEntities.HYEMOSCHUS_AQUATICUS, 2, 1, 1,
 //                BiomeSelector.in(BiomeTags.IS_JUNGLE));
-//        add(ModEntities.CROSSARCHUS_PLATYCEPHALUS, 3, 1, 4,
-//                BiomeSelector.in(BiomeTags.IS_JUNGLE));
-//        add(ModEntities.CROSSARCHUS_OBSCURUS, 3, 1, 3,
-//                BiomeSelector.in(BiomeTags.IS_SAVANNA));
+        add(ModEntities.CROSSARCHUS_PLATYCEPHALUS, 3, 1, 4,
+                BiomeSelector.in(BiomeTags.IS_JUNGLE));
+        add(ModEntities.CROSSARCHUS_OBSCURUS, 3, 1, 3,
+                BiomeSelector.in(BiomeTags.IS_SAVANNA));
 //        add(ModEntities.MUNTIACUS_MUNTJAK, 2, 1, 3,
 //                BiomeSelector.in(BiomeTags.IS_JUNGLE));
 //        add(ModEntities.MOSCHUS_MOSCHIFERUS, 2, 1, 2,
@@ -203,8 +203,8 @@ public class ModSpawns {
 //                BiomeSelector.in(Biomes.BAMBOO_JUNGLE));
 //        add(ModEntities.HYSTRIX_CRISTATA, 2, 1, 3,
 //                BiomeSelector.in(BiomeTags.IS_SAVANNA));
-//        add(ModEntities.INVERSOTYPHLUS_AMMIRANDUS, 2, 1, 1,
-//                BiomeSelector.in(BiomeTags.IS_OVERWORLD));
+        add(ModEntities.INVERSOTYPHLUS_AMMIRANDUS, 2, 1, 1,
+                BiomeSelector.in(BiomeTags.IS_OVERWORLD));
 //        add(ModEntities.EUDYPTULA_MINOR, 2, 1, 2,
 //                BiomeSelector.in(BiomeTags.IS_BEACH).colderThan(0.5F));
 //        add(ModEntities.EUDYPTES_MOSELEYI, 2, 1, 2,

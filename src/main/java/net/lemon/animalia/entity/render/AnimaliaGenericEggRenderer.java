@@ -1,4 +1,4 @@
-package net.lemon.animalia.entity.render.bases;
+package net.lemon.animalia.entity.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.lemon.animalia.entity.bases.AnimaliaGenericEgg;
