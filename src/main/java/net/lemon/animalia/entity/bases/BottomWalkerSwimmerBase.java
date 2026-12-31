@@ -15,7 +15,6 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.control.*;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
@@ -207,9 +206,9 @@ public abstract class BottomWalkerSwimmerBase extends FishBase {
                 this.navigation.stop();
             }
         }
-        else if((!(this.moveControl instanceof BottomWalkMoveController))
+        else if((!(this.moveControl instanceof BottomWalkMoveControl))
             || (!(this.navigation instanceof WaterBottomPathNavigation))) {
-            this.moveControl = new BottomWalkMoveController();
+            this.moveControl = new BottomWalkMoveControl();
             this.navigation = new WaterBottomPathNavigation(this, this.level());
             this.navigation.stop();
         }
@@ -296,10 +295,10 @@ public abstract class BottomWalkerSwimmerBase extends FishBase {
         }
     }
 
-    public class BottomWalkMoveController extends MoveControl {
+    public class BottomWalkMoveControl extends MoveControl {
         private final BottomWalkerSwimmerBase mob = BottomWalkerSwimmerBase.this;
 
-        public BottomWalkMoveController() {
+        public BottomWalkMoveControl() {
             super(BottomWalkerSwimmerBase.this);
         }
 

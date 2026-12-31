@@ -3,14 +3,12 @@ package net.lemon.animalia.entity.aimove;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3d;
 
-public class PelagicMoveHelperController extends SmoothSwimmingMoveControl {
+public class PelagicMoveControl extends SmoothSwimmingMoveControl {
     private final Mob fish;
-    public PelagicMoveHelperController(Mob mob) {
+    public PelagicMoveControl(Mob mob) {
         super(mob, 85, 10, 0.1F, 0.5F, false);
         this.fish = mob;
     }

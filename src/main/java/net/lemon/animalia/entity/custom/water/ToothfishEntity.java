@@ -2,7 +2,7 @@ package net.lemon.animalia.entity.custom.water;
 
 import net.lemon.animalia.entity.ai.BottomDwellingGoal;
 import net.lemon.animalia.entity.ai.FishFrySwimmingGoal;
-import net.lemon.animalia.entity.aimove.BottomDwellingMoveHelperController;
+import net.lemon.animalia.entity.aimove.BottomDwellingMoveControl;
 import net.lemon.animalia.entity.bases.helpers.ActivityTime;
 import net.lemon.animalia.entity.bases.FishBase;
 import net.lemon.animalia.registry.ModEntities;
@@ -25,15 +25,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
 
 public class ToothfishEntity extends FishBase implements GeoEntity, Scannable {
 
 
     public ToothfishEntity(EntityType<? extends FishBase> entityType, Level level) {
         super(entityType, level);
-        this.moveControl = new BottomDwellingMoveHelperController(this);
+        this.moveControl = new BottomDwellingMoveControl(this);
     }
 
     @Override

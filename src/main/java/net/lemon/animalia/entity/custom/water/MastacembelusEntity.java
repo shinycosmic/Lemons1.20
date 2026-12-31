@@ -1,7 +1,7 @@
 package net.lemon.animalia.entity.custom.water;
 
 import net.lemon.animalia.entity.ai.FishHideGoal;
-import net.lemon.animalia.entity.aimove.BottomDwellingMoveHelperController;
+import net.lemon.animalia.entity.aimove.BottomDwellingMoveControl;
 import net.lemon.animalia.entity.bases.BottomWalkerSwimmerBase;
 import net.lemon.animalia.entity.bases.helpers.ActivityTime;
 import net.lemon.animalia.entity.bases.AnimaliaBreedableWater;
@@ -22,8 +22,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.*;
 
 public class MastacembelusEntity extends BottomWalkerSwimmerBase implements GeoEntity, Scannable {
@@ -33,7 +31,7 @@ public class MastacembelusEntity extends BottomWalkerSwimmerBase implements GeoE
 
     public MastacembelusEntity(EntityType<? extends FishBase> entityType, Level level) {
         super(entityType, level);
-        this.moveControl = new BottomDwellingMoveHelperController(this);
+        this.moveControl = new BottomDwellingMoveControl(this);
     }
 
     @Override
