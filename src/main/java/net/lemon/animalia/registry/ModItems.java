@@ -1,10 +1,7 @@
 package net.lemon.animalia.registry;
 
 import net.lemon.animalia.Animalia;
-//import net.lemon.animalia.item.*;
-import net.lemon.animalia.item.FishEggItem;
-import net.lemon.animalia.item.HolonetItem;
-import net.lemon.animalia.item.LandEggItem;
+import net.lemon.animalia.item.*;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;

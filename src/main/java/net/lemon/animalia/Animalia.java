@@ -78,7 +78,7 @@ public class Animalia {
     public static class ClientModEvents {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
-//            AnimaliaRenderInit.init();
+            AnimaliaRenderInit.init();
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.FILTER_TRAP.get(), RenderType.cutout());
 
             if(CURIOS) {

@@ -799,7 +799,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
                 this.dropEggItem(); //TODO implement layEggInNest()
                 break;
             case ENTITY_EGG:
-//                this.layEggEntity(level, mate);
+                this.layEggEntity(level, mate);
                 break;
         }
     }
@@ -834,9 +834,9 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         }
     }
 
-//    public AnimaliaEntityEggVar getEggVariant() {
-//        return AnimaliaEntityEggVar.MEDIUM;
-//    }
+    public AnimaliaEntityEggVar getEggVariant() {
+        return AnimaliaEntityEggVar.MEDIUM;
+    }
 
     public int hatchTicks() {
         return 12000;
@@ -844,20 +844,20 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
 
     public boolean guardsEgg() {return false;}
 
-//    public void layEggEntity(ServerLevel level, @Nullable Animal mate) {
-//        AnimaliaGenericEgg egg = this.getEggVariant().getType().create(level);
-//        if (egg == null) return;
-//
-//        egg.setSpecies(this.getType());
-//        egg.setHatchTicks(this.hatchTicks());
-//        egg.setSize(this.eggSize());
-//        egg.setGuardian(this.getUUID());
-//        Vec3 pos = this.position().add(Vec3.directionFromRotation(0.0F, this.yBodyRot).scale((this.getBbWidth() + egg.getBbWidth()) / 2.0D));
-//        if (!this.canLayAt(BlockPos.containing(pos))) pos = this.position();
-//        egg.moveTo(pos.x, pos.y, pos.z, this.random.nextFloat() * 360.0F, 0.0F);
-//        level.addFreshEntity(egg);
-//        this.giveXp(level);
-//    }
+    public void layEggEntity(ServerLevel level, @Nullable Animal mate) {
+        AnimaliaGenericEgg egg = this.getEggVariant().getType().create(level);
+        if (egg == null) return;
+
+        egg.setSpecies(this.getType());
+        egg.setHatchTicks(this.hatchTicks());
+        egg.setSize(this.eggSize());
+        egg.setGuardian(this.getUUID());
+        Vec3 pos = this.position().add(Vec3.directionFromRotation(0.0F, this.yBodyRot).scale((this.getBbWidth() + egg.getBbWidth()) / 2.0D));
+        if (!this.canLayAt(BlockPos.containing(pos))) pos = this.position();
+        egg.moveTo(pos.x, pos.y, pos.z, this.random.nextFloat() * 360.0F, 0.0F);
+        level.addFreshEntity(egg);
+        this.giveXp(level);
+    }
 
     public Animal pickEggGuardian(@Nullable Animal mate) {
         if (mate == null) return this;

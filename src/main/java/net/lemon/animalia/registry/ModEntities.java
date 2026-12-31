@@ -3,6 +3,7 @@ package net.lemon.animalia.registry;
 import net.lemon.animalia.Animalia;
 //import net.lemon.animalia.entity.bases.AnimaliaGenericEgg;
 //import net.lemon.animalia.entity.custom.water.ProteusEntity;
+import net.lemon.animalia.entity.bases.AnimaliaGenericEgg;
 import net.lemon.animalia.entity.custom.land.*;
 import net.lemon.animalia.entity.custom.water.*;
 //import net.lemon.animalia.entity.projectiles.QuillProjectile;
@@ -10,6 +11,7 @@ import net.lemon.animalia.entity.custom.water.*;
 //import net.lemon.animalia.item.AnimaliaBucketItem;
 //import net.lemon.animalia.item.AnimaliaSpawnEggItem;
 //import net.lemon.animalia.item.GenericEntityEggItem;
+import net.lemon.animalia.item.GenericEntityEggItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.*;
@@ -141,7 +143,7 @@ public class ModEntities {
 //    public static final DeferredHolder<EntityType<?>, EntityType<QuillProjectile>> QUILL = ENTITY_TYPES.register("quill",
 //            () -> EntityType.Builder.<QuillProjectile>of(QuillProjectile::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build("quill"));
 //
-//    public static final DeferredHolder<EntityType<?>, EntityType<AnimaliaGenericEgg>> MEDIUM_EGG = registerEggType("medium_egg", 0.3f, 0.4f);
+    public static final DeferredHolder<EntityType<?>, EntityType<AnimaliaGenericEgg>> MEDIUM_EGG = registerEggType("medium_egg", 0.3f, 0.4f);
 
     //Supplier Helper Methods
     public static <T extends Mob> DeferredHolder<EntityType<?>, EntityType<T>> registerEntityType
@@ -162,12 +164,12 @@ public class ModEntities {
         return type;
     }
 
-//    public static DeferredHolder<EntityType<?>, EntityType<AnimaliaGenericEgg>> registerEggType(String name, float width, float height) {
-//        DeferredHolder<EntityType<?>, EntityType<AnimaliaGenericEgg>> type = ENTITY_TYPES.register(name, () -> EntityType.Builder.<AnimaliaGenericEgg>of(AnimaliaGenericEgg::new, MobCategory.MISC).sized(width, height).build(name));
-//        ATTRIBUTE_SUPPLIERS.put(type, AnimaliaGenericEgg::setAttributes);
-//        EGG_ITEM_MAP.put(name, EGG_ITEMS.register(name, () -> new GenericEntityEggItem(type, new Item.Properties().stacksTo(1))));
-//        return type;
-//    }
+    public static DeferredHolder<EntityType<?>, EntityType<AnimaliaGenericEgg>> registerEggType(String name, float width, float height) {
+        DeferredHolder<EntityType<?>, EntityType<AnimaliaGenericEgg>> type = ENTITY_TYPES.register(name, () -> EntityType.Builder.<AnimaliaGenericEgg>of(AnimaliaGenericEgg::new, MobCategory.MISC).sized(width, height).build(name));
+        ATTRIBUTE_SUPPLIERS.put(type, AnimaliaGenericEgg::setAttributes);
+        EGG_ITEM_MAP.put(name, EGG_ITEMS.register(name, () -> new GenericEntityEggItem(type, new Item.Properties().stacksTo(1))));
+        return type;
+    }
 
     //These should not need to be touched
     public static void register(IEventBus eventBus) {
