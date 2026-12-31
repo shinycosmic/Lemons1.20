@@ -8,6 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -26,13 +27,13 @@ public class ModCreativeModeTabs {
                     })
                     .build());
 
-//    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ANIMALIA_MOBS = CREATIVE_MODE_TABS.register("animalia_mobs",
-//            () -> CreativeModeTab.builder().icon(() -> new ItemStack(Objects.requireNonNull(ForgeSpawnEggItem.fromEntityType(ModEntities.CHAENOCEPHALUS_ACERATUS.get()))))
-//                    .title(Component.translatable("creativetab.animalia_mobs"))
-//                    .displayItems((param, output) -> {
-//                        AnimaliaMobsTab.displayItems(output);
-//                    })
-//                    .build());
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ANIMALIA_MOBS = CREATIVE_MODE_TABS.register("animalia_mobs",
+            () -> CreativeModeTab.builder().icon(() -> new ItemStack(Objects.requireNonNull(SpawnEggItem.byId(ModEntities.DISSOSTICHUS_ELEGINOIDES.get()))))
+                    .title(Component.translatable("creativetab.animalia_mobs"))
+                    .displayItems((param, output) -> {
+                        AnimaliaMobsTab.displayItems(output);
+                    })
+                    .build());
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ANIMALIA_MISC = CREATIVE_MODE_TABS.register("animalia_misc",
             () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModItems.HOLONET.get()))
                     .title(Component.translatable("creativetab.animalia_misc"))

@@ -1,16 +1,11 @@
 package net.lemon.animalia.registry;
 
 import net.lemon.animalia.Animalia;
-//import net.lemon.animalia.entity.bases.AnimaliaGenericEgg;
-//import net.lemon.animalia.entity.custom.water.ProteusEntity;
 import net.lemon.animalia.entity.bases.AnimaliaGenericEgg;
 import net.lemon.animalia.entity.custom.land.*;
 import net.lemon.animalia.entity.custom.water.*;
-//import net.lemon.animalia.entity.projectiles.QuillProjectile;
-//import net.lemon.animalia.entity.projectiles.WaterSpitProjectile;
-//import net.lemon.animalia.item.AnimaliaBucketItem;
-//import net.lemon.animalia.item.AnimaliaSpawnEggItem;
-//import net.lemon.animalia.item.GenericEntityEggItem;
+import net.lemon.animalia.item.AnimaliaBucketItem;
+import net.lemon.animalia.item.AnimaliaSpawnEggItem;
 import net.lemon.animalia.item.GenericEntityEggItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
@@ -150,17 +145,17 @@ public class ModEntities {
     (String name, EntityType.EntityFactory<T> factory, MobCategory category, float width, float height, Supplier<AttributeSupplier> attributes, int eggBc, int eggHc) {
         DeferredHolder<EntityType<?>, EntityType<T>> type = ENTITY_TYPES.register(name, () -> EntityType.Builder.of(factory, category).sized(width, height).build(name));
         ATTRIBUTE_SUPPLIERS.put(type, attributes);
-//        SPAWN_EGGS.register(name + "_spawn_egg", () -> new AnimaliaSpawnEggItem(type, eggBc, eggHc, new Item.Properties()));
+        SPAWN_EGGS.register(name + "_spawn_egg", () -> new AnimaliaSpawnEggItem(type, eggBc, eggHc, new Item.Properties()));
         return type;
     }
 
     public static <T extends Mob> DeferredHolder<EntityType<?>, EntityType<T>> registerEntityType
             (String name, EntityType.EntityFactory<T> factory, MobCategory category, float width, float height, Supplier<AttributeSupplier> attributes, int eggBc, int eggHc, boolean bucketable) {
         DeferredHolder<EntityType<?>, EntityType<T>> type = registerEntityType(name, factory, category, width, height, attributes, eggBc, eggHc);
-//        if(bucketable) {
-//            DeferredHolder<Item, Item> bucket = registerBucket(name + "_bucket", type);
-//            BUCKET_MAP.put(name, bucket);
-//        }
+        if(bucketable) {
+            DeferredHolder<Item, Item> bucket = registerBucket(name + "_bucket", type);
+            BUCKET_MAP.put(name, bucket);
+        }
         return type;
     }
 
@@ -179,9 +174,9 @@ public class ModEntities {
         EGG_ITEMS.register(eventBus);
     }
 
-//    public static DeferredHolder<Item, Item> registerBucket(String name, Supplier<? extends EntityType<?>> type) {
-//        return BUCKETS.register(name, () -> new AnimaliaBucketItem(type, () -> Fluids.WATER, () -> SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
-//    }
+    public static DeferredHolder<Item, Item> registerBucket(String name, Supplier<? extends EntityType<?>> type) {
+        return BUCKETS.register(name, () -> new AnimaliaBucketItem(type.get(), Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+    }
 
 
 }
