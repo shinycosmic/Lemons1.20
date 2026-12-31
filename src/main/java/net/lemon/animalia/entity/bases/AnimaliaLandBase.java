@@ -4,6 +4,7 @@ import net.lemon.animalia.config.Config;
 import net.lemon.animalia.entity.ai.FindNearestBlockGoal;
 import net.lemon.animalia.entity.ai.RandomRunGoal;
 import net.lemon.animalia.entity.ai.SleepGoal;
+import net.lemon.animalia.entity.ai.StayNearEggGoal;
 import net.lemon.animalia.entity.aimove.ClimberMoveControl;
 import net.lemon.animalia.entity.bases.helpers.*;
 import net.lemon.animalia.entity.navigation.ClimberPathNavigation;
@@ -152,7 +153,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
         this.goalSelector.addGoal(1, new BreedGoal(this, 1.15D));
         this.goalSelector.addGoal(2, new SpawnChildGoal(this, 1.0D, 12));
         this.goalSelector.addGoal(2, new SleepGoal(this));
-//        if (this.guardsEgg()) this.goalSelector.addGoal(3, new StayNearEggGoal(this, 1.0D));
+        if (this.guardsEgg()) this.goalSelector.addGoal(3, new StayNearEggGoal(this, 1.0D));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.0D, this.foodIngredients(), false));
         if (this.babyFollowsParent()) this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.25D));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0D));
