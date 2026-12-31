@@ -22,8 +22,8 @@ public abstract class LandInsectBase extends AnimaliaLandBase{
         return AnimaliaEggTypes.ITEM_EGG;
     }
 
-//    @Override
-//    public Item getEggItem() {
-//        return ModItems.INSECT_EGG.get();
-//    }
+    @Override
+    public Item getEggItem() {
+        return ModItems.INSECT_EGG.get();
+    }
 }

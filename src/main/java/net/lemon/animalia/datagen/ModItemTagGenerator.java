@@ -31,7 +31,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         tag(Tags.Items.EGGS).add(ModItems.MOUND_FISH_EGG.get());
 //        tag(Tags.Items.EGGS).add(ModItems.BETTA_FISH_EGG.get());
         tag(Tags.Items.EGGS).add(ModItems.AMPHIBIAN_EGG.get());
-//        tag(Tags.Items.EGGS).add(ModItems.INSECT_EGG.get());
+        tag(Tags.Items.EGGS).add(ModItems.INSECT_EGG.get());
 
         tag(ModTags.Items.TO_COOKED_FISH).add(ModItems.RAW_FISH.get());
         tag(ModTags.Items.TO_COOKED_FISH).add(ModItems.RAW_ICEFISH.get());
