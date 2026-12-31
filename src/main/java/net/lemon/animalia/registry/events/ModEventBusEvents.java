@@ -3,6 +3,7 @@ package net.lemon.animalia.registry.events;
 import net.lemon.animalia.Animalia;
 //import net.lemon.animalia.client.player.capability.StickingProjectilesCapability;
 //import net.lemon.animalia.client.player.capability.StickingProjectilesCapabilityProvider;
+import net.lemon.animalia.client.player.capability.StickingProjectilesCapability;
 import net.lemon.animalia.entity.bases.helpers.IDimorphism;
 import net.lemon.animalia.client.player.capability.HolonetCapability;
 import net.lemon.animalia.client.player.network.DiscoverSpeciesPacket;
@@ -23,11 +24,13 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 @EventBusSubscriber(modid = Animalia.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class ModEventBusEvents {
@@ -45,19 +48,19 @@ public class ModEventBusEvents {
     @EventBusSubscriber(modid = Animalia.MODID, bus = EventBusSubscriber.Bus.GAME)
     public static class ForgeEvents {
 
-//        @SubscribeEvent
-//        public static void tickStickingProjectiles(LivingEvent.LivingTickEvent event) {
-//            if (!event.getEntity().level().isClientSide) {
-//                StickingProjectilesCapability.tick(event.getEntity());
-//            }
-//        }
+        @SubscribeEvent
+        public static void tickStickingProjectiles(EntityTickEvent.Pre event) {
+            if (event.getEntity() instanceof LivingEntity living && !living.level().isClientSide) {
+                StickingProjectilesCapability.tick(living);
+            }
+        }
 
-//        @SubscribeEvent
-//        public static void syncStickingProjectilesOnTrack(PlayerEvent.StartTracking event) {
-//            if (event.getTarget() instanceof LivingEntity target && event.getEntity() instanceof ServerPlayer player) {
-//                StickingProjectilesCapability.syncTo(player, target);
-//            }
-//        }
+        @SubscribeEvent
+        public static void syncStickingProjectilesOnTrack(PlayerEvent.StartTracking event) {
+            if (event.getTarget() instanceof LivingEntity target && event.getEntity() instanceof ServerPlayer player) {
+                StickingProjectilesCapability.syncTo(player, target);
+            }
+        }
 
         @SubscribeEvent
         public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {

@@ -106,9 +106,9 @@ public class AnimaliaRenderInit {
 //        EntityRenderers.register(ModEntities.INVERSOTYPHLUS_AMMIRANDUS.get(), MillipedeRenderer::new);
 //        EntityRenderers.register(ModEntities.EUDYPTULA_MINOR.get(), PenguinRenderer::new);
 //        EntityRenderers.register(ModEntities.EUDYPTES_MOSELEYI.get(), PenguinRenderer::new);
-//
-//
-//        EntityRenderers.register(ModEntities.WATER_SPIT.get(), WaterSpitRenderer::new);
+
+
+        EntityRenderers.register(ModEntities.WATER_SPIT.get(), WaterSpitRenderer::new);
         EntityRenderers.register(ModEntities.QUILL.get(), QuillRenderer::new);
 
     }

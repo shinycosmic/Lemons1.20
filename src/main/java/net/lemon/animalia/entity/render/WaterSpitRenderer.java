@@ -23,11 +23,10 @@ public class WaterSpitRenderer extends EntityRenderer<WaterSpitProjectile> {
     public void render(WaterSpitProjectile entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
         poseStack.pushPose();
 
-        // Billboard - always face the camera
         poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
 
-        float halfSize = 0.125F; // small quad, particle-sized
+        float halfSize = 0.125F;
         VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         PoseStack.Pose pose = poseStack.last();
         Matrix4f matrix = pose.pose();
