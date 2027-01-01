@@ -114,6 +114,7 @@ public class AnimaliaCustomModel<T extends Entity & GeoAnimatable> extends GeoMo
             if (swim != null && (smoothSwim.babySmoothSwim() || !data.isChild())) {
                 swim.setRotX(data.headPitch() * Mth.DEG_TO_RAD);
                 swim.setRotZ(-data.netHeadYaw() * Mth.DEG_TO_RAD / 2);
+                swim.resetStateChanges();
             }
         }
     }
