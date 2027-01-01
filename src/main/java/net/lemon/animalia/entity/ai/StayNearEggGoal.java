@@ -37,13 +37,13 @@ public class StayNearEggGoal extends Goal {
         if (this.egg == null || !this.isMine(this.egg)) {
             return false;
         }
-        double dist = this.mob.distanceToSqr(this.egg);
-        return dist > 9.0D && dist <= 256.0D;
+        return this.mob.distanceToSqr(this.egg) <= 256.0D && !this.mob.getNavigation().isDone();
     }
 
     @Override
     public void start() {
-        this.nextPath = 0;
+        this.nextPath = 10;
+        this.mob.getNavigation().moveTo(this.egg, this.speedMult);
     }
 
     @Override
