@@ -42,8 +42,8 @@ public class AnimaliaRenderInit {
 //        EntityRenderers.register(ModEntities.SINOBDELLA_SINENSIS.get(), SinobdellaSinensisRenderer::new);
 //        EntityRenderers.register(ModEntities.RAKTHAMICHTHYS_INDICUS.get(), RakthamichthysIndicusRenderer::new);
 //        EntityRenderers.register(ModEntities.NEMATISTIUS_PECTORALIS.get(), NematistiusPectoralisRenderer::new);
-//        EntityRenderers.register(ModEntities.TOXOTES_CHATAREUS.get(), ToxotesChatareusRenderer::new);
-//        EntityRenderers.register(ModEntities.POGONOPHRYNE_MARMORATA.get(), PogonophryneMarmorataRenderer::new);
+        creature(ModEntities.TOXOTES_CHATAREUS).baby("babynotothen", "babygenericnotothen");
+        //        EntityRenderers.register(ModEntities.POGONOPHRYNE_MARMORATA.get(), PogonophryneMarmorataRenderer::new);
         creature(ModEntities.CHAENOCEPHALUS_ACERATUS).baby("babynotothen", "babygenericnotothen");
         creature(ModEntities.CYGNODRACO_MAWSONI).baby("babynotothen", "babygenericnotothen");
 //        EntityRenderers.register(ModEntities.SCATOPHAGUS_ARGUS.get(), ScatophagusArgusRenderer::new);
