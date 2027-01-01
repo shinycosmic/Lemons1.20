@@ -64,7 +64,7 @@ public class AnimaliaRenderInit {
 //        EntityRenderers.register(ModEntities.ZEBRASOMA_VELIFER.get(), ZebrasomaVeliferRenderer::new);
 //        EntityRenderers.register(ModEntities.ZEBRASOMA_FLAVESCENS.get(), ZebrasomaFlavescensRenderer::new);
 //        EntityRenderers.register(ModEntities.HYDROCYNUS_GOLIATH.get(), HydrocynusGoliathRenderer::new);
-//        EntityRenderers.register(ModEntities.INDOSTOMUS_PARADOXUS.get(), IndostomusParadoxusRenderer::new);
+        creature(ModEntities.INDOSTOMUS_PARADOXUS);
 //        EntityRenderers.register(ModEntities.AMBLYOPSIS_HOOSIERI.get(), CavefishRenderer::new);
 //        EntityRenderers.register(ModEntities.GITCHAK_NAKANA.get(), CavefishRenderer::new);
 //        EntityRenderers.register(ModEntities.KRYPTOGLANIS_SHAJII.get(), CavefishRenderer::new);

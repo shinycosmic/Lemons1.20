@@ -21,7 +21,7 @@ public class HolonetSetup {
 //        GrazeSchoolingEntity.registerHolonet();
 //        PangasianodonEntity.registerHolonet();
 //        HydrocynusEntity.registerHolonet();
-//        IndostomusEntity.registerHolonet();
+        IndostomusEntity.registerHolonet();
 //        CavefishEntity.registerHolonet();
 //        AenigmachannaEntity.registerHolonet();
 //        SeahorseEntity.registerHolonet();
