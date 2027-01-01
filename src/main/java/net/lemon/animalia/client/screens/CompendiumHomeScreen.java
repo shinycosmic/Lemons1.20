@@ -103,7 +103,9 @@ public class CompendiumHomeScreen extends Screen {
 
     static void renderHelper(GuiGraphics graphics, Scannable.AppName app, ResourceLocation fishBackground, ResourceLocation fieldBackground, int bgX, int bgY, int bgWidth, int bgHeight, ResourceLocation border) {
         ResourceLocation bg = app == Scannable.AppName.FISH ? fishBackground : fieldBackground;
+        RenderSystem.enableBlend();
         graphics.blit(bg, bgX, bgY, 0, 0, bgWidth, bgHeight, bgWidth, (int) (bgHeight *1.6));
+        RenderSystem.disableBlend();
         graphics.blit(border, bgX, bgY, 0, 0, bgWidth, bgHeight, bgWidth, (int) (bgHeight *1.6));
     }
 

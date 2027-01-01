@@ -20,7 +20,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class AnimaliaRenderInit {
-    private static final Map<EntityType<?>, Assets> FILES = new HashMap<>();
+    private static final Map<EntityType<?>, Assets<?>> FILES = new HashMap<>();
 
     public static void init() {
         //put render initializers here
@@ -127,14 +127,18 @@ public class AnimaliaRenderInit {
 
     }
 
-    public static Assets assets(Entity entity) {
+    public static Assets<?> assets(Entity entity) {
         return FILES.get(entity.getType());
     }
 
-    private static <T extends LivingEntity & GeoAnimatable & ISizeMult> Assets creature(DeferredHolder<EntityType<?>, EntityType<T>> type) {
-        Assets files = new Assets(type.getId().getPath());
+    private static <T extends LivingEntity & GeoAnimatable & ISizeMult> Assets<T> creature(DeferredHolder<EntityType<?>, EntityType<T>> type) {
+        Assets<T> files = new Assets<>(type.getId().getPath());
         FILES.put(type.get(), files);
-        EntityRenderers.register(type.get(), context -> new AnimaliaCustomRenderer<>(context, new AnimaliaCustomModel<>()));
+        EntityRenderers.register(type.get(), context -> {
+            AnimaliaCustomRenderer<T> renderer = new AnimaliaCustomRenderer<>(context, new AnimaliaCustomModel<>());
+            files.getLayers().forEach(layer -> renderer.addRenderLayer(layer.apply(renderer)));
+            return renderer;
+        });
         return files;
     }
 }

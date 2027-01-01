@@ -4,9 +4,17 @@ import net.lemon.animalia.Animalia;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import software.bernie.geckolib.animatable.GeoAnimatable;
+import software.bernie.geckolib.renderer.GeoRenderer;
+import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
-public class Assets {
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+
+public class Assets<T extends LivingEntity & GeoAnimatable> {
     private final String id;
+    private final List<Function<GeoRenderer<T>, GeoRenderLayer<T>>> layers = new ArrayList<>();
     private ResourceLocation geo;
     private ResourceLocation anim;
     private ResourceLocation texture;
@@ -19,34 +27,43 @@ public class Assets {
         this.model(id).texture(id);
     }
 
-    public Assets geo(String name) {
+    public Assets<T> geo(String name) {
         this.geo = path("geo/" + name + ".geo.json");
         return this;
     }
 
-    public Assets anim(String name) {
+    public Assets<T> anim(String name) {
         this.anim = path("animations/" + name + ".animation.json");
         return this;
     }
 
-    public Assets texture(String name) {
+    public Assets<T> texture(String name) {
         this.texture = path("textures/entity/" + name + ".png");
         return this;
     }
 
-    public Assets model(String name) {
+    public Assets<T> model(String name) {
         return this.geo(name).anim(name);
     }
 
-    public Assets baby(String model) {
+    public Assets<T> baby(String model) {
         return this.baby(model, "baby" + this.id);
     }
 
-    public Assets baby(String model, String texture) {
+    public Assets<T> baby(String model, String texture) {
         this.babyGeo = path("geo/" + model + ".geo.json");
         this.babyAnim = path("animations/" + model + ".animation.json");
         this.babyTexture = path("textures/entity/" + texture + ".png");
         return this;
+    }
+
+    public Assets<T> layer(Function<GeoRenderer<T>, GeoRenderLayer<T>> layer) {
+        this.layers.add(layer);
+        return this;
+    }
+
+    public List<Function<GeoRenderer<T>, GeoRenderLayer<T>>> getLayers() {
+        return this.layers;
     }
 
     public ResourceLocation getGeo(Entity entity) {

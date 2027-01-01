@@ -282,16 +282,21 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
 
     @Override
     public int pickIdleOfType(PathfinderMob mob, IdleType type) {
-        int[] twitch = this.species.twitchIdles();
-        int[] body = this.species.bodyIdles();
+        int[] twitch = this.babyGate(this.species.twitchIdles());
+        int[] body = this.babyGate(this.species.bodyIdles());
+        int calls = this.isInWater() || this.isBaby() ? 0 : this.species.callLengths().length;
         return switch (type) {
             case TWITCH -> {
-                int pick = this.random.nextInt(twitch.length + (this.isInWater() ? 0 : this.species.callLengths().length));
+                int pick = this.random.nextInt(twitch.length + calls);
                 yield pick < twitch.length ? twitch[pick] : this.getIdleCount() + pick - twitch.length;
             }
             case MOVEMENT_NEGATIVE -> this.isInWater() ? -1 : body[this.random.nextInt(body.length)];
             default -> -1;
         };
+    }
+
+    private int[] babyGate(int[] idles) {
+        return this.isBaby() ? Arrays.stream(idles).filter(id -> id <= 5).toArray() : idles;
     }
 
     @Override

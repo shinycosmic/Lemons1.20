@@ -1,5 +1,6 @@
 package net.lemon.animalia.client.screens;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.lemon.animalia.Animalia;
 import net.lemon.animalia.util.HolonetEntities;
 import net.lemon.animalia.util.Scannable;
@@ -40,7 +41,9 @@ public class HolonetHomeScreen extends Screen {
         int bgX = (this.width - BG_WIDTH) / 2;
         int bgY = (this.height - BG_HEIGHT) / 2;
 
+        RenderSystem.enableBlend();
         graphics.blit(BACKGROUND, bgX, bgY, 0, 0, BG_WIDTH, BG_HEIGHT, BG_WIDTH, (int) (BG_HEIGHT*1.6));
+        RenderSystem.disableBlend();
         graphics.blit(BORDER, bgX, bgY, 0, 0, BG_WIDTH, BG_HEIGHT, BG_WIDTH, (int) (BG_HEIGHT*1.6));
 
         boolean showExternal = HolonetEntities.getTotalCount(Scannable.AppName.EXTERNAL) > 0;

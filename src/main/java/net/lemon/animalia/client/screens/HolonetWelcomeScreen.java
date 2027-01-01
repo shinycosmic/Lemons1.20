@@ -1,5 +1,6 @@
 package net.lemon.animalia.client.screens;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.lemon.animalia.Animalia;
 import net.lemon.animalia.client.player.network.ClientWelcomeCache;
 import net.lemon.animalia.client.player.network.MarkLoadedFirstTimePacket;
@@ -53,7 +54,9 @@ public class HolonetWelcomeScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        RenderSystem.enableBlend();
         graphics.blit(BACKGROUND, bgX, bgY, 0, 0, BG_WIDTH, BG_HEIGHT, BG_WIDTH, (int) (BG_HEIGHT * 1.6));
+        RenderSystem.disableBlend();
         graphics.blit(BORDER, bgX, bgY, 0, 0, BG_WIDTH, BG_HEIGHT, BG_WIDTH, (int) (BG_HEIGHT * 1.6));
 
         graphics.drawCenteredString(this.font,
