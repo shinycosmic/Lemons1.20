@@ -118,8 +118,8 @@ public class AnimaliaRenderInit {
 //        EntityRenderers.register(ModEntities.AILURUS_FULGENS.get(), AilurusFulgensRenderer::new);
         creature(ModEntities.HYSTRIX_CRISTATA).baby("babymongoose", "babymongoose");
         creature(ModEntities.INVERSOTYPHLUS_AMMIRANDUS);
-//        EntityRenderers.register(ModEntities.EUDYPTULA_MINOR.get(), PenguinRenderer::new);
-//        EntityRenderers.register(ModEntities.EUDYPTES_MOSELEYI.get(), PenguinRenderer::new);
+        creature(ModEntities.EUDYPTULA_MINOR).baby("babypenguin");
+        creature(ModEntities.EUDYPTES_MOSELEYI).baby("babypenguin");
 
 
         EntityRenderers.register(ModEntities.WATER_SPIT.get(), WaterSpitRenderer::new);
