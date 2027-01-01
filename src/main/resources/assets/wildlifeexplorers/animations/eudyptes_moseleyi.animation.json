@@ -630,7 +630,7 @@
 				},
 				"neck": {
 					"rotation": {
-						"vector": ["25.75+math.sin(query.anim_time*60-180)*-=1;", 0, 0]
+						"vector": ["25.75+math.sin(query.anim_time*60-180)*-1", 0, 0]
 					},
 					"position": {
 						"vector": [0, -1.8, -0.075]
