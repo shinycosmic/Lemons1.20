@@ -28,8 +28,8 @@ public class AnimaliaRenderInit {
             EntityRenderers.register(variant.getType(), AnimaliaGenericEggRenderer::new);
         }
 
-        creature(ModEntities.DISSOSTICHUS_ELEGINOIDES).geo("chileanseabass").texture("chileanseabass").anim("notothen").baby("babynotothen", "babygenericnotothen");
-        creature(ModEntities.ELEGINOPS_MACLOVINUS).model("eleginops").texture("eleginops").baby("babynotothen", "babygenericnotothen");
+        creature(ModEntities.DISSOSTICHUS_ELEGINOIDES).texture("chileanseabass").anim("notothen").baby("babynotothen", "babygenericnotothen");
+        creature(ModEntities.ELEGINOPS_MACLOVINUS).texture("eleginops").baby("babynotothen", "babygenericnotothen");
         //        EntityRenderers.register(ModEntities.PSEUDAPHRITIS_URVILLII.get(), PseudaphritisUrvilliiRenderer::new);
 //        EntityRenderers.register(ModEntities.BETTA_SPLENDENS.get(), BettaSplendensRenderer::new);
         creature(ModEntities.PERCOPHIS_BRASILIENSIS).geo("percophisbrasiliensis").anim("percophis").baby("babynotothen", "babygenericnotothen");
@@ -44,8 +44,8 @@ public class AnimaliaRenderInit {
 //        EntityRenderers.register(ModEntities.NEMATISTIUS_PECTORALIS.get(), NematistiusPectoralisRenderer::new);
 //        EntityRenderers.register(ModEntities.TOXOTES_CHATAREUS.get(), ToxotesChatareusRenderer::new);
 //        EntityRenderers.register(ModEntities.POGONOPHRYNE_MARMORATA.get(), PogonophryneMarmorataRenderer::new);
-//        EntityRenderers.register(ModEntities.CHAENOCEPHALUS_ACERATUS.get(), ChaenocephalusAceratusRenderer::new);
-//        EntityRenderers.register(ModEntities.CYGNODRACO_MAWSONI.get(), CygnodracoMawsoniRenderer::new);
+        creature(ModEntities.CHAENOCEPHALUS_ACERATUS).baby("babynotothen", "babygenericnotothen");
+        creature(ModEntities.CYGNODRACO_MAWSONI).baby("babynotothen", "babygenericnotothen");
 //        EntityRenderers.register(ModEntities.SCATOPHAGUS_ARGUS.get(), ScatophagusArgusRenderer::new);
 //        EntityRenderers.register(ModEntities.PROCAMBARUS_VIRGINALIS.get(), ProcambarusRenderer::new);
 //        EntityRenderers.register(ModEntities.PROCAMBARUS_ALLENI.get(), ProcambarusRenderer::new);

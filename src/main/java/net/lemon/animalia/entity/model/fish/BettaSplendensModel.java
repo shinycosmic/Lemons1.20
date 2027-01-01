@@ -10,7 +10,7 @@
 //
 //public class BettaSplendensModel extends AnimaliaCustomModel<BettaEntity> {
 //    public ResourceLocation getModelResource(BettaEntity object) {
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/bettasplendens.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/betta_splendens.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(BettaEntity object) {

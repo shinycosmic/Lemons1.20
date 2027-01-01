@@ -10,7 +10,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babynotothen.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/chileanseabass.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/dissostichus_eleginoides.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(ToothfishEntity object) {

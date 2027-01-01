@@ -2,6 +2,7 @@ package net.lemon.animalia.entity.model;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 //import net.lemon.animalia.entity.custom.water.RegSchoolingEntity;
+import net.lemon.animalia.entity.bases.helpers.ISmoothSwim;
 import net.lemon.animalia.registry.AnimaliaRenderInit;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -15,9 +16,11 @@ import software.bernie.geckolib.animation.AnimationProcessor;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.animation.keyframe.BoneAnimation;
 import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.constant.dataticket.DataTicket;
 import software.bernie.geckolib.animation.state.BoneSnapshot;
 import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.model.data.EntityModelData;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -104,6 +107,14 @@ public class AnimaliaCustomModel<T extends Entity & GeoAnimatable> extends GeoMo
 //        if(this.shouldTailBend(animatable)) {
 //            this.applyDynamicTailBend(animatable, manager, animationState.getPartialTick());
 //        }
+        if (animatable instanceof ISmoothSwim smoothSwim && animatable.isInWater()) {
+            EntityModelData data = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
+            GeoBone swim = this.getAnimationProcessor().getBone("swim");
+            if (swim != null && (smoothSwim.babyEnabled() || !data.isChild())) {
+                swim.setRotX(data.headPitch() * Mth.DEG_TO_RAD);
+                swim.setRotZ(-data.netHeadYaw() * Mth.DEG_TO_RAD / 2);
+            }
+        }
     }
 
     private List<GeoBone> getTailBones() {

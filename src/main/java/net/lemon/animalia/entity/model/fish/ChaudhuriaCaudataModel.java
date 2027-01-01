@@ -10,7 +10,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babyeel.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/chaudhuriacaudata.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/chaudhuria_caudata.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(SynbranchusEntity object) {

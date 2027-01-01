@@ -10,7 +10,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babynotothen.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/eleginops.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/eleginops_maclovinus.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(ToothfishEntity object) {
@@ -24,6 +24,6 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babynotothen.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/eleginops.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/eleginops_maclovinus.animation.json");
 //    }
 //}

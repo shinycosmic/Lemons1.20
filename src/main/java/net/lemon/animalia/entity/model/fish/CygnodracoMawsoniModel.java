@@ -10,7 +10,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babynotothen.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/cygnodracomawsoni.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/cygnodraco_mawsoni.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(ChaenocephalusEntity object) {

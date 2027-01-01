@@ -16,7 +16,7 @@ public class HolonetSetup {
 //        RoosterfishEntity.registerHolonet();
 //        ToxotesEntity.registerHolonet();
 //        PogonophryneEntity.registerHolonet();
-//        ChaenocephalusEntity.registerHolonet();
+        ChaenocephalusEntity.registerHolonet();
 //        RegSchoolingEntity.registerHolonet();
 //        GrazeSchoolingEntity.registerHolonet();
 //        PangasianodonEntity.registerHolonet();
