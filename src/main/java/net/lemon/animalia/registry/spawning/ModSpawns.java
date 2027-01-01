@@ -201,8 +201,8 @@ public class ModSpawns {
 //                BiomeSelector.in(Biomes.SAVANNA, Biomes.FOREST, Biomes.BIRCH_FOREST));
 //        add(ModEntities.AILURUS_FULGENS, 2, 1, 3,
 //                BiomeSelector.in(Biomes.BAMBOO_JUNGLE));
-//        add(ModEntities.HYSTRIX_CRISTATA, 2, 1, 3,
-//                BiomeSelector.in(BiomeTags.IS_SAVANNA));
+        add(ModEntities.HYSTRIX_CRISTATA, 2, 1, 3,
+                BiomeSelector.in(BiomeTags.IS_SAVANNA));
         add(ModEntities.INVERSOTYPHLUS_AMMIRANDUS, 2, 1, 1,
                 BiomeSelector.in(BiomeTags.IS_OVERWORLD));
 //        add(ModEntities.EUDYPTULA_MINOR, 2, 1, 2,

@@ -116,7 +116,7 @@ public class AnimaliaRenderInit {
 //        EntityRenderers.register(ModEntities.GALICTIS_CUJA.get(), GalictisRenderer::new);
 //        EntityRenderers.register(ModEntities.GALICTIS_VITTATA.get(), GalictisRenderer::new);
 //        EntityRenderers.register(ModEntities.AILURUS_FULGENS.get(), AilurusFulgensRenderer::new);
-//        EntityRenderers.register(ModEntities.HYSTRIX_CRISTATA.get(), HystrixCristataRenderer::new);
+        creature(ModEntities.HYSTRIX_CRISTATA).baby("babymongoose", "babymongoose");
         creature(ModEntities.INVERSOTYPHLUS_AMMIRANDUS);
 //        EntityRenderers.register(ModEntities.EUDYPTULA_MINOR.get(), PenguinRenderer::new);
 //        EntityRenderers.register(ModEntities.EUDYPTES_MOSELEYI.get(), PenguinRenderer::new);
