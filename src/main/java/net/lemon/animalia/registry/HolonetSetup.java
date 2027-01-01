@@ -13,7 +13,7 @@ public class HolonetSetup {
 //        SynbranchusEntity.registerHolonet();
 //        MastacembelusEntity.registerHolonet();
 //        RakthamichthysEntity.registerHolonet();
-//        RoosterfishEntity.registerHolonet();
+        RoosterfishEntity.registerHolonet();
         ToxotesEntity.registerHolonet();
 //        PogonophryneEntity.registerHolonet();
         ChaenocephalusEntity.registerHolonet();
