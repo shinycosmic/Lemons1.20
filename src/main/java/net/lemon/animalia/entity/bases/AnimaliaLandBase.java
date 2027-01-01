@@ -789,6 +789,11 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     }
 
     @Override
+    public boolean canMate(Animal otherAnimal) {
+        return otherAnimal.getType() == this.getType() && super.canMate(otherAnimal);
+    }
+
+    @Override
     public void spawnChildFromBreeding(ServerLevel level, Animal mate) {
         AnimaliaLandBase mother = (AnimaliaLandBase) this.pickEggGuardian(mate);
         if (mother.isInWater() == mother.laysInWater()) {

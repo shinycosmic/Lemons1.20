@@ -21,6 +21,7 @@ public class Assets<T extends LivingEntity & GeoAnimatable> {
     private ResourceLocation babyGeo;
     private ResourceLocation babyAnim;
     private ResourceLocation babyTexture;
+    private boolean translucent;
 
     public Assets(String id) {
         this.id = id;
@@ -55,6 +56,15 @@ public class Assets<T extends LivingEntity & GeoAnimatable> {
         this.babyAnim = path("animations/" + model + ".animation.json");
         this.babyTexture = path("textures/entity/" + texture + ".png");
         return this;
+    }
+
+    public Assets<T> translucent() {
+        this.translucent = true;
+        return this;
+    }
+
+    public boolean isTranslucent() {
+        return this.translucent;
     }
 
     public Assets<T> layer(Function<GeoRenderer<T>, GeoRenderLayer<T>> layer) {
