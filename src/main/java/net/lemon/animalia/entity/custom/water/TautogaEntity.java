@@ -3,6 +3,7 @@ package net.lemon.animalia.entity.custom.water;
 import net.lemon.animalia.entity.ai.BottomDwellingGoal;
 import net.lemon.animalia.entity.bases.FishBase;
 import net.lemon.animalia.entity.bases.helpers.ActivityTime;
+import net.lemon.animalia.entity.bases.helpers.ISmoothSwim;
 import net.lemon.animalia.registry.ModBlocks;
 import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.registry.ModTags;
@@ -21,7 +22,7 @@ import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
 
-public class TautogaEntity extends FishBase implements GeoEntity, Scannable {
+public class TautogaEntity extends FishBase implements GeoEntity, Scannable, ISmoothSwim {
 
     public TautogaEntity(EntityType<? extends FishBase> entityType, Level level) {
         super(entityType, level);
