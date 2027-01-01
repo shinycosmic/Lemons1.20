@@ -19,7 +19,7 @@
 //
 //    public ResourceLocation getTextureResource(GrazeSchoolingEntity object) {
 //        if(object.isBaby()) {
-//            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "textures/entity/babyzebrasoma.png");
+//            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "textures/entity/babyzebrasoma_flavescens.png");
 //        }
 //        if(NightBlend.isFullNight(object)) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "textures/entity/zebrasoma_flavescens_night.png");

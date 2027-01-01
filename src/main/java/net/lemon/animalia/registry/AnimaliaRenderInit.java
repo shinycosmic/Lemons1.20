@@ -28,11 +28,11 @@ public class AnimaliaRenderInit {
             EntityRenderers.register(variant.getType(), AnimaliaGenericEggRenderer::new);
         }
 
-        creature(ModEntities.DISSOSTICHUS_ELEGINOIDES).texture("chileanseabass").anim("notothen").baby("babynotothen", "babygenericnotothen");
-        creature(ModEntities.ELEGINOPS_MACLOVINUS).texture("eleginops").baby("babynotothen", "babygenericnotothen");
+        creature(ModEntities.DISSOSTICHUS_ELEGINOIDES).baby("babynotothen", "babygenericnotothen");
+        creature(ModEntities.ELEGINOPS_MACLOVINUS).baby("babynotothen", "babygenericnotothen");
         //        EntityRenderers.register(ModEntities.PSEUDAPHRITIS_URVILLII.get(), PseudaphritisUrvilliiRenderer::new);
 //        EntityRenderers.register(ModEntities.BETTA_SPLENDENS.get(), BettaSplendensRenderer::new);
-        creature(ModEntities.PERCOPHIS_BRASILIENSIS).geo("percophisbrasiliensis").anim("percophis").baby("babynotothen", "babygenericnotothen");
+        creature(ModEntities.PERCOPHIS_BRASILIENSIS).baby("babynotothen", "babygenericnotothen");
         //        EntityRenderers.register(ModEntities.SYNBRANCHUS_MARMORATUS.get(), SynbranchusMarmoratusRenderer::new);
 //        EntityRenderers.register(ModEntities.CHAUDHURIA_CAUDATA.get(), ChaudhuriaCaudataRenderer::new);
 //        EntityRenderers.register(ModEntities.MASTACEMBELUS_ERYTHROTAENIA.get(), MastacembelusErythrotaeniaRenderer::new);

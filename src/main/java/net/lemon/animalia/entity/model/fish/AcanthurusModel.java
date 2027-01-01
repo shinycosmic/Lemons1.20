@@ -21,9 +21,9 @@
 //    public ResourceLocation getTextureResource(RegSchoolingEntity object) {
 //        if(object.isBaby()) {
 //            if(object.getType() == ModEntities.ACANTHURUS_LEUCOSTERNON.get()) {
-//                return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "textures/entity/babyacanthurusleucosternon.png");
+//                return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "textures/entity/babyacanthurus_leucosternon.png");
 //            } else if(object.getType() == ModEntities.ACANTHURUS_COERULEUS.get()) {
-//                return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "textures/entity/babyacanthuruscoeruleus.png");
+//                return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "textures/entity/babyacanthurus_coeruleus.png");
 //            }
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "textures/entity/babysiganus.png");
 //        }

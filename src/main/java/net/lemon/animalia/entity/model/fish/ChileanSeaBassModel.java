@@ -17,7 +17,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "textures/entity/babygenericnotothen.png");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "textures/entity/chileanseabass.png");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "textures/entity/dissostichus_eleginoides.png");
 //    }
 //
 //    public ResourceLocation getAnimationResource(ToothfishEntity animatable) {
