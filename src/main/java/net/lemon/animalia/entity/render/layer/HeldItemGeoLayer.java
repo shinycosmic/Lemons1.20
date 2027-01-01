@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animation.AnimationController;
@@ -22,7 +23,8 @@ public class HeldItemGeoLayer<T extends LivingEntity & GeoAnimatable> extends Bl
     private final EquipmentSlot slot;
     private final ItemDisplayContext displayContext;
     private final Predicate<T> visible;
-    private final float rollDegrees;
+    private final Vector3f rotation;
+    private final float scale;
 
     public HeldItemGeoLayer(GeoRenderer<T> renderer, String boneName, EquipmentSlot slot) {
         this(renderer, boneName, slot, ItemDisplayContext.GROUND, entity -> true);
@@ -33,23 +35,27 @@ public class HeldItemGeoLayer<T extends LivingEntity & GeoAnimatable> extends Bl
     }
 
     public HeldItemGeoLayer(GeoRenderer<T> renderer, String boneName, EquipmentSlot slot, ItemDisplayContext displayContext, Predicate<T> visible, float rollDegrees) {
+        this(renderer, boneName, slot, displayContext, visible, new Vector3f(0.0F, 0.0F, rollDegrees), 1.0F);
+    }
+
+    public HeldItemGeoLayer(GeoRenderer<T> renderer, String boneName, EquipmentSlot slot, ItemDisplayContext displayContext, Predicate<T> visible, Vector3f rotation, float scale) {
         super(renderer);
         this.boneName = boneName;
         this.slot = slot;
         this.displayContext = displayContext;
         this.visible = visible;
-        this.rollDegrees = rollDegrees;
+        this.rotation = rotation;
+        this.scale = scale;
     }
 
     @Override
     protected void renderStackForBone(PoseStack poseStack, GeoBone bone, ItemStack stack, T animatable, MultiBufferSource bufferSource,
                                       float partialTick, int packedLight, int packedOverlay) {
-        if (this.rollDegrees == 0.0F) {
-            super.renderStackForBone(poseStack, bone, stack, animatable, bufferSource, partialTick, packedLight, packedOverlay);
-            return;
-        }
         poseStack.pushPose();
-        poseStack.mulPose(Axis.ZP.rotationDegrees(this.rollDegrees));
+        poseStack.mulPose(Axis.XP.rotationDegrees(this.rotation.x()));
+        poseStack.mulPose(Axis.YP.rotationDegrees(this.rotation.y()));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(this.rotation.z()));
+        poseStack.scale(this.scale, this.scale, this.scale);
         super.renderStackForBone(poseStack, bone, stack, animatable, bufferSource, partialTick, packedLight, packedOverlay);
         poseStack.popPose();
     }
