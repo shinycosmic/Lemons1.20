@@ -2,7 +2,7 @@ package net.lemon.animalia.entity.bases.helpers;
 
 public interface ISmoothSwim {
 
-    default boolean babyEnabled() {
+    default boolean babySmoothSwim() {
         return true;
     }
 }

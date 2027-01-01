@@ -1,13 +1,12 @@
 package net.lemon.animalia.entity.custom.land;
 
+import net.lemon.animalia.entity.ai.FeedBabyGoal;
 import net.lemon.animalia.entity.ai.SurfaceGoal;
 import net.lemon.animalia.entity.ai.SurfaceStrollGoal;
+import net.lemon.animalia.entity.bases.AnimaliaLandBase;
 import net.lemon.animalia.entity.bases.BirdBase;
 import net.lemon.animalia.entity.bases.SemiaquaticBase;
-import net.lemon.animalia.entity.bases.helpers.ActivityTime;
-import net.lemon.animalia.entity.bases.helpers.ICanFloat;
-import net.lemon.animalia.entity.bases.helpers.ICanSwim;
-import net.lemon.animalia.entity.bases.helpers.ISmoothSwim;
+import net.lemon.animalia.entity.bases.helpers.*;
 import net.lemon.animalia.registry.AnimaliaSound;
 import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.util.AnimaliaFunctionUtil;
@@ -43,14 +42,19 @@ import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animation.*;
 import software.bernie.geckolib.animation.PlayState;
 
+import javax.annotation.Nullable;
 import java.util.Arrays;
 import java.util.List;
 
-public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICanSwim, ICanFloat, ISmoothSwim {
+public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICanSwim, ICanFloat, ISmoothSwim, IFeedBaby {
     private static final EntityDataAccessor<Boolean> IS_FLOATING = SynchedEntityData.defineId(PenguinEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> FEED_PHASE = SynchedEntityData.defineId(PenguinEntity.class, EntityDataSerializers.INT);
     private boolean wantsToSurface;
     private int floatTicks;
     private int dryTicks;
+    private float feedNutrition;
+    @Nullable
+    private AnimaliaLandBase feedPartner;
     private final Species species;
 
     public PenguinEntity(EntityType<? extends Animal> entityType, Level level, Species species) {
@@ -72,6 +76,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(IS_FLOATING, false);
+        builder.define(FEED_PHASE, FEED_PHASE_NONE);
     }
 
     @Override
@@ -79,7 +84,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
         super.registerGoals();
         this.goalSelector.getAvailableGoals().removeIf(g -> g.getGoal() instanceof FloatGoal || g.getGoal() instanceof WaterAvoidingRandomStrollGoal);
         this.goalSelector.addGoal(0, new SurfaceGoal(this, 1.0D));
-        this.goalSelector.addGoal(3, new SemiaquaticBase.GoToShallowGoal(this, 1.3D, 12));
+        this.goalSelector.addGoal(0, new FeedBabyGoal<>(this, 1.0D));        this.goalSelector.addGoal(3, new SemiaquaticBase.GoToShallowGoal(this, 1.3D, 12));
         this.goalSelector.addGoal(4, new SemiaquaticBase.GoToWaterGoal(this, 1.3D, 12));
         this.goalSelector.addGoal(4, new SemiaquaticBase.GoToLandGoal(this, 1.3D, 16));
         this.goalSelector.addGoal(5, new SemiaquaticBase.LandStrollGoal(this, 1.0D));
@@ -154,8 +159,39 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     }
 
     @Override
-    public boolean babyEnabled() {
+    public boolean babySmoothSwim() {
         return false;
+    }
+
+    @Override
+    public int getFeedPhase() {
+        return this.entityData.get(FEED_PHASE);
+    }
+
+    @Override
+    public void setFeedPhase(int phase) {
+        this.entityData.set(FEED_PHASE, phase);
+    }
+
+    @Override
+    public float getFeedNutrition() {
+        return this.feedNutrition;
+    }
+
+    @Override
+    public void setFeedNutrition(float nutrition) {
+        this.feedNutrition = nutrition;
+    }
+
+    @Nullable
+    @Override
+    public AnimaliaLandBase getFeedPartner() {
+        return this.feedPartner;
+    }
+
+    @Override
+    public void setFeedPartner(@Nullable AnimaliaLandBase partner) {
+        this.feedPartner = partner;
     }
 
     @Override
@@ -310,7 +346,7 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     protected boolean hasStill() {return true;}
 
     @Override
-    public int getEatLength() {return 6;}
+    public int getEatLength() {return 50;}
 
     @Override
     protected <T extends GeoAnimatable> boolean specialAnim(AnimationController<T> controller) {

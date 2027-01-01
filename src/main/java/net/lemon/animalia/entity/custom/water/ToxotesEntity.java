@@ -75,7 +75,7 @@ public class ToxotesEntity extends FishBase implements GeoEntity, Scannable, ISm
     public int getEatLength() { return 5; }
 
     @Override
-    public boolean babyEnabled() {
+    public boolean babySmoothSwim() {
         return false;
     }
 

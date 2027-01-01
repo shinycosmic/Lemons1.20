@@ -111,7 +111,7 @@ public class AnimaliaCustomModel<T extends Entity & GeoAnimatable> extends GeoMo
         if (animatable instanceof ISmoothSwim smoothSwim && animatable.isInWater()) {
             EntityModelData data = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
             GeoBone swim = this.getAnimationProcessor().getBone("swim");
-            if (swim != null && (smoothSwim.babyEnabled() || !data.isChild())) {
+            if (swim != null && (smoothSwim.babySmoothSwim() || !data.isChild())) {
                 swim.setRotX(data.headPitch() * Mth.DEG_TO_RAD);
                 swim.setRotZ(-data.netHeadYaw() * Mth.DEG_TO_RAD / 2);
             }

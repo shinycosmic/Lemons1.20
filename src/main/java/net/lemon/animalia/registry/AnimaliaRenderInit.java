@@ -7,7 +7,9 @@ import net.lemon.animalia.entity.model.AnimaliaCustomModel;
 import net.lemon.animalia.entity.render.*;
 import net.lemon.animalia.entity.render.AnimaliaCustomRenderer;
 import net.lemon.animalia.entity.render.AnimaliaGenericEggRenderer;
+import net.lemon.animalia.entity.render.land.PenguinRenderer;
 import net.lemon.animalia.util.Assets;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -118,8 +120,8 @@ public class AnimaliaRenderInit {
 //        EntityRenderers.register(ModEntities.AILURUS_FULGENS.get(), AilurusFulgensRenderer::new);
         creature(ModEntities.HYSTRIX_CRISTATA).baby("babymongoose", "babymongoose");
         creature(ModEntities.INVERSOTYPHLUS_AMMIRANDUS);
-        creature(ModEntities.EUDYPTULA_MINOR).baby("babypenguin");
-        creature(ModEntities.EUDYPTES_MOSELEYI).baby("babypenguin");
+        creature(ModEntities.EUDYPTULA_MINOR, PenguinRenderer::new).baby("babypenguin");
+        creature(ModEntities.EUDYPTES_MOSELEYI, PenguinRenderer::new).baby("babypenguin");
 
 
         EntityRenderers.register(ModEntities.WATER_SPIT.get(), WaterSpitRenderer::new);
@@ -139,6 +141,13 @@ public class AnimaliaRenderInit {
             files.getLayers().forEach(layer -> renderer.addRenderLayer(layer.apply(renderer)));
             return renderer;
         });
+        return files;
+    }
+
+    private static <T extends LivingEntity & GeoAnimatable & ISizeMult> Assets<T> creature(DeferredHolder<EntityType<?>, EntityType<T>> type, EntityRendererProvider<T> renderer) {
+        Assets<T> files = new Assets<>(type.getId().getPath());
+        FILES.put(type.get(), files);
+        EntityRenderers.register(type.get(), renderer);
         return files;
     }
 }

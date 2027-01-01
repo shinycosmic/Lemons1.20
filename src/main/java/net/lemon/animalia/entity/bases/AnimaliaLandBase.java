@@ -1,10 +1,7 @@
 package net.lemon.animalia.entity.bases;
 
 import net.lemon.animalia.config.Config;
-import net.lemon.animalia.entity.ai.FindNearestBlockGoal;
-import net.lemon.animalia.entity.ai.RandomRunGoal;
-import net.lemon.animalia.entity.ai.SleepGoal;
-import net.lemon.animalia.entity.ai.StayNearEggGoal;
+import net.lemon.animalia.entity.ai.*;
 import net.lemon.animalia.entity.aimove.ClimberMoveControl;
 import net.lemon.animalia.entity.bases.helpers.*;
 import net.lemon.animalia.entity.navigation.ClimberPathNavigation;
@@ -185,7 +182,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     @Override
     public boolean canStartSleeping() {
         return ICanSleep.super.canStartSleeping() && !this.isGrazing() && !this.isEating()
-                && !this.isInLove() && !this.isMovementLockedByIdle();
+                && !this.isInLove() && !this.isMovementLockedByIdle() && !(this instanceof IFeedBaby feeder && feeder.isFeeding());
     }
 
     @Override
@@ -385,7 +382,7 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
     }
 
     protected boolean isMovementLocked(){
-        return this.isMovementLockedByIdle() || this.isGrazing();
+        return this.isMovementLockedByIdle() || this.isGrazing() || this instanceof IFeedBaby feeder && feeder.getFeedPhase() == IFeedBaby.FEED_PHASE_FEEDING;
     }
 
     public boolean canHide() {
@@ -613,7 +610,8 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
 
     @Override
     public boolean canPlayIdle() {
-        return IIdles.super.canPlayIdle() && !this.isHiding() && !this.isGrazing() && !this.isAttached();
+        return IIdles.super.canPlayIdle() && !this.isHiding() && !this.isGrazing() && !this.isAttached()
+                && !(this instanceof IFeedBaby feeder && feeder.isFeeding());
     }
 
     @Override
@@ -669,7 +667,19 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
             this.tickIdle(this);
         }
 
-        if (!this.level().isClientSide && (this.isMovementLocked())) {
+        if (!this.level().isClientSide && this instanceof IFeedBaby feeder && feeder.getFeedPhase() == IFeedBaby.FEED_PHASE_FEEDING
+                && (feeder.getFeedPartner() == null || !feeder.getFeedPartner().isAlive())) {
+            feeder.setFeedPartner(null);
+            feeder.setFeedPhase(IFeedBaby.FEED_PHASE_NONE);
+        }
+
+        if (!this.level().isClientSide && this instanceof IFeedBaby feeder && feeder.getFeedPartner() != null) {
+            AnimaliaLandBase partner = feeder.getFeedPartner();
+            float yaw = (float) (Mth.atan2(partner.getZ() - this.getZ(), partner.getX() - this.getX()) * Mth.RAD_TO_DEG) - 90.0F;
+            this.setYRot(Mth.approachDegrees(this.getYRot(), yaw, 10.0F));
+            this.yBodyRot = Mth.approachDegrees(this.yBodyRot, yaw, 10.0F);
+            this.yHeadRot = this.yBodyRot;
+        } else if (!this.level().isClientSide && (this.isMovementLocked())) {
             this.setYRot(this.yRotO);
             this.yBodyRot = this.yBodyRotO;
             this.yHeadRot = this.yHeadRotO;
@@ -690,6 +700,10 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
             if (this.eatTicks <= 0) {
                 this.setEating(false);
             }
+        }
+
+        if (!this.level().isClientSide && this instanceof IFeedBaby feeder && !feeder.isFeeding() && !this.isEating() && !this.getMainHandItem().isEmpty()) {
+            this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         }
 
         if (!this.level().isClientSide && this.grazeTicks > 0) {
@@ -955,6 +969,26 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
 
         float healAmount = itemstack.getFoodProperties(this) != null
                 ? Objects.requireNonNull(itemstack.getFoodProperties(this)).nutrition() : 2;
+        if (this instanceof IFeedBaby feeder && (this.eats(itemstack) || this.isFood(itemstack))) {
+            if (this.isBaby() || this.isAsleep() || this.isEating() || feeder.isFeeding()) {
+                return InteractionResult.PASS;
+            }
+            if (!this.level().isClientSide) {
+                this.setItemSlot(EquipmentSlot.MAINHAND, itemstack.copyWithCount(1));
+                this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+                this.usePlayerItem(player, hand, itemstack);
+                this.tryTrust();
+                feeder.setFeedNutrition(healAmount);
+                this.triggerAnim("eat_controller", "grab");
+                if (this.onGround() && !this.isInLove() && FeedBabyGoal.findOwnBaby(this) != null) {
+                    feeder.setFeedPhase(IFeedBaby.FEED_PHASE_CARRY);
+                } else {
+                    this.heal(healAmount);
+                    this.startEating();
+                }
+            }
+            return InteractionResult.CONSUME;
+        }
         if (this.eats(itemstack)) {
             this.usePlayerItem(player, hand, itemstack);
             this.heal(healAmount);
@@ -986,13 +1020,18 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "eat_controller", 0, this::eatPredicate));
+        controllers.add(new AnimationController<>(this, "eat_controller", 0, this::eatPredicate)
+                .triggerableAnim("grab", RawAnimation.begin().then("grab", Animation.LoopType.PLAY_ONCE)));
     }
 
     protected <T extends GeoAnimatable> PlayState predicate(AnimationState<T> state) {
         AnimationController<T> controller = state.getController();
         controller.transitionLength(5);
         controller.setAnimationSpeed(1.0D);
+        if (this instanceof IFeedBaby feeder && feeder.getFeedPhase() == IFeedBaby.FEED_PHASE_FEEDING) {
+            controller.setAnimation(RawAnimation.begin().then("feed", Animation.LoopType.PLAY_ONCE));
+            return PlayState.CONTINUE;
+        }
         if (this.specialAnim(controller)) {
             return PlayState.CONTINUE;
         }

@@ -78,6 +78,6 @@ public class HeldItemGeoLayer<T extends LivingEntity & GeoAnimatable> extends Bl
             return false;
         }
         AnimationProcessor.QueuedAnimation current = controller.getCurrentAnimation();
-        return current != null && current.animation().name().equals(clipName);
+        return current != null && !controller.hasAnimationFinished() && current.animation().name().equals(clipName);
     }
 }
