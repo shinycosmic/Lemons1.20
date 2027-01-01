@@ -4,8 +4,8 @@
 		{
 			"description": {
 				"identifier": "geometry.unknown",
-				"texture_width": 48,
-				"texture_height": 48,
+				"texture_width": 45,
+				"texture_height": 45,
 				"visible_bounds_width": 2,
 				"visible_bounds_height": 2.5,
 				"visible_bounds_offset": [0, 0.75, 0]
@@ -240,6 +240,10 @@
 					"cubes": [
 						{"origin": [-1.25, 12.38354, -1.52956], "size": [2.5, 2, 2], "inflate": 0.01, "pivot": [-0.5, 15.18354, -0.82956], "rotation": [-17.5, 0, 0], "uv": [30, 26]}
 					]
+				},
+				{
+					"name": "fish",
+					"pivot": [0, 13.42004, -5.08213]
 				}
 			]
 		}
