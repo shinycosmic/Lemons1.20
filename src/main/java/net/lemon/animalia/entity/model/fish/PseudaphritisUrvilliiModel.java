@@ -10,7 +10,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babynotothen.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/pseudaphritis.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/pseudaphritis_urvillii.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(CongolliEntity object) {
@@ -24,6 +24,6 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babynotothen.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/pseudaphritis.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/pseudaphritis_urvillii.animation.json");
 //    }
 //}

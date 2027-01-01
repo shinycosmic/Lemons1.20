@@ -14,7 +14,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babyreeffish.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/zebrasomavelifer.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/zebrasoma_velifer.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(GrazeSchoolingEntity object) {
@@ -31,7 +31,7 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babyreeffish.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/zebrasomavelifer.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/zebrasoma_velifer.animation.json");
 //    }
 //
 //    @Override

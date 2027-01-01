@@ -10,7 +10,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babynotothen.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/congiopodus.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/congiopodus_torvus.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(BovichtusEntity object) {
@@ -24,6 +24,6 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babynotothen.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/congiopodus.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/congiopodus_torvus.animation.json");
 //    }
 //}

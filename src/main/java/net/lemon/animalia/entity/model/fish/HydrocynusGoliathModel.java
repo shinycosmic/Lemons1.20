@@ -10,7 +10,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babysmallfish.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/hydrocynusgoliath.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/hydrocynus_goliath.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(HydrocynusEntity object) {
@@ -24,6 +24,6 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babysmallfish.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/hydrocynusgoliath.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/hydrocynus_goliath.animation.json");
 //    }
 //}

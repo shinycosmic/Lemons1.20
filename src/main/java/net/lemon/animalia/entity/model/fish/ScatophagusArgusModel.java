@@ -10,7 +10,7 @@
 //
 //public class ScatophagusArgusModel extends AnimaliaCustomModel<RegSchoolingEntity> {
 //    public ResourceLocation getModelResource(RegSchoolingEntity object) {
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/scatophagusargus.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/scatophagus_argus.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(RegSchoolingEntity object) {
@@ -18,7 +18,7 @@
 //    }
 //
 //    public ResourceLocation getAnimationResource(RegSchoolingEntity animatable) {
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/scatophagusargus.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/scatophagus_argus.animation.json");
 //    }
 //
 //    @Override

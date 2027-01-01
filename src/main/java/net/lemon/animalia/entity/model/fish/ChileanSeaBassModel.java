@@ -24,6 +24,6 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babynotothen.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/notothen.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/dissostichus_eleginoides.animation.json");
 //    }
 //}

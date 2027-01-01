@@ -10,7 +10,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babynotothen.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/pogonophrynemarmorata.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/pogonophryne_marmorata.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(PogonophryneEntity object) {
@@ -24,6 +24,6 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babynotothen.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/pogonophrynemarmorata.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/pogonophryne_marmorata.animation.json");
 //    }
 //}

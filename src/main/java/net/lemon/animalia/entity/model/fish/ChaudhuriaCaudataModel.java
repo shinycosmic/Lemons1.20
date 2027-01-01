@@ -24,7 +24,7 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babyeel.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/chaudhuriacaudata.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/chaudhuria_caudata.animation.json");
 //    }
 //
 //}

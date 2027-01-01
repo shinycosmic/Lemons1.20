@@ -24,6 +24,6 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babynotothen.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/cygnodracomawsoni.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/cygnodraco_mawsoni.animation.json");
 //    }
 //}

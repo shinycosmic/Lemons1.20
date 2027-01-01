@@ -18,7 +18,7 @@
 //    }
 //
 //    public ResourceLocation getAnimationResource(BettaEntity animatable) {
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/betta.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/betta_splendens.animation.json");
 //    }
 //
 //    @Override

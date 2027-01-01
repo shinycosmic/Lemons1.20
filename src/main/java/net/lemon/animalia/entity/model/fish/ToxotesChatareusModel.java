@@ -13,7 +13,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babynotothen.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/toxoteschatareus.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/toxotes_chatareus.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(ToxotesEntity object) {
@@ -27,7 +27,7 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babynotothen.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/toxoteschatareus.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/toxotes_chatareus.animation.json");
 //    }
 //
 //    @Override

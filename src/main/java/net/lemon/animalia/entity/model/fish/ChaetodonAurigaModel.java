@@ -27,7 +27,7 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babyreeffish.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/chaetodonauriga.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/chaetodon_auriga.animation.json");
 //    }
 //
 //    @Override

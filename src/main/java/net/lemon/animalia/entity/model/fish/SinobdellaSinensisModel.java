@@ -10,7 +10,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babyeel.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/sinobdellasinensis.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/sinobdella_sinensis.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(MastacembelusEntity object) {
@@ -24,7 +24,7 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babyeel.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/sinobdellasinensis.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/sinobdella_sinensis.animation.json");
 //    }
 //
 //}

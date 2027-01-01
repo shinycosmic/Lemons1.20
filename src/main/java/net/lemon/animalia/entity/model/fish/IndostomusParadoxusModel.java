@@ -10,7 +10,7 @@
 //
 //public class IndostomusParadoxusModel extends AnimaliaCustomModel<IndostomusEntity> {
 //    public ResourceLocation getModelResource(IndostomusEntity object) {
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/indostomusparadoxus.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/indostomus_paradoxus.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(IndostomusEntity object) {
@@ -18,7 +18,7 @@
 //    }
 //
 //    public ResourceLocation getAnimationResource(IndostomusEntity animatable) {
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/indostomusparadoxus.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/indostomus_paradoxus.animation.json");
 //    }
 //
 //    @Override

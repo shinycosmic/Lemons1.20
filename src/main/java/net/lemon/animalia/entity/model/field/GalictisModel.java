@@ -25,7 +25,7 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babymongoose.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/galictis.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/galictis_vittata.animation.json");
 //    }
 //
 //}

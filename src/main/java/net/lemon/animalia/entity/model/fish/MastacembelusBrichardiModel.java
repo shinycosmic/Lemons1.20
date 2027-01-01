@@ -10,7 +10,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babyeel.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/mastacembelusbrichardi.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/mastacembelus_brichardi.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(MastacembelusEntity object) {
@@ -24,7 +24,7 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babyeel.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/mastacembelusbrichardi.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/mastacembelus_brichardi.animation.json");
 //    }
 //
 //}

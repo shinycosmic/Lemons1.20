@@ -10,7 +10,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babypangolin.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/smutsiagigantea.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/smutsia_gigantea.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(PangolinEntity object) {
@@ -24,6 +24,6 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babypangolin.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/smutsiagigantea.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/smutsia_gigantea.animation.json");
 //    }
 //}

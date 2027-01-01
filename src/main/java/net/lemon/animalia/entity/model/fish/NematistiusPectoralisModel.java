@@ -13,7 +13,7 @@
 //        if(object.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/babyroosterfish.geo.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/nematistiuspectoralis.geo.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "geo/nematistius_pectoralis.geo.json");
 //    }
 //
 //    public ResourceLocation getTextureResource(RoosterfishEntity object) {
@@ -27,7 +27,7 @@
 //        if(animatable.isBaby()) {
 //            return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/babyroosterfish.animation.json");
 //        }
-//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/nematistiuspectoralis.animation.json");
+//        return ResourceLocation.fromNamespaceAndPath(Animalia.MODID, "animations/nematistius_pectoralis.animation.json");
 //    }
 //
 //    @Override
