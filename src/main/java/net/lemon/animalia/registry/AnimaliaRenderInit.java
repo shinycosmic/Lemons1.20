@@ -1,6 +1,5 @@
 package net.lemon.animalia.registry;
 
-import net.lemon.animalia.Animalia;
 import net.lemon.animalia.entity.bases.helpers.AnimaliaEntityEggVar;
 import net.lemon.animalia.entity.bases.helpers.ISizeMult;
 import net.lemon.animalia.entity.model.AnimaliaCustomModel;
@@ -11,7 +10,6 @@ import net.lemon.animalia.entity.render.land.PenguinRenderer;
 import net.lemon.animalia.util.Assets;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,7 +20,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class AnimaliaRenderInit {
-    private static final Map<EntityType<?>, Assets<?>> FILES = new HashMap<>();
+    private static final Map<EntityType<?>, Assets<?>> ASSETS = new HashMap<>();
 
     public static void init() {
         //put render initializers here
@@ -43,7 +41,7 @@ public class AnimaliaRenderInit {
 //        EntityRenderers.register(ModEntities.MACROGNATHUS_SIAMENSIS.get(), MacrognathusSiamensisRenderer::new);
 //        EntityRenderers.register(ModEntities.SINOBDELLA_SINENSIS.get(), SinobdellaSinensisRenderer::new);
 //        EntityRenderers.register(ModEntities.RAKTHAMICHTHYS_INDICUS.get(), RakthamichthysIndicusRenderer::new);
-//        EntityRenderers.register(ModEntities.NEMATISTIUS_PECTORALIS.get(), NematistiusPectoralisRenderer::new);
+        creature(ModEntities.NEMATISTIUS_PECTORALIS).baby("babyroosterfish", "babyroosterfish");
         creature(ModEntities.TOXOTES_CHATAREUS).baby("babynotothen", "babygenericnotothen");
         //        EntityRenderers.register(ModEntities.POGONOPHRYNE_MARMORATA.get(), PogonophryneMarmorataRenderer::new);
         creature(ModEntities.CHAENOCEPHALUS_ACERATUS).baby("babynotothen", "babygenericnotothen");
@@ -130,12 +128,12 @@ public class AnimaliaRenderInit {
     }
 
     public static Assets<?> assets(Entity entity) {
-        return FILES.get(entity.getType());
+        return ASSETS.get(entity.getType());
     }
 
     private static <T extends LivingEntity & GeoAnimatable & ISizeMult> Assets<T> creature(DeferredHolder<EntityType<?>, EntityType<T>> type) {
         Assets<T> files = new Assets<>(type.getId().getPath());
-        FILES.put(type.get(), files);
+        ASSETS.put(type.get(), files);
         EntityRenderers.register(type.get(), context -> {
             AnimaliaCustomRenderer<T> renderer = new AnimaliaCustomRenderer<>(context, new AnimaliaCustomModel<>());
             files.getLayers().forEach(layer -> renderer.addRenderLayer(layer.apply(renderer)));
@@ -146,7 +144,7 @@ public class AnimaliaRenderInit {
 
     private static <T extends LivingEntity & GeoAnimatable & ISizeMult> Assets<T> creature(DeferredHolder<EntityType<?>, EntityType<T>> type, EntityRendererProvider<T> renderer) {
         Assets<T> files = new Assets<>(type.getId().getPath());
-        FILES.put(type.get(), files);
+        ASSETS.put(type.get(), files);
         EntityRenderers.register(type.get(), renderer);
         return files;
     }
