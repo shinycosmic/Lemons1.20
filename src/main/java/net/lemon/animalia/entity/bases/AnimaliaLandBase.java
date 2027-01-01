@@ -973,7 +973,11 @@ public abstract class AnimaliaLandBase extends Animal implements GeoEntity, IAct
             if (this.isBaby() || this.isAsleep() || this.isEating() || feeder.isFeeding()) {
                 return InteractionResult.PASS;
             }
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide && this.isInWater()) {
+                this.usePlayerItem(player, hand, itemstack);
+                this.tryTrust();
+                this.heal(healAmount);
+            } else if (!this.level().isClientSide) {
                 this.setItemSlot(EquipmentSlot.MAINHAND, itemstack.copyWithCount(1));
                 this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
                 this.usePlayerItem(player, hand, itemstack);
