@@ -74,6 +74,7 @@ public class HystrixCristataEntity extends AnimaliaLandBase implements GeoEntity
                 .add(Attributes.MAX_HEALTH, 16D)
                 .add(Attributes.MOVEMENT_SPEED, 0.1f)
                 .add(Attributes.ATTACK_DAMAGE, 2f)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1f)
                 .build();
     }
 
