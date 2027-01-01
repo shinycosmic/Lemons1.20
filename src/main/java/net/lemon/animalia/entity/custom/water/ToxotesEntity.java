@@ -3,6 +3,7 @@ package net.lemon.animalia.entity.custom.water;
 import net.lemon.animalia.entity.ai.ArcherfishShootGoal;
 import net.lemon.animalia.entity.bases.helpers.ActivityTime;
 import net.lemon.animalia.entity.bases.FishBase;
+import net.lemon.animalia.entity.bases.helpers.ISmoothSwim;
 import net.lemon.animalia.registry.ModEntities;
 import net.lemon.animalia.registry.ModItems;
 import net.lemon.animalia.registry.ModTags;
@@ -23,12 +24,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.GeoAnimatable;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
 import software.bernie.geckolib.animation.*;
 import software.bernie.geckolib.animation.PlayState;
 
-public class ToxotesEntity extends FishBase implements GeoEntity, Scannable {
+public class ToxotesEntity extends FishBase implements GeoEntity, Scannable, ISmoothSwim {
 
     private static final EntityDataAccessor<Boolean> IS_SHOOTING = SynchedEntityData.defineId(ToxotesEntity.class, EntityDataSerializers.BOOLEAN);
 
@@ -74,6 +73,11 @@ public class ToxotesEntity extends FishBase implements GeoEntity, Scannable {
     }
 
     public int getEatLength() { return 5; }
+
+    @Override
+    public boolean babyEnabled() {
+        return false;
+    }
 
     @Override
     public TagKey<Item> getFoodTag() {
