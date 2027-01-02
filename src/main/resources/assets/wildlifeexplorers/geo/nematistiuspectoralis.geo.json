@@ -13,7 +13,12 @@
 			"bones": [
 				{
 					"name": "main",
-					"pivot": [0, 0, 2.25],
+					"pivot": [-0.00018, 4.52391, -6.79884]
+				},
+				{
+					"name": "swim",
+					"parent": "main",
+					"pivot": [-0.00018, 4.52391, -6.79884],
 					"cubes": [
 						{"origin": [-3, 2, -6.225], "size": [6, 6, 8], "uv": [0, 38]},
 						{"origin": [-2, 2, -10.225], "size": [4, 5, 2], "inflate": 0.003, "uv": [69, 49]},
@@ -34,7 +39,7 @@
 				},
 				{
 					"name": "tail",
-					"parent": "main",
+					"parent": "swim",
 					"pivot": [-0.00417, 6.40192, 1.46257],
 					"cubes": [
 						{"origin": [-2, 0.2, 1.5], "size": [4, 3, 8], "pivot": [-0.5, 0.2, 1.25], "rotation": [7.5, 0, 0], "uv": [39, 14]},
@@ -75,7 +80,7 @@
 				},
 				{
 					"name": "frontLeftFin",
-					"parent": "main",
+					"parent": "swim",
 					"pivot": [3.031, 4, -5.45869],
 					"rotation": [0, 37.5, 0],
 					"cubes": [
@@ -84,7 +89,7 @@
 				},
 				{
 					"name": "frontRightFin",
-					"parent": "main",
+					"parent": "swim",
 					"pivot": [-3.031, 4, -5.45869],
 					"rotation": [0, -37.5, 0],
 					"cubes": [
@@ -93,7 +98,7 @@
 				},
 				{
 					"name": "backLeftFin",
-					"parent": "main",
+					"parent": "swim",
 					"pivot": [1.5, 0.5, -4.25],
 					"rotation": [-5.86728, 5.07855, -36.87006],
 					"cubes": [
@@ -102,7 +107,7 @@
 				},
 				{
 					"name": "backRightFin",
-					"parent": "main",
+					"parent": "swim",
 					"pivot": [-1.5, 0.5, -4.25],
 					"rotation": [-5.86728, -5.07855, 36.87006],
 					"cubes": [
@@ -111,7 +116,7 @@
 				},
 				{
 					"name": "jaw",
-					"parent": "main",
+					"parent": "swim",
 					"pivot": [0, 3.02174, -10.45227],
 					"rotation": [-2.5, 0, 0],
 					"cubes": [
@@ -121,7 +126,7 @@
 				},
 				{
 					"name": "dorsalFin",
-					"parent": "main",
+					"parent": "swim",
 					"pivot": [0, 9.56803, -6.0968],
 					"cubes": [
 						{"origin": [0, 9.36903, -6.30658], "size": [0, 18, 19], "pivot": [-2.5, 9.66903, -5.20658], "rotation": [5, 0, 0], "uv": [0, 0]}
@@ -129,7 +134,7 @@
 				},
 				{
 					"name": "gills",
-					"parent": "main",
+					"parent": "swim",
 					"pivot": [0, 4.5, -6.95361],
 					"cubes": [
 						{"origin": [0.99934, 2, -8.9977], "size": [1, 5, 4], "inflate": 0.003, "pivot": [1.99934, 4.5, -8.9977], "rotation": [0, 21.5, 0], "uv": [0, 71]},
