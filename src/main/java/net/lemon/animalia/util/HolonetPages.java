@@ -23,6 +23,7 @@ import java.util.*;
 public class HolonetPages extends SimpleJsonResourceReloadListener {
     private static final Gson GSON = new Gson();
     private static Map<ResourceLocation, Entry> pages = Map.of();
+    private static List<String> datapack = List.of();
     private static final Map<ResourceLocation, ItemStack> breedItems = new HashMap<>();
 
     public record Entry(ResourceLocation id, String order, String family, String name, @Nullable Item breedingItem, String trivia, boolean lockedOnStart, float gridScale, float detailScale) {}
@@ -32,19 +33,43 @@ public class HolonetPages extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
         Map<ResourceLocation, Entry> loaded = new LinkedHashMap<>();
+        List<String> loadedJson = new ArrayList<>();
         files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(file -> {
             try {
                 Entry entry = parse(GsonHelper.convertToJsonObject(file.getValue(), "holonet page"));
                 loaded.put(entry.id(), entry);
+                loadedJson.add(GSON.toJson(file.getValue()));
             } catch (RuntimeException e) {
                 Animalia.LOGGER.warn("Skipping Holonet page {}: {}", file.getKey(), e.getMessage());
             }
         });
+        datapack = List.copyOf(loadedJson);
+        setPages(loaded);
+        Animalia.LOGGER.info("Loaded {} Holonet datapack pages", pages.size());
+    }
+
+    public static List<String> datapack() {
+        return datapack;
+    }
+
+    public static void replaceAll(List<String> syncedJson) {
+        Map<ResourceLocation, Entry> loaded = new LinkedHashMap<>();
+        for (String page : syncedJson) {
+            try {
+                Entry entry = parse(GsonHelper.parse(page));
+                loaded.put(entry.id(), entry);
+            } catch (RuntimeException e) {
+                Animalia.LOGGER.warn("Skipping synced Holonet page: {}", e.getMessage());
+            }
+        }
+        setPages(loaded);
+    }
+
+    private static void setPages(Map<ResourceLocation, Entry> loaded) {
         pages = Collections.unmodifiableMap(loaded);
         breedItems.clear();
         HolonetEntities.clear(Scannable.AppName.EXTERNAL);
         pages.values().forEach(e -> HolonetEntities.register(ForgeRegistries.ENTITY_TYPES.getValue(e.id()), Scannable.AppName.EXTERNAL, e.order()));
-        Animalia.LOGGER.info("Loaded {} Holonet datapack pages", pages.size());
     }
 
     private static Entry parse(JsonObject json) {

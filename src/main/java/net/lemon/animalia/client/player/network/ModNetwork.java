@@ -45,6 +45,12 @@ public class ModNetwork {
                 .decoder(SyncStickingProjectilePacket::new)
                 .consumerMainThread(SyncStickingProjectilePacket::handle)
                 .add();
+
+        CHANNEL.messageBuilder(SyncHolonetPagesPacket.class, packetId++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(SyncHolonetPagesPacket::encode)
+                .decoder(SyncHolonetPagesPacket::new)
+                .consumerMainThread(SyncHolonetPagesPacket::handle)
+                .add();
     }
 
     public static void sendToPlayer(ServerPlayer player, Object packet) {

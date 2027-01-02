@@ -3,6 +3,7 @@ package net.lemon.animalia.registry.events;
 import net.lemon.animalia.Animalia;
 import net.lemon.animalia.client.player.capability.StickingProjectilesCapability;
 import net.lemon.animalia.client.player.capability.StickingProjectilesCapabilityProvider;
+import net.lemon.animalia.client.player.network.SyncHolonetPagesPacket;
 import net.lemon.animalia.entity.bases.helpers.IDimorphism;
 import net.lemon.animalia.client.player.capability.HolonetCapability;
 import net.lemon.animalia.client.player.capability.HolonetCapabilityProvider;
@@ -21,6 +22,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
@@ -130,6 +132,15 @@ public class ModEventBusEvents {
             event.addListener(new HolonetPages());
         }
 
+        @SubscribeEvent
+        public static void onDatapackSync(OnDatapackSyncEvent event) {
+            SyncHolonetPagesPacket packet = new SyncHolonetPagesPacket(HolonetPages.datapack());
+            if (event.getPlayer() != null) {
+                ModNetwork.sendToPlayer(event.getPlayer(), packet);
+            } else {
+                event.getPlayerList().getPlayers().forEach(player -> ModNetwork.sendToPlayer(player, packet));
+            }
+        }
         @SubscribeEvent
         public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
             ServerPlayer player = (ServerPlayer) event.getEntity();
