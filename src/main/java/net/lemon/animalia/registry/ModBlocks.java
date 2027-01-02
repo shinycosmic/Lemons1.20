@@ -21,7 +21,7 @@ public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Animalia.MODID);
 
     public static final DeferredBlock<Block> FILTER_TRAP = registerBlock("filter_trap", () -> new FilterTrapBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
-    public static final DeferredBlock<Block> MOUND_NEST = registerBlock("mound_nest", () -> new MoundNestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).noOcclusion().noLootTable()));
+    public static final DeferredBlock<Block> MOUND_NEST = BLOCKS.register("mound_nest", () -> new MoundNestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).noOcclusion().noLootTable()));
     public static final DeferredBlock<Block> TERMITE_MOUND = registerBlock("termite_mound", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.SAND)));
     public static final DeferredBlock<Block> RED_TERMITE_MOUND = registerBlock("red_termite_mound", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_SAND)));
 

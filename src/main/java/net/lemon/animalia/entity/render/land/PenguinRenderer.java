@@ -14,6 +14,6 @@ public class PenguinRenderer extends AnimaliaCustomRenderer<PenguinEntity> {
         super(context, new AnimaliaCustomModel<>());
         addRenderLayer(new HeldItemGeoLayer<>(this, "fish", EquipmentSlot.MAINHAND, ItemDisplayContext.GROUND,
                 penguin -> penguin.isFeeding() || HeldItemGeoLayer.isPlaying(penguin, "eat_controller", "grab")
-                        || HeldItemGeoLayer.isPlaying(penguin, "eat_controller", "eat"), new Vector3f(-90.0F, 0.0F, 0.0F), 0.3F));
+                        || HeldItemGeoLayer.isPlaying(penguin, "eat_controller", "eat"), new Vector3f(-90.0F, 0.0F, 0.0F), 0.5F));
     }
 }

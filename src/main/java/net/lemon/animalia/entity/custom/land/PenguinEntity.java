@@ -330,6 +330,11 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
     }
 
     @Override
+    public int twitchChance() {
+        return this.isInWater() ? 400 : super.twitchChance();
+    }
+
+    @Override
     public int pickIdleOfType(PathfinderMob mob, IdleType type) {
         int[] twitch = this.babyGate(this.species.twitchIdles());
         int[] body = this.babyGate(this.species.bodyIdles());
