@@ -84,7 +84,8 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
         super.registerGoals();
         this.goalSelector.getAvailableGoals().removeIf(g -> g.getGoal() instanceof FloatGoal || g.getGoal() instanceof WaterAvoidingRandomStrollGoal);
         this.goalSelector.addGoal(0, new SurfaceGoal(this, 1.0D));
-        this.goalSelector.addGoal(0, new FeedBabyGoal<>(this, 1.0D));        this.goalSelector.addGoal(3, new SemiaquaticBase.GoToShallowGoal(this, 1.3D, 12));
+        this.goalSelector.addGoal(0, new FeedBabyGoal<>(this, 1.0D));
+        this.goalSelector.addGoal(3, new SemiaquaticBase.GoToShallowGoal(this, 1.3D, 12));
         this.goalSelector.addGoal(4, new SemiaquaticBase.GoToWaterGoal(this, 1.3D, 12));
         this.goalSelector.addGoal(4, new SemiaquaticBase.GoToLandGoal(this, 1.3D, 16));
         this.goalSelector.addGoal(5, new SemiaquaticBase.LandStrollGoal(this, 1.0D));
@@ -203,6 +204,18 @@ public class PenguinEntity extends BirdBase implements GeoEntity, Scannable, ICa
             this.playSound(this.species.callSounds().get(displayId - this.getIdleCount()).get(), this.getSoundVolume(), this.getVoicePitch());
         }
         return true;
+    }
+
+    @Override
+    public void tickIdle(PathfinderMob mob) {
+        if (this.isEating() || this.isFeeding()) {
+            this.setIdleTicks(0);
+            this.setCurrRegIdle(-1);
+            this.setTwitchTicks(0);
+            this.setCurrTwitchIdle(-1);
+            return;
+        }
+        super.tickIdle(mob);
     }
 
     public static void registerHolonet(){

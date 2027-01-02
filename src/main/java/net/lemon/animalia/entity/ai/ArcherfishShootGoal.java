@@ -100,17 +100,14 @@ public class ArcherfishShootGoal extends Goal {
             return;
         }
 
-        BlockPos above = this.mob.blockPosition().above();
-        if (!this.mob.level().getFluidState(above).is(FluidTags.WATER)) {
+        int surfaceY = findSurfaceY();
+        if (surfaceY - this.mob.blockPosition().getY() <= 2) {
             this.state = State.SCANNING;
             this.stateTicks = 0;
             return;
         }
 
-        int surfaceY = findSurfaceY();
-        if (surfaceY > this.mob.blockPosition().getY()) {
-            this.mob.getNavigation().moveTo(this.mob.getX(), surfaceY - 0.5, this.mob.getZ(), 1.0);
-        }
+        this.mob.getNavigation().moveTo(this.mob.getNavigation().createPath(this.mob.getX(), surfaceY - 0.5, this.mob.getZ(), 0), 1.0);
     }
 
     private void tickScanning() {
@@ -168,10 +165,9 @@ public class ArcherfishShootGoal extends Goal {
 
     private BlockPos findTarget() {
         Level level = this.mob.level();
-        BlockPos fishPos = this.mob.blockPosition();
-        List<BlockPos> candidates = new ArrayList<>();
-
         int surfaceY = findSurfaceY();
+        BlockPos fishPos = new BlockPos(this.mob.getBlockX(), surfaceY - 1, this.mob.getBlockZ());
+        List<BlockPos> candidates = new ArrayList<>();
 
         for (int x = -SCAN_RANGE; x <= SCAN_RANGE; x++) {
             for (int y = 0; y <= SCAN_RANGE; y++) {

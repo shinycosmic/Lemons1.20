@@ -80,14 +80,6 @@ public class ToothfishEntity extends FishBase implements GeoEntity, Scannable {
     }
 
     @Override
-    public float getVarSizeMultiplier() {
-        if (this.getType() == ModEntities.DISSOSTICHUS_ELEGINOIDES.get()) {
-            return super.getVarSizeMultiplier();
-        }
-        return this.genVarSizeMultiplier();
-    }
-
-    @Override
     public float genVarSizeMultiplier() {
         if (this.getType() == ModEntities.ELEGINOPS_MACLOVINUS.get()) {
             return AnimaliaFunctionUtil.getScaleForSize(38, 112);
@@ -179,6 +171,16 @@ public class ToothfishEntity extends FishBase implements GeoEntity, Scannable {
         }
 
         return currScale;
+    }
+
+    @Override
+    public int getScaleforHomeGUI() {
+        if (this.getType() == ModEntities.ELEGINOPS_MACLOVINUS.get()) {
+            return 28;
+        } else if (this.getType() == ModEntities.PERCOPHIS_BRASILIENSIS.get()) {
+            return 16;
+        }
+        return Scannable.super.getScaleforHomeGUI();
     }
 
     public static void registerHolonet(){

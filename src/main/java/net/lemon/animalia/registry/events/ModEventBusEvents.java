@@ -2,6 +2,7 @@ package net.lemon.animalia.registry.events;
 
 import net.lemon.animalia.Animalia;
 import net.lemon.animalia.client.player.capability.StickingProjectilesCapability;
+import net.lemon.animalia.client.player.network.SyncHolonetPagesPacket;
 import net.lemon.animalia.entity.bases.helpers.IDimorphism;
 import net.lemon.animalia.client.player.capability.HolonetCapability;
 import net.lemon.animalia.client.player.network.DiscoverSpeciesPacket;
@@ -21,6 +22,7 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -97,6 +99,12 @@ public class ModEventBusEvents {
         @SubscribeEvent
         public static void addReloadListeners(AddReloadListenerEvent event) {
             event.addListener(new HolonetPages());
+        }
+
+        @SubscribeEvent
+        public static void onDatapackSync(OnDatapackSyncEvent event) {
+            SyncHolonetPagesPacket packet = new SyncHolonetPagesPacket(HolonetPages.datapack());
+            event.getRelevantPlayers().forEach(player -> ModNetwork.sendToPlayer(player, packet));
         }
 
         @SubscribeEvent

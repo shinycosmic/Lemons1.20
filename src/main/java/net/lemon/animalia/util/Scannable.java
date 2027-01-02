@@ -53,8 +53,13 @@ public interface Scannable {
     default Quaternionf getRotforGUI() {
         return new Quaternionf().rotateZ((float) Math.PI).rotateY((float) Math.toRadians(130));
     }
+
     default int getScaleforGUI() {
         return 50;
+    }
+
+    default int getScaleforHomeGUI() {
+        return Math.min(this.getScaleforGUI() * 3, 60);
     }
 
     default int getScaleforDetailGUI() {

@@ -178,6 +178,22 @@ public class MastacembelusEntity extends BottomWalkerSwimmerBase implements GeoE
     }
 
     @Override
+    public int getScaleforHomeGUI() {
+        if (this.getType() == ModEntities.MASTACEMBELUS_ARMATUS.get()) {
+            return 20;
+        } else if (this.getType() == ModEntities.MASTACEMBELUS_ERYTHROTAENIA.get()) {
+            return 22;
+        } else if (this.getType() == ModEntities.MACROGNATHUS_SIAMENSIS.get()) {
+            return 16;
+        } else if (this.getType() == ModEntities.MASTACEMBELUS_BRICHARDI.get()) {
+            return 12;
+        } else if (this.getType() == ModEntities.SINOBDELLA_SINENSIS.get()) {
+            return 14;
+        }
+        return Scannable.super.getScaleforHomeGUI();
+    }
+
+    @Override
     public int getXOffsetForGUI() {
         int offset = 0;
         if(this.getType() == ModEntities.MASTACEMBELUS_ARMATUS.get()) {

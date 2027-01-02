@@ -119,7 +119,7 @@ public class CompendiumHomeScreen extends Screen {
 
         HolonetPages.Entry page = HolonetPages.get(BuiltInRegistries.ENTITY_TYPE.getKey(displayType));
         if (displayEntity instanceof Scannable scannable) {
-            scale = Math.min(scannable.getScaleforGUI() * 3, 60);
+            scale = scannable.getScaleforHomeGUI();
             entityX -= scannable.getXOffsetForGUI();
         } else if (page != null) {
             scale = Math.round(scale * page.gridScale());
