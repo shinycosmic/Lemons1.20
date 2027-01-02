@@ -80,6 +80,14 @@ public class ToothfishEntity extends FishBase implements GeoEntity, Scannable {
     }
 
     @Override
+    public float getVarSizeMultiplier() {
+        if (this.getType() == ModEntities.DISSOSTICHUS_ELEGINOIDES.get()) {
+            return super.getVarSizeMultiplier();
+        }
+        return this.genVarSizeMultiplier();
+    }
+
+    @Override
     public float genVarSizeMultiplier() {
         if (this.getType() == ModEntities.ELEGINOPS_MACLOVINUS.get()) {
             return AnimaliaFunctionUtil.getScaleForSize(38, 112);
@@ -153,9 +161,9 @@ public class ToothfishEntity extends FishBase implements GeoEntity, Scannable {
         if (this.getType() == ModEntities.DISSOSTICHUS_ELEGINOIDES.get()) {
             return 22;
         } else if (this.getType() == ModEntities.ELEGINOPS_MACLOVINUS.get()) {
-            return 42;
+            return 20;
         } else if (this.getType() == ModEntities.PERCOPHIS_BRASILIENSIS.get()){
-            return 84;
+            return 22;
         } else {
             return Scannable.super.getScaleforGUI();
         }
@@ -165,9 +173,9 @@ public class ToothfishEntity extends FishBase implements GeoEntity, Scannable {
     public int getScaleforDetailGUI() {
         int currScale = Scannable.super.getScaleforDetailGUI();
         if(this.getType() == ModEntities.ELEGINOPS_MACLOVINUS.get()) {
-            currScale *= (int) 2f;
+            currScale *= 0.95f;
         } else if(this.getType() == ModEntities.PERCOPHIS_BRASILIENSIS.get()) {
-            currScale *= (int) 2f;
+            currScale *= 0.52f;
         }
 
         return currScale;

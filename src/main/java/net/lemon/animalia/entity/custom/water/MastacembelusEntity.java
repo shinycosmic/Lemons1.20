@@ -146,15 +146,15 @@ public class MastacembelusEntity extends BottomWalkerSwimmerBase implements GeoE
     @Override
     public int getScaleforGUI() {
         if (this.getType() == ModEntities.MASTACEMBELUS_ARMATUS.get()) {
-            return 54;
+            return 18;
         } else if (this.getType() == ModEntities.MASTACEMBELUS_ERYTHROTAENIA.get()) {
-            return 50;
+            return 19;
         } else if (this.getType() == ModEntities.MACROGNATHUS_SIAMENSIS.get()){
-            return 90;
+            return 24;
         } else if (this.getType() == ModEntities.MASTACEMBELUS_BRICHARDI.get()){
-            return 88;
+            return 18;
         } else if (this.getType() == ModEntities.SINOBDELLA_SINENSIS.get()){
-            return 88;
+            return 20;
         }
         return Scannable.super.getScaleforGUI();
     }
@@ -163,15 +163,15 @@ public class MastacembelusEntity extends BottomWalkerSwimmerBase implements GeoE
     public int getScaleforDetailGUI() {
         int currScale = Scannable.super.getScaleforDetailGUI();
         if(this.getType() == ModEntities.MASTACEMBELUS_ARMATUS.get()) {
-            currScale *= 1.6f;
+            currScale *= 0.544f;
         } else if(this.getType() == ModEntities.MASTACEMBELUS_ERYTHROTAENIA.get()) {
-            currScale *= 1.6f;
+            currScale *= 0.592f;
         } else if(this.getType() == ModEntities.MACROGNATHUS_SIAMENSIS.get()) {
-            currScale *= 1.75f;
+            currScale *= 0.4725f;
         } else if(this.getType() == ModEntities.MASTACEMBELUS_BRICHARDI.get()) {
-            currScale *= 1.75f;
+            currScale *= 0.35f;
         } else if(this.getType() == ModEntities.SINOBDELLA_SINENSIS.get()) {
-            currScale *= 1.7f;
+            currScale *= 0.391f;
         }
 
         return currScale;

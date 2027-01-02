@@ -3,6 +3,7 @@ package net.lemon.animalia.entity.model;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 //import net.lemon.animalia.entity.custom.water.RegSchoolingEntity;
 import net.lemon.animalia.entity.bases.AnimaliaBreedableWater;
+import net.lemon.animalia.entity.bases.helpers.ICanFloat;
 import net.lemon.animalia.entity.bases.helpers.ISmoothSwim;
 import net.lemon.animalia.registry.AnimaliaRenderInit;
 import net.minecraft.resources.ResourceLocation;
@@ -108,7 +109,7 @@ public class AnimaliaCustomModel<T extends Entity & GeoAnimatable> extends GeoMo
         if(this.shouldTailBend(animatable)) {
             this.applyDynamicTailBend(animatable, manager, animationState.getPartialTick());
         }
-        if (animatable instanceof ISmoothSwim smoothSwim && animatable.isInWater()) {
+        if (animatable instanceof ISmoothSwim smoothSwim && animatable.isInWater() && !(animatable instanceof ICanFloat floater && floater.isFloating())) {
             EntityModelData data = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
             GeoBone swim = this.getAnimationProcessor().getBone("swim");
             if (swim != null && (smoothSwim.babySmoothSwim() || !data.isChild())) {
